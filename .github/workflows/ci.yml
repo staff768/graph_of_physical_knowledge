@@ -47,8 +47,22 @@ jobs:
         run: go test -race ./...
 
   frontend:
-    name: Frontend (TypeScript)
+    name: Frontend (TypeScript + E2E)
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: physics
+          POSTGRES_PASSWORD: physics
+          POSTGRES_DB: physics_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U physics"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
     defaults:
       run:
         working-directory: web
@@ -59,6 +73,9 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
       - run: npm ci
       - name: Проверка типов
         run: npx tsc -b
@@ -66,6 +83,10 @@ jobs:
         run: npx oxlint --deny-warnings src
       - name: Сборка
         run: npm run build
+      - name: Установка Chromium для E2E
+        run: npx playwright install --with-deps chromium
+      - name: Браузерные тесты
+        run: npm run test:e2e
 
   docker:
     name: Docker-образ
