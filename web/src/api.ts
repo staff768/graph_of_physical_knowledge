@@ -92,6 +92,7 @@ export interface GraphMeta {
   pages?: number
   // Граф принадлежит этому браузеру — его можно удалить.
   mine: boolean
+  canRename?: boolean
 }
 
 // Сводка личного пространства для профиля.
@@ -144,6 +145,17 @@ export const api = {
     return body
   },
   search: (id: string, q: string, signal?: AbortSignal) => get<GraphNode[]>(`${graphBase(id)}/search?q=${enc(q)}`, signal),
+  renameGraph: async (id: string, title: string): Promise<void> => {
+    const res = await fetch(graphBase(id), {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title }),
+    })
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}))
+      throw new ApiError(res.status, body.error ?? `HTTP ${res.status}`)
+    }
+  },
   deleteGraph: async (id: string): Promise<void> => {
     const res = await fetch(graphBase(id), { method: 'DELETE' })
     if (!res.ok) {

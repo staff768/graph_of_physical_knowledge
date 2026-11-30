@@ -16,7 +16,7 @@ test('в демо-графе можно найти понятие и откры�
   await expect(page.getByRole('button', { name: /Аварийный перегрев проводки/ })).toBeVisible()
 })
 
-test('загруженный конспект превращается в граф и появляется в библиотеке владельца', async ({ page }) => {
+test('владелец может загрузить, переименовать и удалить граф', async ({ page, request }) => {
   await page.goto('/')
   await page.getByRole('link', { name: 'Построить граф по конспекту', exact: true }).click()
 
@@ -38,13 +38,38 @@ test('загруженный конспект превращается в гра
   await expect(page.getByText('В ВАШЕМ КОНСПЕКТЕ', { exact: true })).toBeVisible()
   await expect(page.getByRole('blockquote')).toContainText('Закон Ома')
 
-  await page.getByRole('navigation', { name: 'Основная навигация' }).getByRole('link', { name: /^Мои графы/ }).click()
-  const card = page.getByRole('article').filter({
+  const graphAPI = graphPath.replace('/g/', '/api/graphs/')
+  const guestRename = await request.patch(graphAPI, { data: { title: 'Чужое название' } })
+  expect(guestRename.status()).toBe(403)
+  const demoRename = await page.request.patch('/api/graphs/demo', { data: { title: 'Новое демо' } })
+  expect(demoRename.status()).toBe(403)
+  const emptyRename = await page.request.patch(graphAPI, { data: { title: ' ' } })
+  expect(emptyRename.status()).toBe(400)
+
+  const library = page.getByRole('navigation', { name: 'Основная навигация' }).getByRole('link', { name: /^Мои графы/ })
+  await library.click()
+  const originalCard = page.getByRole('article').filter({
     has: page.getByRole('link', { name: 'Открыть граф «Конспект»', exact: true }),
   })
-  await expect(card.getByRole('link', { name: 'Открыть граф «Конспект»', exact: true })).toHaveAttribute('href', graphPath)
-  await card.getByRole('button', { name: 'Действия' }).click()
+  await originalCard.getByRole('button', { name: 'Действия' }).click()
+  await page.getByRole('menuitem', { name: 'Переименовать', exact: true }).click()
+  const rename = page.getByRole('dialog', { name: 'Переименовать граф' })
+  await expect(rename.getByRole('textbox', { name: 'Название графа' })).toHaveValue('Конспект')
+  await rename.getByRole('textbox', { name: 'Название графа' }).fill('  Закон Ома — практика  ')
+  await rename.getByRole('button', { name: 'Сохранить' }).click()
+
+  const renamedLink = page.getByRole('link', { name: 'Открыть граф «Закон Ома — практика»', exact: true })
+  await expect(renamedLink).toHaveAttribute('href', graphPath)
+  await renamedLink.click()
+  const renamedHeading = page.getByRole('heading', { name: 'Закон Ома — практика', exact: true })
+  await expect(renamedHeading).toBeVisible()
+  await page.reload()
+  await expect(renamedHeading).toBeVisible()
+
+  await library.click()
+  const renamedCard = page.getByRole('article').filter({ has: renamedLink })
+  await renamedCard.getByRole('button', { name: 'Действия' }).click()
   await page.getByRole('menuitem', { name: 'Удалить', exact: true }).click()
   await page.getByRole('alertdialog').getByRole('button', { name: 'Удалить', exact: true }).click()
-  await expect(card).toHaveCount(0)
+  await expect(renamedCard).toHaveCount(0)
 })

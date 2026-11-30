@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { GraphMeta } from '../api'
 import { api } from '../api'
-import { conceptCount, graphPath, linkCount, notifyGraphsChanged } from '../graphs'
+import { conceptCount, graphPath, linkCount, notifyGraphsChanged, reloadGraph } from '../graphs'
 import { ConfirmDialog } from './ConfirmDialog'
 import { Icon, Mask } from './Icon'
+import { RenameGraphDialog } from './RenameGraphDialog'
 import { icons } from '../icons'
 import { linkClick } from '../router'
 
@@ -25,6 +26,8 @@ const satellites = [
 
 export function GraphCard({ meta, tint, favorite, onToggleFavorite, layout = 'grid' }: Props) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const [renaming, setRenaming] = useState(false)
   const [confirming, setConfirming] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState<string | null>(null)
@@ -82,18 +85,40 @@ export function GraphCard({ meta, tint, favorite, onToggleFavorite, layout = 'gr
                 <Icon src={icons.starAccent} size={17} className="accent" />
               </button>
             )}
-            <div className="menu-anchor">
-              <button className="icon-button" onClick={() => setMenuOpen((o) => !o)} onBlur={() => setTimeout(() => setMenuOpen(false), 150)} aria-label="Действия" aria-expanded={menuOpen}>
+            <div className="menu-anchor" onBlur={(e) => {
+              const anchor = e.currentTarget
+              if (!anchor.contains(e.relatedTarget)) {
+                setTimeout(() => {
+                  if (!anchor.contains(document.activeElement)) setMenuOpen(false)
+                }, 150)
+              }
+            }}>
+              <button ref={menuButton} className="icon-button" onClick={() => setMenuOpen((o) => !o)} aria-label="Действия" aria-expanded={menuOpen}>
                 <Icon src={icons.ellipsis} size={17} className="muted" />
               </button>
               {menuOpen && (
                 <div className="menu" role="menu">
                   <a role="menuitem" href={href} onClick={linkClick(href)}>Открыть</a>
-                  <button role="menuitem" onMouseDown={onToggleFavorite}>
+                  <button role="menuitem" onClick={() => {
+                    onToggleFavorite()
+                    setMenuOpen(false)
+                  }}>
                     {favorite ? 'Убрать из избранного' : 'В избранное'}
                   </button>
+                  {meta.canRename && (
+                    <button role="menuitem" onClick={() => {
+                      menuButton.current?.focus()
+                      setRenaming(true)
+                      setMenuOpen(false)
+                    }}>
+                      Переименовать
+                    </button>
+                  )}
                   {meta.mine && (
-                    <button role="menuitem" className="danger" onMouseDown={() => setConfirming(true)}>
+                    <button role="menuitem" className="danger" onClick={() => {
+                      setConfirming(true)
+                      setMenuOpen(false)
+                    }}>
                       Удалить
                     </button>
                   )}
@@ -105,6 +130,17 @@ export function GraphCard({ meta, tint, favorite, onToggleFavorite, layout = 'gr
         <a className="graph-card-title" href={href} onClick={linkClick(href)}>{meta.title}</a>
         <div className="graph-card-meta">{stats.join(' · ')}</div>
       </div>
+      {renaming && (
+        <RenameGraphDialog
+          title={meta.title}
+          onClose={() => setRenaming(false)}
+          onRename={async (title) => {
+            await api.renameGraph(meta.id, title)
+            reloadGraph(meta.id)
+            notifyGraphsChanged()
+          }}
+        />
+      )}
       {confirming && (
         <ConfirmDialog
           title={`Удалить граф «${meta.title}»?`}

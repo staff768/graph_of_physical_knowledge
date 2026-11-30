@@ -64,9 +64,9 @@ func ownerFrom(r *http.Request) string {
 	return id
 }
 
-// markMine отмечает графы, которые спрашивающий может удалить: свои и старые без владельца.
-func markMine(m *domain.GraphMeta, owner string) {
+func markPermissions(m *domain.GraphMeta, owner string) {
 	m.Mine = !m.Demo && (m.Owner == "" || m.Owner == owner)
+	m.CanRename = m.Mine && m.Owner != "" && m.Status == domain.StatusReady
 }
 
 // me отдаёт сводку личного пространства для профиля.

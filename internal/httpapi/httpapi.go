@@ -5,11 +5,13 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
 	"io/fs"
 	"log/slog"
 	"net/http"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
@@ -29,6 +31,7 @@ type Store interface {
 	Neighbors(ctx context.Context, graphID, slug string) (incoming, outgoing []domain.Link, err error)
 	Ancestors(ctx context.Context, graphID, slug string) (domain.Graph, error)
 	Search(ctx context.Context, graphID, query string, limit int) ([]domain.Node, error)
+	RenameGraph(ctx context.Context, graphID, owner, title string) error
 	DeleteGraph(ctx context.Context, graphID, owner string) error
 	OwnerStats(ctx context.Context, owner string) (storage.OwnerStats, error)
 }
@@ -70,6 +73,7 @@ func New(store Store, log *slog.Logger, static fs.FS, uploads *Uploads, stories 
 			r.Route("/graphs/{graphID}", func(r chi.Router) {
 				r.Use(h.requireGraph)
 				r.Get("/", h.graph)
+				r.Patch("/", h.renameGraph)
 				r.Delete("/", h.deleteGraph)
 				r.Get("/search", h.search)
 				r.Get("/nodes/{slug}", h.node)
@@ -113,7 +117,7 @@ func (h *handler) requireGraph(next http.Handler) http.Handler {
 			h.internalError(w, err)
 			return
 		}
-		markMine(&meta, ownerFrom(r))
+		markPermissions(&meta, ownerFrom(r))
 		next.ServeHTTP(w, r.WithContext(context.WithValue(r.Context(), graphMetaKey{}, meta)))
 	})
 }
@@ -138,7 +142,7 @@ func (h *handler) listGraphs(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	for i := range graphs {
-		markMine(&graphs[i], owner)
+		markPermissions(&graphs[i], owner)
 	}
 	writeJSON(w, http.StatusOK, graphs)
 }
@@ -200,6 +204,42 @@ func (h *handler) chain(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, exp)
+}
+
+func (h *handler) renameGraph(w http.ResponseWriter, r *http.Request) {
+	meta := graphFrom(r)
+	if !meta.CanRename {
+		if meta.Mine && meta.Owner != "" {
+			writeError(w, http.StatusConflict, "Переименовать можно только готовый граф.")
+		} else {
+			writeError(w, http.StatusForbidden, "Переименовать можно только свой граф.")
+		}
+		return
+	}
+
+	var input struct {
+		Title string `json:"title"`
+	}
+	body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 4096))
+	if err != nil || json.Unmarshal(body, &input) != nil {
+		writeError(w, http.StatusBadRequest, "Не удалось прочитать новое название.")
+		return
+	}
+	title := strings.TrimSpace(input.Title)
+	if title == "" || utf8.RuneCountInString(title) > 120 || strings.ContainsAny(title, "\x00\r\n") {
+		writeError(w, http.StatusBadRequest, "Введите название от 1 до 120 символов в одну строку.")
+		return
+	}
+
+	err = h.store.RenameGraph(r.Context(), meta.ID, ownerFrom(r), title)
+	switch {
+	case errors.Is(err, storage.ErrNotFound):
+		writeError(w, http.StatusNotFound, "graph not found")
+	case err != nil:
+		h.internalError(w, err)
+	default:
+		w.WriteHeader(http.StatusNoContent)
+	}
 }
 
 func (h *handler) deleteGraph(w http.ResponseWriter, r *http.Request) {

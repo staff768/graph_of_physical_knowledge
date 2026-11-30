@@ -352,6 +352,17 @@ func metaDest(m *domain.GraphMeta) []any {
 		&m.Status, &m.Stage, &m.StageNote, &m.Error, &m.Pages, &m.Owner}
 }
 
+// RenameGraph меняет название готового графа владельца.
+func (s *Store) RenameGraph(ctx context.Context, graphID, owner, title string) error {
+	result, err := s.pool.Exec(ctx, `
+		UPDATE graphs SET title = $2
+		WHERE id = $1 AND owner = $3 AND owner <> '' AND NOT is_demo AND status = 'ready'`, graphID, title, owner)
+	if err == nil && result.RowsAffected() == 0 {
+		return ErrNotFound
+	}
+	return err
+}
+
 // DeleteGraph удаляет граф вместе с понятиями, связями и файлами (каскадом).
 // Удалить можно только свой граф или старый граф без владельца.
 func (s *Store) DeleteGraph(ctx context.Context, graphID, owner string) error {

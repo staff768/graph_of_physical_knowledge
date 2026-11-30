@@ -304,7 +304,7 @@ a.context-link:hover { color: var(--text); }
 .preview-center > span, .preview-concept > span { overflow: hidden; text-overflow: ellipsis; }
 .graph-card-info { display: flex; flex-direction: column; gap: 13px; padding: 20px; }
 .graph-card-row { display: flex; align-items: center; justify-content: space-between; }
-.graph-card-title { font-size: 18px; font-weight: 500; text-decoration: none; }
+.graph-card-title { font-size: 18px; font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }
 .graph-card-title:hover { color: var(--accent); }
 .graph-card-meta { font-size: 12px; color: var(--muted); }
 .graph-card.list { flex-direction: row; }
@@ -335,6 +335,16 @@ a.context-link:hover { color: var(--text); }
 .modal-text { font-size: 14px; line-height: 1.6; color: var(--muted); }
 .modal-error { font-size: 13px; color: var(--danger); }
 .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+.rename-dialog { margin: auto; max-width: min(420px, calc(100% - 32px)); color: var(--text); }
+.rename-dialog:not([open]) { display: none; }
+.rename-dialog::backdrop { background: color-mix(in srgb, var(--text) 35%, transparent); }
+.rename-form { display: grid; gap: 10px; }
+.rename-field { display: grid; gap: 6px; font-size: 14px; }
+.rename-field input {
+  width: 100%; min-width: 0; padding: 8px 10px; font: inherit; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+}
+.rename-field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 /* ---------- Мои графы ---------- */
 .library-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -388,7 +398,7 @@ a.context-link:hover { color: var(--text); }
 .breadcrumbs a:hover { color: var(--text); }
 .breadcrumbs span { color: var(--text); }
 .status { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--success); }
-.graph-title { font-family: var(--font-serif); font-size: 34px; }
+.graph-title { font-family: var(--font-serif); font-size: 34px; overflow-wrap: anywhere; }
 .graph-meta { margin-top: 8px; font-size: 12px; color: var(--muted); }
 .graph-actions { display: flex; gap: 10px; }
 
