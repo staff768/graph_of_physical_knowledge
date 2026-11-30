@@ -16,33 +16,47 @@ import (
 )
 
 type file struct {
-	Section string        `yaml:"section"`
-	Nodes   []domain.Node `yaml:"nodes"`
-	Edges   []domain.Edge `yaml:"edges"`
+	Graph   *domain.GraphMeta `yaml:"graph"`
+	Section string            `yaml:"section"`
+	Nodes   []domain.Node     `yaml:"nodes"`
+	Edges   []domain.Edge     `yaml:"edges"`
+}
+
+// Bundle — граф вместе со сведениями о нём.
+type Bundle struct {
+	Meta  domain.GraphMeta
+	Graph domain.Graph
 }
 
 // LoadDir читает все *.yaml файлы каталога, объединяет их в один граф
-// и валидирует результат.
-func LoadDir(fsys fs.FS, dir string) (domain.Graph, error) {
+// и валидирует результат. Сведения о графе задаются блоком graph: ровно в одном файле.
+func LoadDir(fsys fs.FS, dir string) (Bundle, error) {
 	names, err := fs.Glob(fsys, path.Join(dir, "*.yaml"))
 	if err != nil {
-		return domain.Graph{}, err
+		return Bundle{}, err
 	}
 	if len(names) == 0 {
-		return domain.Graph{}, fmt.Errorf("no *.yaml files in %s", dir)
+		return Bundle{}, fmt.Errorf("no *.yaml files in %s", dir)
 	}
 	sort.Strings(names)
 	var g domain.Graph
+	var meta *domain.GraphMeta
 	for _, name := range names {
 		data, err := fs.ReadFile(fsys, name)
 		if err != nil {
-			return domain.Graph{}, err
+			return Bundle{}, err
 		}
 		var f file
 		dec := yaml.NewDecoder(strings.NewReader(string(data)))
 		dec.KnownFields(true)
 		if err := dec.Decode(&f); err != nil {
-			return domain.Graph{}, fmt.Errorf("%s: %w", name, err)
+			return Bundle{}, fmt.Errorf("%s: %w", name, err)
+		}
+		if f.Graph != nil {
+			if meta != nil {
+				return Bundle{}, fmt.Errorf("%s: graph block is already defined in another file", name)
+			}
+			meta = f.Graph
 		}
 		for _, n := range f.Nodes {
 			if n.Section == "" {
@@ -52,10 +66,16 @@ func LoadDir(fsys fs.FS, dir string) (domain.Graph, error) {
 		}
 		g.Edges = append(g.Edges, f.Edges...)
 	}
-	if err := Validate(g); err != nil {
-		return domain.Graph{}, err
+	if meta == nil {
+		return Bundle{}, fmt.Errorf("no graph block (id, title) in %s", dir)
 	}
-	return g, nil
+	if !slugRe.MatchString(meta.ID) || strings.TrimSpace(meta.Title) == "" {
+		return Bundle{}, fmt.Errorf("graph block: id must be a slug and title must be set")
+	}
+	if err := Validate(g); err != nil {
+		return Bundle{}, err
+	}
+	return Bundle{Meta: *meta, Graph: g}, nil
 }
 
 var slugRe = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
@@ -64,12 +84,19 @@ var slugRe = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 var allowedEdges = map[domain.EdgeType][][2]domain.NodeType{
 	domain.EdgeFormulates: {{domain.NodeLaw, domain.NodeFormula}},
 	domain.EdgeUsedIn:     {{domain.NodeQuantity, domain.NodeFormula}, {domain.NodeQuantity, domain.NodeLaw}},
-	domain.EdgeDerives:    {{domain.NodeFormula, domain.NodeFormula}, {domain.NodeLaw, domain.NodeLaw}},
+	domain.EdgeDerives: {
+		{domain.NodeFormula, domain.NodeFormula}, {domain.NodeLaw, domain.NodeLaw},
+		{domain.NodeQuantity, domain.NodeQuantity}, // величина выводится из величины: заряд → заряд электрона
+	},
 	domain.EdgeExplains: {
 		{domain.NodeLaw, domain.NodePhenomenon}, {domain.NodeFormula, domain.NodePhenomenon},
+		{domain.NodeQuantity, domain.NodePhenomenon}, // величина объясняет явление: заряд → притяжение тел
 	},
-	domain.EdgeCauses:  {{domain.NodePhenomenon, domain.NodePhenomenon}},
-	domain.EdgeDefines: {{domain.NodeLaw, domain.NodeQuantity}, {domain.NodeFormula, domain.NodeQuantity}},
+	domain.EdgeCauses: {{domain.NodePhenomenon, domain.NodePhenomenon}},
+	domain.EdgeDefines: {
+		{domain.NodeLaw, domain.NodeQuantity}, {domain.NodeFormula, domain.NodeQuantity},
+		{domain.NodePhenomenon, domain.NodeQuantity}, // явление вводит величину: ток → сила тока
+	},
 }
 
 // Validate проверяет целостность графа: корректность slug и типов,
@@ -117,20 +144,36 @@ func Validate(g domain.Graph) error {
 			errs = append(errs, fmt.Errorf("%s: duplicate", name))
 		}
 		seen[key] = true
-		if !edgeAllowed(e.Type, fromType, toType) {
+		if !EdgeAllowed(e.Type, fromType, toType) {
 			errs = append(errs, fmt.Errorf("%s: not allowed between %s and %s", name, fromType, toType))
 		}
 	}
 	if len(errs) > 0 {
 		return errors.Join(errs...)
 	}
-	if cycle := findCycle(g); cycle != nil {
+	if cycle := FindCycle(g); cycle != nil {
 		return fmt.Errorf("graph has a cycle: %s", strings.Join(cycle, " -> "))
 	}
 	return nil
 }
 
-func edgeAllowed(t domain.EdgeType, from, to domain.NodeType) bool {
+// typePreference — порядок, в котором подбирается тип связи для пары типов узлов.
+var typePreference = []domain.EdgeType{
+	domain.EdgeExplains, domain.EdgeCauses, domain.EdgeFormulates, domain.EdgeUsedIn, domain.EdgeDerives, domain.EdgeDefines,
+}
+
+// TypeFor возвращает подходящий тип связи между узлами этих типов, если он есть.
+func TypeFor(from, to domain.NodeType) (domain.EdgeType, bool) {
+	for _, t := range typePreference {
+		if EdgeAllowed(t, from, to) {
+			return t, true
+		}
+	}
+	return "", false
+}
+
+// EdgeAllowed сообщает, допустима ли связь типа t между узлами этих типов.
+func EdgeAllowed(t domain.EdgeType, from, to domain.NodeType) bool {
 	for _, pair := range allowedEdges[t] {
 		if pair[0] == from && pair[1] == to {
 			return true
@@ -139,8 +182,9 @@ func edgeAllowed(t domain.EdgeType, from, to domain.NodeType) bool {
 	return false
 }
 
-// findCycle возвращает один найденный цикл или nil, если граф ацикличен.
-func findCycle(g domain.Graph) []string {
+// FindCycle возвращает один найденный цикл (slug узлов, первый повторён в конце)
+// или nil, если граф ацикличен.
+func FindCycle(g domain.Graph) []string {
 	out := make(map[string][]string)
 	for _, e := range g.Edges {
 		out[e.From] = append(out[e.From], e.To)
