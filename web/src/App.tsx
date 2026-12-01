@@ -28,7 +28,7 @@ export default function App() {
   if (graphMatch)
     page = (
       <Suspense fallback={<div className="loading-line page-loading" aria-label="Загрузка" />}>
-        <GraphPage id={graphMatch[1]} />
+        <GraphPage key={graphMatch[1]} id={graphMatch[1]} />
       </Suspense>
     )
   else if (path === '/graphs' || path === '/graphs/') page = <LibraryPage />

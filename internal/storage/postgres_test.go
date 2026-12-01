@@ -340,17 +340,20 @@ func TestStories(t *testing.T) {
 	if _, err := s.Story(ctx, "test-a", "x"); !errors.Is(err, ErrNotFound) {
 		t.Fatalf("missing story: %v", err)
 	}
-	if err := s.SaveStory(ctx, "test-a", "x", "первый", "m"); err != nil {
+	g, err := s.Graph(ctx, "test-a")
+	if err != nil {
 		t.Fatal(err)
 	}
-	if err := s.SaveStory(ctx, "test-a", "x", "второй", "m"); err != nil {
+	if err := s.SaveStory(ctx, "test-a", "x", "первый", "m", GraphRevision(g)); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.SaveStory(ctx, "test-a", "x", "второй", "m", GraphRevision(g)); err != nil {
 		t.Fatal(err)
 	}
 	if text, err := s.Story(ctx, "test-a", "x"); err != nil || text != "второй" {
 		t.Errorf("story = %q, %v", text, err)
 	}
 	// Повторная загрузка того же содержимого (seed) рассказы не трогает.
-	g, _ := s.Graph(ctx, "test-a")
 	if err := s.ReplaceGraph(ctx, domain.GraphMeta{ID: "test-a", Title: "A"}, g); err != nil {
 		t.Fatal(err)
 	}

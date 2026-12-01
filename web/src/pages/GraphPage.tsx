@@ -2,12 +2,13 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { EmptyState } from '../components/EmptyState'
 import { api, type Explanation, type GraphNode, type NodeDetails, type NodeType } from '../api'
 import { ConceptPanel, type Tab } from '../components/ConceptPanel'
+import { GraphEditor } from '../components/GraphEditor'
 import { GraphView } from '../components/GraphView'
 import { Search } from '../components/Search'
 import { Tex } from '../components/Tex'
 import { FailedView, ProcessingView } from '../components/ProcessingView'
 import { useMediaQuery } from '../hooks'
-import { conceptCount, graphPath, linkCount, plural, reloadGraph, useGraph } from '../graphs'
+import { conceptCount, graphPath, linkCount, notifyGraphsChanged, plural, reloadGraph, useGraph } from '../graphs'
 import { Icon } from '../components/Icon'
 import { icons } from '../icons'
 import { nodeTypeOrder, nodeTypes } from '../meta'
@@ -38,6 +39,7 @@ export function GraphPage({ id }: { id: string }) {
   const [chainOnly, setChainOnly] = useState(true)
   const [hiddenTypes, setHiddenTypes] = useState<Set<NodeType>>(new Set())
   const [focus, setFocus] = useState<{ slug: string; seq: number } | null>(null)
+  const [editing, setEditing] = useState(false)
   const [copied, setCopied] = useState(false)
   // На телефоне карточка понятия — нижняя шторка поверх графа.
   const isPhone = useMediaQuery('(max-width: 680px)')
@@ -59,7 +61,7 @@ export function GraphPage({ id }: { id: string }) {
         if (e.name !== 'AbortError') setError(e.message)
       })
     return () => ctrl.abort()
-  }, [id, selected])
+  }, [id, selected, version])
 
   const current = selected && loaded?.slug === selected ? loaded : null
   const details = current?.details ?? null
@@ -165,8 +167,13 @@ export function GraphPage({ id }: { id: string }) {
             )}
           </div>
           <div className="graph-actions">
+            {meta?.status === 'ready' && (
+              <button className="button" onClick={() => setEditing(true)}>
+                {meta.canRename ? 'Редактировать граф' : 'Редактировать копию'}
+              </button>
+            )}
             <button
-              className="button"
+              className="button graph-source"
               disabled
               title={meta?.demo ? 'У демо-графа нет исходного конспекта' : 'Исходный файл удаляется сразу после построения графа, поэтому открыть его нельзя'}
             >
@@ -180,6 +187,30 @@ export function GraphPage({ id }: { id: string }) {
           </div>
         </div>
       </header>
+
+      {editing && graph && (
+        <GraphEditor
+          graph={graph}
+          selected={selected}
+          onClose={(refresh) => {
+            setEditing(false)
+            if (refresh) reload()
+          }}
+          onSaved={(savedID, draft) => {
+            setEditing(false)
+            notifyGraphsChanged()
+            const next = draft.nodes.some((node) => node.slug === selected) ? selected : null
+            if (savedID === id) {
+              setLoaded(null)
+              setError(null)
+              select(next)
+              reload()
+            } else {
+              navigate(graphPath(savedID, next))
+            }
+          }}
+        />
+      )}
 
       {meta?.status === 'processing' ? (
         <ProcessingView meta={meta} onDone={reload} />
@@ -197,7 +228,7 @@ export function GraphPage({ id }: { id: string }) {
                 Список понятий
               </button>
             </div>
-            <Search graphId={id} onSelect={select} />
+            <Search key={version} graphId={id} onSelect={select} />
           </div>
 
           <div className="workspace">

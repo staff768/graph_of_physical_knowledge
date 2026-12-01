@@ -17,7 +17,7 @@ import (
 // StoryStore — кэш рассказов.
 type StoryStore interface {
 	Story(ctx context.Context, graphID, slug string) (string, error)
-	SaveStory(ctx context.Context, graphID, slug, text, model string) error
+	SaveStory(ctx context.Context, graphID, slug, text, model, revision string) error
 }
 
 // Teller пишет рассказ по разбору цепочки.
@@ -82,6 +82,12 @@ func (h *handler) tellStory(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, storyResponse{Text: text})
 		return
 	}
+	graph, err := h.store.Graph(r.Context(), graphID)
+	if err != nil {
+		h.internalError(w, err)
+		return
+	}
+	revision := storage.GraphRevision(graph)
 	sub, err := h.store.Ancestors(r.Context(), graphID, slug)
 	if errors.Is(err, storage.ErrNotFound) {
 		writeError(w, http.StatusNotFound, "node not found")
@@ -97,7 +103,7 @@ func (h *handler) tellStory(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	key := graphID + "\x00" + slug
+	key := graphID + "\x00" + slug + "\x00" + revision
 	st.mu.Lock()
 	call, running := st.inflight[key]
 	if !running {
@@ -108,13 +114,17 @@ func (h *handler) tellStory(w http.ResponseWriter, r *http.Request) {
 		}
 		call = &storyCall{done: make(chan struct{})}
 		st.inflight[key] = call
-		go h.writeStory(st, key, graphID, slug, exp, call)
+		go h.writeStory(st, key, graphID, slug, revision, exp, call)
 	}
 	st.mu.Unlock()
 
 	select {
 	case <-call.done:
 	case <-r.Context().Done():
+		return
+	}
+	if errors.Is(call.err, storage.ErrGraphChanged) {
+		writeError(w, http.StatusConflict, "Граф изменился во время подготовки рассказа. Повторите запрос.")
 		return
 	}
 	if call.err != nil {
@@ -127,13 +137,13 @@ func (h *handler) tellStory(w http.ResponseWriter, r *http.Request) {
 
 // writeStory зовёт модель вне контекста запроса: если школьник закрыл вкладку,
 // рассказ всё равно допишется и сохранится.
-func (h *handler) writeStory(st *Stories, key, graphID, slug string, exp explain.Explanation, call *storyCall) {
+func (h *handler) writeStory(st *Stories, key, graphID, slug, revision string, exp explain.Explanation, call *storyCall) {
 	ctx, cancel := context.WithTimeout(context.Background(), storyTimeout)
 	defer cancel()
 	start := time.Now()
 	text, usage, err := st.Teller.Tell(ctx, exp)
 	if err == nil {
-		err = st.Store.SaveStory(ctx, graphID, slug, text, st.Model)
+		err = st.Store.SaveStory(ctx, graphID, slug, text, st.Model, revision)
 		h.log.Info("story written", "graph", graphID, "slug", slug, "in", usage.InputTokens, "out", usage.OutputTokens, "took", time.Since(start).Round(100*time.Millisecond))
 	}
 	call.text, call.err = text, err

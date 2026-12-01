@@ -63,6 +63,10 @@ func (fakeStore) OwnerStats(context.Context, string) (storage.OwnerStats, error)
 	return storage.OwnerStats{Graphs: 1}, nil
 }
 
+func (fakeStore) SaveGraphEdit(context.Context, string, string, string, string, domain.Graph) error {
+	return nil
+}
+
 func (fakeStore) RenameGraph(context.Context, string, string, string) error { return nil }
 
 func (fakeStore) DeleteGraph(_ context.Context, id, _ string) error {

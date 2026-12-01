@@ -105,6 +105,7 @@ export interface OwnerStats {
 }
 
 export interface GraphData extends Graph {
+  revision: string
   meta: GraphMeta
 }
 
@@ -145,6 +146,18 @@ export const api = {
     return body
   },
   search: (id: string, q: string, signal?: AbortSignal) => get<GraphNode[]>(`${graphBase(id)}/search?q=${enc(q)}`, signal),
+  saveGraphEdit: async (id: string, graph: Graph, revision: string, copy: boolean): Promise<string> => {
+    const res = await fetch(`${graphBase(id)}/${copy ? 'copies' : 'content'}`, {
+      method: copy ? 'POST' : 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...graph, revision }),
+    })
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}))
+      throw new ApiError(res.status, body.error ?? `HTTP ${res.status}`)
+    }
+    return copy ? (await res.json() as { id: string }).id : id
+  },
   renameGraph: async (id: string, title: string): Promise<void> => {
     const res = await fetch(graphBase(id), {
       method: 'PATCH',

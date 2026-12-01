@@ -31,7 +31,7 @@ func (m *memStories) Story(_ context.Context, graphID, slug string) (string, err
 	return "", storage.ErrNotFound
 }
 
-func (m *memStories) SaveStory(_ context.Context, graphID, slug, text, _ string) error {
+func (m *memStories) SaveStory(_ context.Context, graphID, slug, text, _, _ string) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	m.data[graphID+"/"+slug] = text

@@ -423,7 +423,17 @@ func scanEdges(rows pgx.Rows) ([]domain.Edge, error) {
 
 // Graph возвращает все узлы и связи графа.
 func (s *Store) Graph(ctx context.Context, graphID string) (domain.Graph, error) {
-	rows, err := s.pool.Query(ctx, `SELECT `+nodeColumns+` FROM nodes n WHERE n.graph_id = $1 ORDER BY n.id`, graphID)
+	var graph domain.Graph
+	err := pgx.BeginTxFunc(ctx, s.pool, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly}, func(tx pgx.Tx) error {
+		var err error
+		graph, err = readGraph(ctx, tx, graphID)
+		return err
+	})
+	return graph, err
+}
+
+func readGraph(ctx context.Context, tx pgx.Tx, graphID string) (domain.Graph, error) {
+	rows, err := tx.Query(ctx, `SELECT `+nodeColumns+` FROM nodes n WHERE n.graph_id = $1 ORDER BY n.id`, graphID)
 	if err != nil {
 		return domain.Graph{}, err
 	}
@@ -431,7 +441,7 @@ func (s *Store) Graph(ctx context.Context, graphID string) (domain.Graph, error)
 	if err != nil {
 		return domain.Graph{}, err
 	}
-	rows, err = s.pool.Query(ctx, edgeSelect+` WHERE e.graph_id = $1 ORDER BY e.id`, graphID)
+	rows, err = tx.Query(ctx, edgeSelect+` WHERE e.graph_id = $1 ORDER BY e.id`, graphID)
 	if err != nil {
 		return domain.Graph{}, err
 	}
@@ -553,12 +563,25 @@ func (s *Store) Story(ctx context.Context, graphID, slug string) (string, error)
 }
 
 // SaveStory сохраняет рассказ по цепочке узла (заменяя прежний).
-func (s *Store) SaveStory(ctx context.Context, graphID, slug, text, model string) error {
-	_, err := s.pool.Exec(ctx, `
-		INSERT INTO stories (graph_id, slug, text, model) VALUES ($1, $2, $3, $4)
-		ON CONFLICT (graph_id, slug) DO UPDATE SET text = EXCLUDED.text, model = EXCLUDED.model, created_at = now()`,
-		graphID, slug, text, model)
-	return err
+func (s *Store) SaveStory(ctx context.Context, graphID, slug, text, model, revision string) error {
+	return pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
+		var lockedID string
+		if err := tx.QueryRow(ctx, `SELECT id FROM graphs WHERE id = $1 FOR UPDATE`, graphID).Scan(&lockedID); err != nil {
+			return err
+		}
+		graph, err := readGraph(ctx, tx, graphID)
+		if err != nil {
+			return err
+		}
+		if GraphRevision(graph) != revision {
+			return ErrGraphChanged
+		}
+		_, err = tx.Exec(ctx, `
+			INSERT INTO stories (graph_id, slug, text, model) VALUES ($1, $2, $3, $4)
+			ON CONFLICT (graph_id, slug) DO UPDATE SET text = EXCLUDED.text, model = EXCLUDED.model, created_at = now()`,
+			graphID, slug, text, model)
+		return err
+	})
 }
 
 // OwnerStats — сводка личного пространства для профиля.

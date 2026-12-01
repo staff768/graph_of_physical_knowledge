@@ -31,6 +31,7 @@ type Store interface {
 	Neighbors(ctx context.Context, graphID, slug string) (incoming, outgoing []domain.Link, err error)
 	Ancestors(ctx context.Context, graphID, slug string) (domain.Graph, error)
 	Search(ctx context.Context, graphID, query string, limit int) ([]domain.Node, error)
+	SaveGraphEdit(ctx context.Context, graphID, owner, revision, copyID string, graph domain.Graph) error
 	RenameGraph(ctx context.Context, graphID, owner, title string) error
 	DeleteGraph(ctx context.Context, graphID, owner string) error
 	OwnerStats(ctx context.Context, owner string) (storage.OwnerStats, error)
@@ -74,6 +75,8 @@ func New(store Store, log *slog.Logger, static fs.FS, uploads *Uploads, stories 
 				r.Use(h.requireGraph)
 				r.Get("/", h.graph)
 				r.Patch("/", h.renameGraph)
+				r.Put("/content", h.editGraph(false))
+				r.Post("/copies", h.editGraph(true))
 				r.Delete("/", h.deleteGraph)
 				r.Get("/search", h.search)
 				r.Get("/nodes/{slug}", h.node)
@@ -148,7 +151,8 @@ func (h *handler) listGraphs(w http.ResponseWriter, r *http.Request) {
 }
 
 type graphResponse struct {
-	Meta domain.GraphMeta `json:"meta"`
+	Meta     domain.GraphMeta `json:"meta"`
+	Revision string           `json:"revision"`
 	domain.Graph
 }
 
@@ -159,7 +163,7 @@ func (h *handler) graph(w http.ResponseWriter, r *http.Request) {
 		h.internalError(w, err)
 		return
 	}
-	writeJSON(w, http.StatusOK, graphResponse{Meta: meta, Graph: g})
+	writeJSON(w, http.StatusOK, graphResponse{Meta: meta, Graph: g, Revision: storage.GraphRevision(g)})
 }
 
 type nodeResponse struct {
