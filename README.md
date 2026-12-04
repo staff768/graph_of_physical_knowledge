@@ -38,7 +38,24 @@ make api
 cp .env.example .env
 ```
 
-Для OpenAI-совместимого провайдера укажите `LLM_PROVIDER=openai`, `LLM_BASE_URL`, `LLM_API_KEY` и `LLM_MODEL`. Для проверки загрузки текстового конспекта без внешнего сервиса установите `LLM_PROVIDER=stub`. В качестве примера можно взять [конспект по электричеству](testdata/notes/electricity.txt).
+Для DeepSeek через ProxyAPI заполните `.env`:
+
+```env
+# Провайдер модели: openai — OpenAI-совместимый API, stub — заглушка без сети
+LLM_PROVIDER=openai
+
+# Адрес API, ключ и название модели
+LLM_BASE_URL=https://api.proxyapi.ru/v1
+LLM_API_KEY=
+LLM_MODEL=deepseek/deepseek-v4.1-flash
+LLM_REASONING_EFFORT=off
+
+# Проверка формул и лимит загрузок на IP за час
+LLM_CHECK_PHYSICS=true
+UPLOADS_PER_HOUR=10
+```
+
+Получите API-ключ у провайдера и укажите его в `LLM_API_KEY`. После изменения `.env` перезапустите API. При запуске через Docker выполните `docker compose --profile app up -d --force-recreate api`. Для проверки загрузки текстового конспекта без внешнего сервиса установите `LLM_PROVIDER=stub`. В качестве примера можно взять [конспект по электричеству](testdata/notes/electricity.txt).
 
 ## Что реализовано
 
