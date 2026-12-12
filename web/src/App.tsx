@@ -9,15 +9,28 @@ import { linkClick, navigate, useLocation } from './router'
 
 // Страница графа тянет Cytoscape, KaTeX и Markdown — грузим её только когда она нужна.
 const GraphPage = lazy(() => import('./pages/GraphPage').then((m) => ({ default: m.GraphPage })))
+const PdfSourcePage = lazy(() => import('./pages/PdfSourcePage').then((m) => ({ default: m.PdfSourcePage })))
 
 export default function App() {
-  const { path } = useLocation()
+  const { path, query } = useLocation()
 
   // Старые ссылки вида /#/n/<slug> ведут на узел демо-графа.
   useEffect(() => {
     const m = window.location.hash.match(/^#\/n\/([a-z0-9-]+)$/)
     if (m) navigate(graphPath(DEMO_GRAPH_ID, m[1]), { replace: true })
   }, [])
+
+  const pdfSource = path.match(/^\/g\/([a-z0-9-]+)\/pdf\/(\d+)$/)
+  if (pdfSource) {
+    const initialPage = Number(query.get('page'))
+    return (
+      <Suspense fallback={<p className="pdf-source-status">Загрузка PDF…</p>}>
+        <PdfSourcePage key={path + query} graphId={pdfSource[1]} file={Number(pdfSource[2])}
+          initialPage={Number.isSafeInteger(initialPage) && initialPage > 0 ? initialPage : 1}
+          slug={query.get('node') ?? ''} />
+      </Suspense>
+    )
+  }
 
   const graphMatch = path.match(/^\/g\/([a-z0-9-]+)\/?$/)
   // Главная — отдельная страница без бокового меню.

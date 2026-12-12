@@ -74,7 +74,7 @@ export function ConceptPanel(props: Props) {
         <p className="concept-summary">{n.summary}</p>
       </div>
 
-      {location && <SourceLinks graphId={props.graphId} location={location} />}
+      {location && <SourceLinks graphId={props.graphId} slug={n.slug} location={location} />}
 
       {n.warning && (
         <div className="warning-box" role="note">
@@ -176,14 +176,14 @@ function FormulaBlock({ node, incoming, nodes }: { node: GraphNode; incoming: Li
   )
 }
 
-function SourceLinks({ graphId, location }: { graphId: string; location: NonNullable<GraphNode['sourceLocation']> }) {
+function SourceLinks({ graphId, slug, location }: { graphId: string; slug: string; location: NonNullable<GraphNode['sourceLocation']> }) {
   const { file, page, line } = location
   const fileURL = `/api/graphs/${encodeURIComponent(graphId)}/sources/${file}`
   const textURL = `${fileURL}?page=${page ?? 0}${line ? `#line-${line}` : ''}`
   if (page && line) {
     return (
       <div className="source-links">
-        <a className="accent-link" target="_blank" rel="noopener" href={textURL}>
+        <a className="accent-link" target="_blank" rel="noopener" href={`/g/${encodeURIComponent(graphId)}/pdf/${file}?page=${page}&node=${encodeURIComponent(slug)}`}>
           Открыть источник · стр. {page}, строка {line}
         </a>
         <a className="accent-link" target="_blank" rel="noopener" href={`${fileURL}?original=1#page=${page}`}>
