@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"strings"
 )
 
@@ -49,7 +50,8 @@ type oaRequest struct {
 	ResponseFormat *struct {
 		Type string `json:"type"`
 	} `json:"response_format,omitempty"`
-	Reasoning *oaReasoning `json:"reasoning,omitempty"`
+	Reasoning       *oaReasoning `json:"reasoning,omitempty"`
+	ReasoningEffort string       `json:"reasoning_effort,omitempty"`
 }
 
 type oaReasoning struct {
@@ -92,8 +94,13 @@ func (c *OpenAI) Complete(ctx context.Context, req Request) (Response, error) {
 	switch c.ReasoningEffort {
 	case "":
 	case "off":
-		disabled := false
-		body.Reasoning = &oaReasoning{Enabled: &disabled}
+		endpoint, err := url.Parse(c.BaseURL)
+		if err == nil && endpoint.Hostname() == "api.proxyapi.ru" && strings.HasPrefix(c.Model, "deepseek/") {
+			body.ReasoningEffort = "none"
+		} else {
+			disabled := false
+			body.Reasoning = &oaReasoning{Enabled: &disabled}
+		}
 	default:
 		body.Reasoning = &oaReasoning{Effort: c.ReasoningEffort}
 	}
