@@ -182,12 +182,12 @@ function SourceLinks({ graphId, location }: { graphId: string; location: NonNull
   const textURL = `${fileURL}?page=${page ?? 0}${line ? `#line-${line}` : ''}`
   if (page && line) {
     return (
-      <div className="source-head">
-        <a className="accent-link" target="_blank" rel="noopener" href={`${fileURL}?original=1#page=${page}`}>
-          Открыть PDF · стр. {page}
-        </a>
+      <div className="source-links">
         <a className="accent-link" target="_blank" rel="noopener" href={textURL}>
-          Строка {line}
+          Открыть источник · стр. {page}, строка {line}
+        </a>
+        <a className="accent-link" target="_blank" rel="noopener" href={`${fileURL}?original=1#page=${page}`}>
+          Открыть PDF отдельно
         </a>
       </div>
     )

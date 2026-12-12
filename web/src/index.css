@@ -567,6 +567,8 @@ a.context-link:hover { color: var(--text); }
 .panel-tabs button.active { color: var(--accent); font-weight: 500; border-bottom-color: var(--accent); }
 .panel-section { display: flex; flex-direction: column; gap: 12px; }
 .source-head { display: flex; align-items: center; justify-content: space-between; }
+.source-links { display: grid; gap: 8px; }
+.source-links a { text-decoration: underline; text-underline-offset: 3px; }
 .source-page { font-size: 11px; color: var(--accent); }
 .source-quote {
   margin: 0; padding: 3px 0 3px 15px; border-left: 2px solid var(--accent);
