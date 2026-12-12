@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"html/template"
@@ -8,6 +9,7 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/go-chi/chi/v5"
 
@@ -64,7 +66,7 @@ func (h *handler) source(w http.ResponseWriter, r *http.Request) {
 		}
 		w.Header().Set("Content-Type", file.MIME)
 		w.Header().Set("Content-Disposition", mime.FormatMediaType(disposition, map[string]string{"filename": file.Filename}))
-		_, _ = w.Write(file.Data)
+		http.ServeContent(w, r, file.Filename, time.Time{}, bytes.NewReader(file.Data))
 		return
 	}
 

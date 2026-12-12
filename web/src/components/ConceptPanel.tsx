@@ -60,10 +60,6 @@ export function ConceptPanel(props: Props) {
   }
   const n = details.node
   const location = props.canOpenSource ? n.sourceLocation : undefined
-  const sourceLabel = [
-    location?.page ? `стр. ${location.page}` : '',
-    location?.line ? `строка ${location.line}` : '',
-  ].filter(Boolean).join(', ')
   return (
     <Shell sheet={sheet}>
       <div className="panel-head">
@@ -78,12 +74,7 @@ export function ConceptPanel(props: Props) {
         <p className="concept-summary">{n.summary}</p>
       </div>
 
-      {location && (
-        <a className="accent-link" target="_blank" rel="noopener"
-          href={`/api/graphs/${encodeURIComponent(props.graphId)}/sources/${location.file}?page=${location.page ?? 0}${location.line ? `#line-${location.line}` : ''}`}>
-          {sourceLabel ? `Открыть источник · ${sourceLabel}` : 'Открыть источник'}
-        </a>
-      )}
+      {location && <SourceLinks graphId={props.graphId} location={location} />}
 
       {n.warning && (
         <div className="warning-box" role="note">
@@ -182,6 +173,29 @@ function FormulaBlock({ node, incoming, nodes }: { node: GraphNode; incoming: Li
         </ul>
       )}
     </div>
+  )
+}
+
+function SourceLinks({ graphId, location }: { graphId: string; location: NonNullable<GraphNode['sourceLocation']> }) {
+  const { file, page, line } = location
+  const fileURL = `/api/graphs/${encodeURIComponent(graphId)}/sources/${file}`
+  const textURL = `${fileURL}?page=${page ?? 0}${line ? `#line-${line}` : ''}`
+  if (page && line) {
+    return (
+      <div className="source-head">
+        <a className="accent-link" target="_blank" rel="noopener" href={`${fileURL}?original=1#page=${page}`}>
+          Открыть PDF · стр. {page}
+        </a>
+        <a className="accent-link" target="_blank" rel="noopener" href={textURL}>
+          Строка {line}
+        </a>
+      </div>
+    )
+  }
+  return (
+    <a className="accent-link" target="_blank" rel="noopener" href={textURL}>
+      {line ? `Открыть источник · строка ${line}` : page ? `Открыть источник · стр. ${page}` : 'Открыть источник'}
+    </a>
   )
 }
 
