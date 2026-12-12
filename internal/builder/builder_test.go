@@ -3,6 +3,8 @@ package builder
 import (
 	"context"
 	"errors"
+	"fmt"
+	"io"
 	"os"
 	"strings"
 	"testing"
@@ -188,7 +190,7 @@ func TestBuildNoPhysics(t *testing.T) {
 func TestBuildRetriesAndChecksPhysics(t *testing.T) {
 	check := `{"issues": [{"slug": "ohm-formula", "issue": "Возможно, в конспекте ошибка."}, {"slug": "missing", "issue": "x"}]}`
 	m := &scripted{replies: map[string][]any{
-		"extract": {&llm.APIError{Status: 429, Body: "rate limit"}, goodDraft},
+		"extract": {&llm.APIError{Status: 429, Body: "rate limit"}, fmt.Errorf("transport: %w", io.ErrUnexpectedEOF), goodDraft},
 		"check":   {check},
 	}}
 	var stages []string
@@ -198,7 +200,7 @@ func TestBuildRetriesAndChecksPhysics(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := strings.Join(m.tasks(), ","); got != "extract,extract,check" {
+	if got := strings.Join(m.tasks(), ","); got != "extract,extract,extract,check" {
 		t.Errorf("calls = %s", got)
 	}
 	if got := strings.Join(stages, ","); got != "extracting,linking,checking" {

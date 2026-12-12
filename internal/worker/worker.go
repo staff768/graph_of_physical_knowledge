@@ -135,7 +135,7 @@ func (w *Worker) process(ctx context.Context, up storage.Upload) {
 	case errors.Is(err, builder.ErrNoPhysics):
 		fail(msgNoPhysics, err)
 		return
-	case errors.As(err, &apiErr), errors.Is(err, context.DeadlineExceeded):
+	case llm.Retryable(err), errors.As(err, &apiErr), errors.Is(err, context.DeadlineExceeded):
 		fail(msgService, err)
 		return
 	case err != nil:

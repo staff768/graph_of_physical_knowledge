@@ -105,7 +105,7 @@ func (b *Builder) Build(ctx context.Context, doc document.Document, progress Pro
 
 	parts := b.split(doc)
 	for i, part := range parts {
-		note := "ищу понятия и формулы"
+		note := "ищу понятия и связи"
 		switch {
 		case len(parts) > 1 && part.page > 0:
 			note = fmt.Sprintf("страница %d из %d", part.page, len(parts))
@@ -224,21 +224,20 @@ func (b *Builder) ask(ctx context.Context, res *Result, task, system, user strin
 			{Role: "system", Text: system},
 			{Role: "user", Text: user, Images: images},
 		},
-		JSON: true,
-		// С большим запасом: сам граф — около 7 тыс. токенов, а «думающие» модели ещё
-		// столько же тратят на рассуждения. Оплачиваются только потраченные токены.
-		MaxTokens:   32000,
+		JSON:        true,
+		MaxTokens:   9000,
 		Temperature: 0.1,
 	}
 	var resp llm.Response
 	var err error
 	for attempt, delay := 0, 2*time.Second; attempt < 3; attempt, delay = attempt+1, delay*3 {
 		start := time.Now()
-		resp, err = b.LLM.Complete(ctx, req)
+		requestCtx, cancel := context.WithTimeout(ctx, 90*time.Second)
+		resp, err = b.LLM.Complete(requestCtx, req)
+		cancel()
 		b.log().Info("llm call", "task", task, "model", b.LLM.Name(), "duration", time.Since(start).Round(time.Millisecond),
 			"in", resp.Usage.InputTokens, "out", resp.Usage.OutputTokens, "err", err)
-		var apiErr *llm.APIError
-		if err == nil || !errors.As(err, &apiErr) || !apiErr.Retryable() {
+		if err == nil || !llm.Retryable(err) || attempt == 2 {
 			break
 		}
 		select {
