@@ -8,13 +8,14 @@ import type { NodeType } from '../api'
 const demoLink = graphPath(DEMO_GRAPH_ID, 'lightning')
 
 const steps = [
-  { icon: icons.fileUp, title: 'Конспект', text: 'PDF, DOCX или фото рукописных страниц' },
-  { icon: icons.sparkles, title: 'ИИ читает', text: 'Находит законы, величины, формулы и явления — с цитатами' },
-  { icon: icons.network, title: 'Граф', text: 'Связывает их: от законов к тому, что мы видим в жизни' },
+  { icon: icons.fileUp, title: 'Документы', text: 'PDF, DOCX, TXT или фото страниц' },
+  { icon: icons.sparkles, title: 'ИИ читает', text: 'Находит понятия и цитаты из документов' },
+  { icon: icons.network, title: 'Граф', text: 'Соединяет сведения из разных документов' },
   { icon: icons.fileText, title: 'Разбор', text: 'Цепочка причин и рассказ простыми словами' },
 ]
 
 const typeExamples: Record<NodeType, string> = {
+  concept: 'Категория, метод, объект',
   law: 'Закон Ома, закон Кулона',
   quantity: 'Сила тока, напряжение',
   formula: 'I = U/R, Q = I²Rt',
@@ -22,9 +23,9 @@ const typeExamples: Record<NodeType, string> = {
 }
 
 const reasons = [
-  { title: 'Видно, откуда что следует', text: 'Нажмите на явление — граф покажет законы и формулы, из которых оно вытекает, и что следует из него дальше.' },
-  { title: 'Всё по вашему конспекту', text: 'У каждого понятия — цитата из конспекта. То, что ИИ дополнил сам, отмечено пунктиром.' },
-  { title: 'Ошибки не пройдут мимо', text: 'Если в конспекте неверная формула, Физграф предупредит и покажет правильную.' },
+  { title: 'Видно, откуда что следует', text: 'Выберите понятие, чтобы увидеть его предпосылки и следствия.' },
+  { title: 'Переход к источнику', text: 'Ссылка в карточке открывает нужную страницу и подсвечивает строку цитаты.' },
+  { title: 'Дополнения модели', text: 'Пунктир отмечает связи, которые предложила модель.' },
 ]
 
 export function LandingPage() {
@@ -35,7 +36,7 @@ export function LandingPage() {
       <header className="landing-bar">
         <a className="landing-brand" href="/" onClick={linkClick('/')}>
           <img src={icons.brand} width={24} height={26} alt="" aria-hidden />
-          Физграф
+          Граф знаний
         </a>
         <nav className="landing-links" aria-label="Разделы">
           <a href={demoLink} onClick={linkClick(demoLink)}>
@@ -52,14 +53,14 @@ export function LandingPage() {
 
       <section className="landing-hero">
         <div className="landing-hero-text">
-          <p className="landing-eyebrow">Граф физических знаний</p>
-          <h1 className="landing-title">Физика — не список формул, а&nbsp;сеть причин.</h1>
+          <p className="landing-eyebrow">Граф знаний</p>
+          <h1 className="landing-title">Общий граф знаний из ваших документов</h1>
           <p className="landing-lead">
-            Загрузите конспект — Физграф соберёт из него граф законов, величин и явлений и покажет, как одно вытекает из другого.
+            Загрузите документы по одной теме. Граф объединит понятия и покажет связи между ними. Из карточки понятия можно перейти к месту в источнике.
           </p>
           <div className="landing-actions">
             <a className="button primary landing-cta" href="/new" onClick={linkClick('/new')}>
-              Построить граф по конспекту
+              Построить граф
               <Icon src={icons.arrowRight} size={16} />
             </a>
             <a className="button landing-cta" href={demoLink} onClick={linkClick(demoLink)}>
@@ -113,11 +114,11 @@ export function LandingPage() {
       </section>
 
       <section className="landing-final">
-        <h2 className="landing-h2">Начните со своего конспекта</h2>
+        <h2 className="landing-h2">Начните со своих документов</h2>
         <p>Около минуты на страницу. Регистрация не нужна.</p>
         <div className="landing-actions">
           <a className="button primary landing-cta" href="/new" onClick={linkClick('/new')}>
-            Загрузить конспект
+            Загрузить документы
           </a>
           <a className="button ghost landing-cta" href={demoLink} onClick={linkClick(demoLink)}>
             или открыть пример про электричество
@@ -125,7 +126,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      <footer className="landing-footer">Физграф · учебный проект по физике · 2026</footer>
+      <footer className="landing-footer">Граф знаний · 2026</footer>
     </div>
   )
 }

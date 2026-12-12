@@ -93,8 +93,8 @@ func (h *handler) upload(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusUnsupportedMediaType, msgUnsupported)
 			return
 		}
-		if len(headers) > 1 && !strings.HasPrefix(mime, "image/") {
-			writeError(w, http.StatusUnsupportedMediaType, "Несколько файлов можно загрузить, только если это фото страниц (JPG или PNG). Документ загружайте по одному.")
+		if len(files) > 0 && strings.HasPrefix(mime, "image/") != strings.HasPrefix(files[0].MIME, "image/") {
+			writeError(w, http.StatusUnsupportedMediaType, "Загрузите документы и изображения отдельными наборами.")
 			return
 		}
 		files = append(files, storage.File{Filename: filepath.Base(fh.Filename), MIME: mime, Data: data})
@@ -121,7 +121,11 @@ func (h *handler) upload(w http.ResponseWriter, r *http.Request) {
 	first := files[0].Filename
 	source := first
 	if len(files) > 1 {
-		source = fmt.Sprintf("%s и ещё %d фото", first, len(files)-1)
+		label := "файл(ов)"
+		if strings.HasPrefix(files[0].MIME, "image/") {
+			label = "фото"
+		}
+		source = fmt.Sprintf("%s и ещё %d %s", first, len(files)-1, label)
 	}
 	meta := domain.GraphMeta{ID: newGraphID(), Title: titleFromFilename(first), Source: source, Owner: ownerFrom(r)}
 	if err := u.Store.CreateFromUpload(r.Context(), meta, hash, files); err != nil {

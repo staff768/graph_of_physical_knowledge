@@ -46,6 +46,18 @@ func (s *Store) SaveGraphEdit(ctx context.Context, graphID, owner, revision, cop
 		if GraphRevision(current) != revision {
 			return ErrGraphChanged
 		}
+		sources := make(map[string]domain.Node, len(current.Nodes))
+		for _, node := range current.Nodes {
+			sources[node.Slug] = node
+		}
+		for i := range graph.Nodes {
+			node := &graph.Nodes[i]
+			original := sources[node.Slug]
+			node.SourceLocation = nil
+			if copyID == "" && node.Origin == original.Origin && node.SourceQuote == original.SourceQuote {
+				node.SourceLocation = original.SourceLocation
+			}
+		}
 		if copyID != "" {
 			_, err = tx.Exec(ctx, `
 				INSERT INTO graphs (id, title, section, source, owner)

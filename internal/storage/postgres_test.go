@@ -258,8 +258,8 @@ func TestUploadJobLifecycle(t *testing.T) {
 	}
 	var uploads int
 	_ = s.pool.QueryRow(ctx, `SELECT count(*) FROM uploads WHERE graph_id = 'test-job-1'`).Scan(&uploads)
-	if uploads != 0 {
-		t.Error("upload should be deleted after completion")
+	if uploads != len(up) {
+		t.Error("source files should be retained after completion")
 	}
 	saved, err := s.Graph(ctx, "test-job-1")
 	if err != nil {

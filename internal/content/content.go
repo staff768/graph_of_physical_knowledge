@@ -169,11 +169,17 @@ func TypeFor(from, to domain.NodeType) (domain.EdgeType, bool) {
 			return t, true
 		}
 	}
+	if from == domain.NodeConcept || to == domain.NodeConcept {
+		return domain.EdgeRequires, true
+	}
 	return "", false
 }
 
 // EdgeAllowed сообщает, допустима ли связь типа t между узлами этих типов.
 func EdgeAllowed(t domain.EdgeType, from, to domain.NodeType) bool {
+	if t == domain.EdgeRequires || t == domain.EdgePartOf {
+		return from.Valid() && to.Valid()
+	}
 	for _, pair := range allowedEdges[t] {
 		if pair[0] == from && pair[1] == to {
 			return true

@@ -30,8 +30,19 @@ var (
 
 // Page — текст одной страницы. Number = 0, если у формата нет страниц.
 type Page struct {
-	Number int
-	Text   string
+	Number       int
+	Text         string
+	OriginalText string
+	File         int
+	LocalPage    int
+}
+
+func (p Page) Lines() []string {
+	text := p.OriginalText
+	if text == "" {
+		text = p.Text
+	}
+	return strings.Split(text, "\n")
 }
 
 // Image — изображение, которое нужно прочитать модели со зрением.
@@ -91,7 +102,7 @@ func Parse(mime string, data []byte) (Document, error) {
 		if !utf8.Valid(data) {
 			return Document{}, fmt.Errorf("text file is not UTF-8: %w", ErrUnsupported)
 		}
-		return nonEmpty(Document{Pages: []Page{{Text: normalize(string(data))}}})
+		return nonEmpty(Document{Pages: []Page{{Text: normalize(string(data)), OriginalText: strings.ReplaceAll(strings.ReplaceAll(string(data), "\r\n", "\n"), "\r", "\n")}}})
 	}
 	return Document{}, ErrUnsupported
 }
@@ -102,24 +113,36 @@ type Input struct {
 	Data []byte
 }
 
-// ParseAll разбирает загрузку из одного или нескольких файлов. Несколько файлов —
-// это фото страниц рукописного конспекта: допускаются только изображения, их порядок
-// задаёт номера страниц. Документ (PDF, DOCX, TXT) загружается по одному.
+// ParseAll объединяет документы, сохраняя номера страниц внутри исходных файлов.
 func ParseAll(files []Input) (Document, error) {
-	switch {
-	case len(files) == 0:
+	if len(files) == 0 {
 		return Document{}, ErrNoText
-	case len(files) == 1:
-		return Parse(files[0].MIME, files[0].Data)
 	}
-	var doc Document
-	for _, f := range files {
-		if !strings.HasPrefix(f.MIME, "image/") {
-			return Document{}, fmt.Errorf("several files must all be images: %w", ErrUnsupported)
+	if len(files) == 1 {
+		doc, err := Parse(files[0].MIME, files[0].Data)
+		for i := range doc.Pages {
+			doc.Pages[i].LocalPage = doc.Pages[i].Number
 		}
-		doc.Images = append(doc.Images, Image{MIME: f.MIME, Data: f.Data})
+		return doc, err
 	}
-	return doc, nil
+	images := strings.HasPrefix(files[0].MIME, "image/")
+	var result Document
+	for i, f := range files {
+		if strings.HasPrefix(f.MIME, "image/") != images {
+			return Document{}, ErrUnsupported
+		}
+		doc, err := Parse(f.MIME, f.Data)
+		if err != nil {
+			return Document{}, fmt.Errorf("file %d: %w", i+1, err)
+		}
+		for _, p := range doc.Pages {
+			p.File, p.LocalPage = i, p.Number
+			p.Number = len(result.Pages) + 1
+			result.Pages = append(result.Pages, p)
+		}
+		result.Images = append(result.Images, doc.Images...)
+	}
+	return result, nil
 }
 
 // minTextPerPage — если текста меньше, считаем PDF сканом без текстового слоя.

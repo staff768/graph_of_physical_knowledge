@@ -172,14 +172,6 @@ export function GraphPage({ id }: { id: string }) {
                 {meta.canRename ? 'Редактировать граф' : 'Редактировать копию'}
               </button>
             )}
-            <button
-              className="button graph-source"
-              disabled
-              title={meta?.demo ? 'У демо-графа нет исходного конспекта' : 'Исходный файл удаляется сразу после построения графа, поэтому открыть его нельзя'}
-            >
-              <Icon src={icons.fileText} size={18} />
-              Источник
-            </button>
             <button className="button primary" onClick={share} disabled={meta?.status !== 'ready'}>
               <Icon src={icons.shareWhite} size={18} />
               {copied ? 'Ссылка скопирована' : 'Поделиться'}
@@ -284,6 +276,7 @@ export function GraphPage({ id }: { id: string }) {
             </div>
             <ConceptPanel
               graphId={id}
+              canOpenSource={!!meta?.canRename}
               nodes={nodesBySlug}
               source={meta?.demo ? undefined : meta?.source}
               consequences={consequences}

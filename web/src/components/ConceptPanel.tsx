@@ -16,6 +16,7 @@ export interface Consequence {
 
 interface Props {
   graphId: string
+  canOpenSource?: boolean
   nodes: Map<string, GraphNode>
   // Имя исходного файла — для подписи под цитатой.
   source?: string
@@ -58,6 +59,11 @@ export function ConceptPanel(props: Props) {
     return <Shell sheet={sheet}>{loading ? <p className="muted">Загрузка…</p> : <EmptyPanel nodes={nodes} onSelect={onSelect} />}</Shell>
   }
   const n = details.node
+  const location = props.canOpenSource ? n.sourceLocation : undefined
+  const sourceLabel = [
+    location?.page ? `стр. ${location.page}` : '',
+    location?.line ? `строка ${location.line}` : '',
+  ].filter(Boolean).join(', ')
   return (
     <Shell sheet={sheet}>
       <div className="panel-head">
@@ -71,6 +77,13 @@ export function ConceptPanel(props: Props) {
         <h2 className="concept-title">{n.title}</h2>
         <p className="concept-summary">{n.summary}</p>
       </div>
+
+      {location && (
+        <a className="accent-link" target="_blank" rel="noopener"
+          href={`/api/graphs/${encodeURIComponent(props.graphId)}/sources/${location.file}?page=${location.page ?? 0}${location.line ? `#line-${location.line}` : ''}`}>
+          {sourceLabel ? `Открыть источник · ${sourceLabel}` : 'Открыть источник'}
+        </a>
+      )}
 
       {n.warning && (
         <div className="warning-box" role="note">
@@ -179,11 +192,11 @@ function ConceptTab({ details, source, onSelect }: { details: NodeDetails; sourc
       {n.origin === 'explicit' && n.sourceQuote && (
         <section className="panel-section">
           <div className="source-head">
-            <span className="caption">В ВАШЕМ КОНСПЕКТЕ</span>
-            {n.sourcePage ? <span className="source-page">стр. {n.sourcePage}</span> : null}
+            <span className="caption">В ИСТОЧНИКЕ</span>
+            {!n.sourceLocation && n.sourcePage ? <span className="source-page">стр. {n.sourcePage}</span> : null}
           </div>
           <blockquote className="source-quote">«{n.sourceQuote}»</blockquote>
-          {source && (
+          {source && !n.sourceLocation && (
             <div className="source-file">
               <Icon src={icons.fileTextSmall} size={14} />
               {source}

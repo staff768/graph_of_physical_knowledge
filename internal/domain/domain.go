@@ -7,6 +7,7 @@ import "time"
 type NodeType string
 
 const (
+	NodeConcept    NodeType = "concept"
 	NodeLaw        NodeType = "law"        // фундаментальный закон или принцип
 	NodeQuantity   NodeType = "quantity"   // физическая величина
 	NodeFormula    NodeType = "formula"    // математическое соотношение
@@ -15,7 +16,7 @@ const (
 
 func (t NodeType) Valid() bool {
 	switch t {
-	case NodeLaw, NodeQuantity, NodeFormula, NodePhenomenon:
+	case NodeConcept, NodeLaw, NodeQuantity, NodeFormula, NodePhenomenon:
 		return true
 	}
 	return false
@@ -26,6 +27,8 @@ func (t NodeType) Valid() bool {
 type EdgeType string
 
 const (
+	EdgeRequires   EdgeType = "requires"
+	EdgePartOf     EdgeType = "part_of"
 	EdgeFormulates EdgeType = "formulates" // закон → формула: закон записывается формулой
 	EdgeUsedIn     EdgeType = "used_in"    // величина → формула: величина входит в формулу
 	EdgeDerives    EdgeType = "derives"    // формула → формула: одна выводится из другой
@@ -36,7 +39,7 @@ const (
 
 func (t EdgeType) Valid() bool {
 	switch t {
-	case EdgeFormulates, EdgeUsedIn, EdgeDerives, EdgeExplains, EdgeCauses, EdgeDefines:
+	case EdgeRequires, EdgePartOf, EdgeFormulates, EdgeUsedIn, EdgeDerives, EdgeExplains, EdgeCauses, EdgeDefines:
 		return true
 	}
 	return false
@@ -55,6 +58,12 @@ func (o Origin) Valid() bool {
 	return o == OriginManual || o == OriginExplicit || o == OriginInferred
 }
 
+type SourceLocation struct {
+	File int `json:"file"`
+	Page int `json:"page,omitempty"`
+	Line int `json:"line,omitempty"`
+}
+
 type Node struct {
 	Slug    string   `json:"slug"`
 	Type    NodeType `json:"type"`
@@ -71,11 +80,12 @@ type Node struct {
 	Example string `json:"example,omitempty"`
 
 	// Поля графов, построенных по конспекту.
-	Origin      Origin `json:"origin,omitempty" yaml:"-"`
-	SourceQuote string `json:"sourceQuote,omitempty" yaml:"-"` // цитата из конспекта
-	SourcePage  int    `json:"sourcePage,omitempty" yaml:"-"`  // страница цитаты, 0 — неизвестна
-	Note        string `json:"note,omitempty" yaml:"-"`        // пояснение к дополнению моделью
-	Warning     string `json:"warning,omitempty" yaml:"-"`     // возможная ошибка в конспекте
+	Origin         Origin          `json:"origin,omitempty" yaml:"-"`
+	SourceLocation *SourceLocation `json:"sourceLocation,omitempty" yaml:"-"`
+	SourceQuote    string          `json:"sourceQuote,omitempty" yaml:"-"` // цитата из конспекта
+	SourcePage     int             `json:"sourcePage,omitempty" yaml:"-"`  // страница цитаты, 0 — неизвестна
+	Note           string          `json:"note,omitempty" yaml:"-"`        // пояснение к дополнению моделью
+	Warning        string          `json:"warning,omitempty" yaml:"-"`     // возможная ошибка в конспекте
 }
 
 type Edge struct {

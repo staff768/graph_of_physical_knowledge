@@ -38,7 +38,7 @@ export function Nav({ active }: { active: Section }) {
         <div className="nav-brand-row">
           <a className="nav-brand" href="/" onClick={linkClick('/')}>
             <img src={icons.brand} width={27} height={29} alt="" aria-hidden />
-            <span className="nav-label">Физграф</span>
+            <span className="nav-label">Граф знаний</span>
           </a>
           <button className="nav-burger" onClick={toggle} aria-label={collapsed ? 'Развернуть меню' : 'Свернуть меню'}>
             <Icon src={icons.hamburger} size={20} />

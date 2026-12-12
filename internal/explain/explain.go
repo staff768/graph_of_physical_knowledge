@@ -52,6 +52,8 @@ var reasonTemplates = map[domain.EdgeType]string{
 	domain.EdgeDerives:    "Выводится из «%s»",
 	domain.EdgeExplains:   "Объясняется через «%s»",
 	domain.EdgeCauses:     "Вызвано явлением «%s»",
+	domain.EdgeRequires:   "Требует «%s»",
+	domain.EdgePartOf:     "Включает «%s»",
 	domain.EdgeDefines:    "Величина вводится через «%s»",
 }
 
@@ -69,6 +71,7 @@ var typeOrder = map[domain.NodeType]int{
 	domain.NodeQuantity:   1,
 	domain.NodeFormula:    2,
 	domain.NodePhenomenon: 3,
+	domain.NodeConcept:    4,
 }
 
 // Build строит разбор для узла target по подграфу его предков sub

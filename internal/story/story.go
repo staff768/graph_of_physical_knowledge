@@ -13,7 +13,7 @@ import (
 	"graph_of_physical_knowledge/internal/llm"
 )
 
-const systemPrompt = `Ты — учитель физики, который объясняет школьнику 8–11 класса, почему происходит явление.
+const systemPrompt = `Объясни читателю, как понятия и зависимости в цепочке приводят к выбранному узлу.
 Тебе дана цепочка понятий из графа знаний: законы, величины, формулы и явления, упорядоченные от оснований к цели, и связи между ними.
 
 Напиши связный рассказ о том, как из оснований получается цель:
@@ -59,6 +59,7 @@ func (t *Teller) Tell(ctx context.Context, exp explain.Explanation) (string, llm
 }
 
 var typeNames = map[domain.NodeType]string{
+	domain.NodeConcept:    "понятие",
 	domain.NodeLaw:        "закон",
 	domain.NodeQuantity:   "величина",
 	domain.NodeFormula:    "формула",

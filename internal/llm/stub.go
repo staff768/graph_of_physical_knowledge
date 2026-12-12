@@ -56,8 +56,16 @@ func (Stub) Complete(_ context.Context, req Request) (Response, error) {
 			end = sections[i+1][0]
 		}
 		law := fmt.Sprintf("topic-%d", i+1)
-		nodes = append(nodes, node{Slug: law, Type: "law", Title: title, Summary: title, Origin: "explicit", Quote: title})
-		for j, f := range stubFormula.FindAllString(text[loc[1]:end], 3) {
+		formulas := stubFormula.FindAllString(text[loc[1]:end], 3)
+		kind := "concept"
+		if len(formulas) != 0 {
+			kind = "law"
+		}
+		nodes = append(nodes, node{Slug: law, Type: kind, Title: title, Summary: title, Origin: "explicit", Quote: title})
+		if i > 0 {
+			edges = append(edges, edge{From: fmt.Sprintf("topic-%d", i), To: law, Type: "requires", Origin: "inferred"})
+		}
+		for j, f := range formulas {
 			f = strings.TrimSpace(f)
 			slug := fmt.Sprintf("formula-%d-%d", i+1, j+1)
 			nodes = append(nodes, node{Slug: slug, Type: "formula", Title: f, Summary: f, Formula: f, Origin: "explicit", Quote: f})

@@ -1,6 +1,6 @@
-export type NodeType = 'law' | 'quantity' | 'formula' | 'phenomenon'
+export type NodeType = 'concept' | 'law' | 'quantity' | 'formula' | 'phenomenon'
 
-export type EdgeType = 'formulates' | 'used_in' | 'derives' | 'explains' | 'causes' | 'defines'
+export type EdgeType = 'requires' | 'part_of' | 'formulates' | 'used_in' | 'derives' | 'explains' | 'causes' | 'defines'
 
 // '' (нет поля) — граф собран вручную, explicit — из конспекта, inferred — дополнено моделью.
 export type Origin = 'explicit' | 'inferred'
@@ -18,6 +18,7 @@ export interface GraphNode {
   origin?: Origin
   sourceQuote?: string
   sourcePage?: number
+  sourceLocation?: { file: number; page?: number; line?: number }
   note?: string
   warning?: string
 }

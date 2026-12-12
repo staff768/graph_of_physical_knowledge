@@ -65,16 +65,17 @@ type Draft struct {
 }
 
 type DraftNode struct {
-	Slug    string `json:"slug"`
-	Type    string `json:"type"`
-	Title   string `json:"title"`
-	Summary string `json:"summary"`
-	Formula string `json:"formula,omitempty"`
-	Unit    string `json:"unit,omitempty"`
-	Origin  string `json:"origin"`
-	Quote   string `json:"quote,omitempty"`
-	Page    int    `json:"page,omitempty"`
-	Note    string `json:"note,omitempty"`
+	SourceLocation *domain.SourceLocation `json:"-"`
+	Slug           string                 `json:"slug"`
+	Type           string                 `json:"type"`
+	Title          string                 `json:"title"`
+	Summary        string                 `json:"summary"`
+	Formula        string                 `json:"formula,omitempty"`
+	Unit           string                 `json:"unit,omitempty"`
+	Origin         string                 `json:"origin"`
+	Quote          string                 `json:"quote,omitempty"`
+	Page           int                    `json:"page,omitempty"`
+	Note           string                 `json:"note,omitempty"`
 }
 
 type DraftEdge struct {
@@ -435,23 +436,53 @@ func squash(s string) string {
 // Для изображений текста нет, и цитаты проверить нельзя — они принимаются как есть.
 func ground(d *Draft, doc document.Document, res *Result) {
 	if len(doc.Pages) == 0 {
-		return
-	}
-	pages := make([]string, len(doc.Pages))
-	for i, p := range doc.Pages {
-		pages[i] = squash(p.Text)
-	}
-	find := func(quote string) (page int, ok bool) {
-		q := squash(quote)
-		if utf8.RuneCountInString(q) < 3 {
-			return 0, false
-		}
-		for i, p := range pages {
-			if strings.Contains(p, q) {
-				return doc.Pages[i].Number, true
+		for i := range d.Nodes {
+			n := &d.Nodes[i]
+			if n.Page == 0 && len(doc.Images) == 1 {
+				n.Page = 1
+			}
+			if n.Origin == string(domain.OriginExplicit) && n.Quote != "" && n.Page > 0 && n.Page <= len(doc.Images) {
+				n.SourceLocation = &domain.SourceLocation{File: n.Page - 1, Page: 1}
 			}
 		}
-		return 0, false
+		return
+	}
+	type searchablePage struct {
+		text string
+		ends []int
+	}
+	pages := make([]searchablePage, len(doc.Pages))
+	for i, p := range doc.Pages {
+		var text strings.Builder
+		for _, line := range p.Lines() {
+			text.WriteString(squash(line))
+			pages[i].ends = append(pages[i].ends, text.Len())
+		}
+		pages[i].text = text.String()
+	}
+	find := func(quote string, preferred int) (int, *domain.SourceLocation) {
+		q := squash(quote)
+		if utf8.RuneCountInString(q) < 3 {
+			return 0, nil
+		}
+		for _, preferPage := range []bool{true, false} {
+			for i, p := range pages {
+				page := doc.Pages[i]
+				if (page.Number == preferred) != preferPage {
+					continue
+				}
+				offset := strings.Index(p.text, q)
+				if offset < 0 {
+					continue
+				}
+				for line, end := range p.ends {
+					if end > offset {
+						return page.Number, &domain.SourceLocation{File: page.File, Page: page.LocalPage, Line: line + 1}
+					}
+				}
+			}
+		}
+		return 0, nil
 	}
 	for i := range d.Nodes {
 		n := &d.Nodes[i]
@@ -459,8 +490,8 @@ func ground(d *Draft, doc document.Document, res *Result) {
 			n.Origin, n.Quote = string(domain.OriginInferred), ""
 			continue
 		}
-		page, ok := find(n.Quote)
-		if !ok {
+		page, location := find(n.Quote, n.Page)
+		if location == nil {
 			res.Fixes = append(res.Fixes, fmt.Sprintf("цитата узла %q не найдена в конспекте", n.Slug))
 			n.Origin, n.Quote, n.Page = string(domain.OriginInferred), "", 0
 			if n.Note == "" {
@@ -468,7 +499,7 @@ func ground(d *Draft, doc document.Document, res *Result) {
 			}
 			continue
 		}
-		n.Page = page
+		n.Page, n.SourceLocation = page, location
 	}
 	for i := range d.Edges {
 		e := &d.Edges[i]
@@ -478,7 +509,7 @@ func ground(d *Draft, doc document.Document, res *Result) {
 		}
 		// У связи цитата необязательна: связь, видимая из структуры конспекта, тоже явная.
 		if e.Quote != "" {
-			if _, ok := find(e.Quote); !ok {
+			if _, location := find(e.Quote, 0); location == nil {
 				e.Origin = string(domain.OriginInferred)
 			}
 		}
@@ -510,17 +541,18 @@ func (b *Builder) toGraph(d *Draft, res *Result) domain.Graph {
 			summary = n.Title
 		}
 		g.Nodes = append(g.Nodes, domain.Node{
-			Slug:        slug,
-			Type:        t,
-			Title:       strings.TrimSpace(n.Title),
-			Section:     strings.TrimSpace(d.Section),
-			Summary:     summary,
-			Formula:     strings.TrimSpace(n.Formula),
-			Unit:        strings.TrimSpace(n.Unit),
-			Origin:      domain.Origin(n.Origin),
-			SourceQuote: strings.TrimSpace(n.Quote),
-			SourcePage:  n.Page,
-			Note:        strings.TrimSpace(n.Note),
+			Slug:           slug,
+			Type:           t,
+			Title:          strings.TrimSpace(n.Title),
+			Section:        strings.TrimSpace(d.Section),
+			Summary:        summary,
+			Formula:        strings.TrimSpace(n.Formula),
+			Unit:           strings.TrimSpace(n.Unit),
+			Origin:         domain.Origin(n.Origin),
+			SourceQuote:    strings.TrimSpace(n.Quote),
+			SourcePage:     n.Page,
+			SourceLocation: n.SourceLocation,
+			Note:           strings.TrimSpace(n.Note),
 		})
 		d.Nodes[i].Slug = slug
 	}
