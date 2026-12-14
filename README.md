@@ -48,7 +48,7 @@ LLM_PROVIDER=openai
 LLM_BASE_URL=https://api.proxyapi.ru/v1
 LLM_API_KEY=
 LLM_MODEL=deepseek/deepseek-v4.1-flash
-LLM_REASONING_EFFORT=off
+LLM_REASONING_EFFORT=
 
 # Проверка формул и лимит загрузок на IP за час
 LLM_CHECK_PHYSICS=true
