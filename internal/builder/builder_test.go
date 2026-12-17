@@ -6,8 +6,10 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"slices"
 	"strings"
 	"testing"
+	"unicode/utf8"
 
 	"graph_of_physical_knowledge/internal/content"
 	"graph_of_physical_knowledge/internal/document"
@@ -32,6 +34,9 @@ func (s *scripted) Complete(_ context.Context, req llm.Request) (llm.Response, e
 	s.replies[req.Task] = queue[1:]
 	if err, ok := queue[0].(error); ok {
 		return llm.Response{}, err
+	}
+	if response, ok := queue[0].(llm.Response); ok {
+		return response, nil
 	}
 	return llm.Response{Text: queue[0].(string), Usage: llm.Usage{InputTokens: 100, OutputTokens: 50}}, nil
 }
@@ -156,15 +161,15 @@ func TestBuildMergesChunks(t *testing.T) {
 		{"from": "ohm-f", "to": "short", "type": "explains", "origin": "inferred"}
 	]}`
 	m := &scripted{replies: map[string][]any{"extract": {part1, part2}}}
-	res, err := (&Builder{LLM: m, ChunkRunes: 60}).Build(context.Background(), notes, nil)
+	res, err := (&Builder{LLM: m, ChunkRunes: 80}).Build(context.Background(), notes, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if len(m.calls) != 2 {
 		t.Fatalf("calls = %v, want two extract calls", m.tasks())
 	}
-	if !strings.Contains(m.calls[1].Messages[1].Text, "current (quantity): Сила тока") {
-		t.Error("second chunk should list nodes found so far")
+	if strings.Contains(m.calls[1].Messages[1].Text, "Сила тока") {
+		t.Error("second chunk must not include nodes or text from the first")
 	}
 	if len(res.Graph.Nodes) != 4 {
 		t.Errorf("nodes = %d, want 4 (duplicate merged)", len(res.Graph.Nodes))
@@ -203,7 +208,7 @@ func TestBuildRetriesAndChecksPhysics(t *testing.T) {
 	if got := strings.Join(m.tasks(), ","); got != "extract,extract,extract,check" {
 		t.Errorf("calls = %s", got)
 	}
-	if got := strings.Join(stages, ","); got != "extracting,linking,checking" {
+	if got := strings.Join(stages, ","); got != "extracting,extracting,extracting,linking,checking" {
 		t.Errorf("stages = %s", got)
 	}
 	for _, n := range res.Graph.Nodes {
@@ -362,40 +367,164 @@ func TestBuildLinksIsolatedConcepts(t *testing.T) {
 	if got := strings.Join(m.tasks(), ","); got != "extract,link" {
 		t.Errorf("calls = %s", got)
 	}
-	if !strings.Contains(m.calls[1].Messages[1].Text, "current (quantity)") || !strings.Contains(m.calls[1].Messages[1].Text, "Текст конспекта") {
-		t.Error("link request should list concepts and include the notes text")
+	if !strings.Contains(m.calls[1].Messages[1].Text, "current (quantity)") || strings.Contains(m.calls[1].Messages[1].Text, notes.Pages[0].Text) {
+		t.Error("link request should list only candidate pairs and excerpts")
 	}
 	if len(res.Graph.Edges) != 2 {
 		t.Errorf("edges = %+v", res.Graph.Edges)
 	}
 }
 
-func TestConnectivity(t *testing.T) {
-	d := Draft{
-		Nodes: []DraftNode{{Slug: "a"}, {Slug: "b"}, {Slug: "c"}, {Slug: "d"}},
-		Edges: []DraftEdge{{From: "a", To: "b"}, {From: "c", To: "ghost"}},
-	}
-	if iso, parts := connectivity(d); iso != 2 || parts != 3 {
-		t.Errorf("isolated = %d, parts = %d; want 2, 3", iso, parts)
-	}
-}
-
-func TestLinkAcceptsOnlyConnectingEdges(t *testing.T) {
+func TestLinkAcceptsOnlyProposedPairs(t *testing.T) {
 	d := Draft{
 		Nodes: []DraftNode{{Slug: "a", Type: "law"}, {Slug: "f", Type: "formula"}, {Slug: "q", Type: "quantity"}},
 		Edges: []DraftEdge{{From: "a", To: "f", Type: "formulates"}},
 	}
 	link := `{"edges": [
-		{"from": "a", "to": "f", "type": "formulates"},
-		{"from": "q", "to": "f", "type": "used_in"},
-		{"from": "q", "to": "a", "type": "used_in"},
-		{"from": "ghost", "to": "a", "type": "used_in"}
+		{"from": "a", "to": "f", "type": "formulates", "description": "Есть в графе"},
+		{"from": "q", "to": "a", "type": "used_in", "description": "Пары нет в запросе"},
+		{"from": "q", "to": "f", "type": "used_in", "description": "Величина входит в формулу"},
+		{"from": "ghost", "to": "a", "type": "used_in", "description": "Узла нет"}
 	]}`
 	m := &scripted{replies: map[string][]any{"link": {link}}}
 	var res Result
-	(&Builder{LLM: m}).link(context.Background(), &d, document.Document{}, &res)
-	// Принята только q→f: a→f уже есть, q→a соединяет уже соединённое, ghost неизвестен.
+	(&Builder{LLM: m}).linkBatch(context.Background(), &d, &res, []nodePair{{1, 2}}, nil)
 	if len(d.Edges) != 2 || d.Edges[1].From != "q" || d.Edges[1].To != "f" {
-		t.Errorf("edges = %+v", d.Edges)
+		t.Errorf("edges = %+v, want only a→f and q→f", d.Edges)
+	}
+}
+
+func TestBuildSplitsOnlyTruncatedFragment(t *testing.T) {
+	doc := document.Document{Pages: []document.Page{
+		{Number: 1, Text: "Положение о предприятии и его независимых подразделениях."},
+		{Number: 2, Text: `Мира Тестова работает в филиале.
+
+Директор утверждает отчёты.`},
+	}}
+	first := `{"nodes":[{"slug":"n1","type":"concept","title":"Предприятие","source":1},{"slug":"n2","type":"concept","title":"Подразделение","source":1}],"edges":[{"from":"n2","to":"n1","type":"part_of","source":1}]}`
+	left := `{"nodes":[{"slug":"n1","type":"concept","kind":"person","title":"Мира Тестова","source":2}]}`
+	right := `{"nodes":[{"slug":"n1","type":"concept","kind":"role","title":"Директор","source":3}]}`
+	m := &scripted{replies: map[string][]any{
+		"extract": {first, llm.Response{Truncated: true, Usage: llm.Usage{InputTokens: 170, OutputTokens: 9000}}, left, right},
+		"link":    {`{"edges":[]}`},
+	}}
+	res, err := (&Builder{LLM: m, ChunkRunes: 92}).Build(context.Background(), doc, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Graph.Nodes) != 4 || res.Usage.OutputTokens < 9150 {
+		t.Fatalf("nodes=%v usage=%+v", res.Graph.Nodes, res.Usage)
+	}
+	if len(m.calls) < 4 || !strings.Contains(m.calls[1].Messages[1].Text, "Директор") ||
+		strings.Contains(m.calls[2].Messages[1].Text, "Директор") || !strings.Contains(m.calls[3].Messages[1].Text, "Директор") {
+		t.Fatalf("calls=%+v", m.calls)
+	}
+	for _, node := range res.Graph.Nodes {
+		if node.Title == "Директор" && (node.SourceLocation == nil || node.SourceLocation.Page != 2 ||
+			node.SourceLocation.Line != 3 || node.SourceQuote != "Директор утверждает отчёты.") {
+			t.Errorf("source = %+v", node)
+		}
+	}
+}
+
+func TestBuildReportsFragmentWhenSplitBudgetExhausted(t *testing.T) {
+	var truncated []any
+	for range 4 {
+		truncated = append(truncated, llm.Response{Truncated: true, Usage: llm.Usage{OutputTokens: 9000}})
+	}
+	m := &scripted{replies: map[string][]any{"extract": truncated}}
+	res, err := (&Builder{LLM: m}).Build(context.Background(), notes, nil)
+	var incomplete *IncompleteExtraction
+	if !errors.As(err, &incomplete) || !strings.Contains(incomplete.Range, "страница 1") ||
+		len(m.calls) != 4 || res.Usage.OutputTokens != 36000 {
+		t.Fatalf("err=%v calls=%d usage=%+v", err, len(m.calls), res.Usage)
+	}
+}
+
+func TestBuildPeopleAndRolesKeepLocalIdentity(t *testing.T) {
+	doc := document.Document{Pages: []document.Page{
+		{Number: 1, LocalPage: 1, Text: "Мира Тестова — директор северного филиала."},
+		{Number: 2, File: 1, LocalPage: 1, Text: "Лина Тестова — директор южного филиала. Ведущий инженер назначается приказом."},
+	}}
+	first := `{"nodes":[{"slug":"n1","type":"concept","kind":"person","title":"Мира Тестова","source":1},{"slug":"n2","type":"concept","kind":"role","scope":"Северный филиал","title":"Директор","source":1}],"edges":[{"from":"n1","to":"n2","type":"part_of","source":1}]}`
+	second := `{"nodes":[{"slug":"n1","type":"concept","kind":"person","title":"Лина Тестова","source":2},{"slug":"n2","type":"concept","kind":"role","scope":"Южный филиал","title":"Директор","source":2},{"slug":"n3","type":"concept","kind":"role","title":"Ведущий инженер","source":2}],"edges":[{"from":"n1","to":"n2","type":"part_of","source":2}]}`
+	m := &scripted{replies: map[string][]any{"extract": {first, second}, "link": {`{"edges":[]}`}}}
+	res, err := (&Builder{LLM: m, CheckPhysics: true}).Build(context.Background(), doc, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Graph.Nodes) != 5 || len(res.Graph.Edges) != 2 || slices.Contains(m.tasks(), "check") {
+		t.Fatalf("graph=%+v tasks=%v", res.Graph, m.tasks())
+	}
+	bySlug := make(map[string]domain.Node)
+	for _, node := range res.Graph.Nodes {
+		bySlug[node.Slug] = node
+		if node.Type != domain.NodeConcept || node.SourceLocation == nil || node.SourceLocation.Page != 1 {
+			t.Errorf("unexpected node or source: %+v", node)
+		}
+	}
+	for _, edge := range res.Graph.Edges {
+		from, to := bySlug[edge.From], bySlug[edge.To]
+		if to.Title != "Директор" || from.SourceLocation.File != to.SourceLocation.File {
+			t.Errorf("crossed local IDs: %v → %v", from, to)
+		}
+	}
+}
+
+func TestSplitPreservesTextAndFileBoundaries(t *testing.T) {
+	longLine := strings.Repeat("молекула", 37)
+	doc := document.Document{Pages: []document.Page{
+		{Number: 1, Text: "1. Начало раздела\n" + longLine + "\n\n1.1. Конец раздела"},
+		{Number: 2, File: 1, LocalPage: 1, Text: "Другой файл. Следующий абзац."},
+	}}
+	const limit = 100
+	var text strings.Builder
+	var lastID int
+	parts := (&Builder{ChunkRunes: limit}).split(doc)
+	for _, part := range parts {
+		runes := 0
+		for _, span := range part.spans {
+			if span.file != part.spans[0].file {
+				t.Fatal("chunk crosses a file boundary")
+			}
+			if span.id <= lastID {
+				t.Fatalf("source ID %d follows %d", span.id, lastID)
+			}
+			lastID = span.id
+			runes += utf8.RuneCountInString(fmt.Sprintf("[%d]\n%s\n\n", span.id, span.text))
+			text.WriteString(span.text)
+		}
+		if runes > limit {
+			t.Fatalf("chunk size %d > %d", runes, limit)
+		}
+	}
+	if squash(text.String()) != squash(doc.Text()) {
+		t.Fatal("chunking lost or reordered text")
+	}
+}
+
+func TestLinkBatchesReferencesAndReusesEvidence(t *testing.T) {
+	const evidence = "Орган назначает руководителя филиала."
+	d := Draft{Nodes: []DraftNode{
+		{Slug: "organ", Type: "concept", Title: "Орган", Quote: evidence},
+		{Slug: "role", Type: "concept", Title: "Руководитель"},
+		{Slug: "branch", Type: "concept", Title: "Филиал"},
+	}}
+	m := &scripted{replies: map[string][]any{"link": {`{"edges":[]}`}}}
+	(&Builder{LLM: m}).linkBatch(context.Background(), &d, &Result{}, []nodePair{{0, 1}, {0, 2}}, nil)
+	if len(m.calls) != 1 || strings.Count(m.calls[0].Messages[1].Text, evidence) != 1 {
+		t.Fatalf("repeated evidence: %v", m.calls)
+	}
+}
+
+func TestCandidatePairsPreferExplicitReferences(t *testing.T) {
+	d := Draft{Nodes: []DraftNode{
+		{Slug: "a", Title: "Право подписи", fragment: 1, source: &sourceSpan{id: 1, text: "См. пункт 7.4."}},
+		{Slug: "b", Title: "Филиал", fragment: 1, source: &sourceSpan{id: 2, text: "Порядок открытия."}},
+		{Slug: "c", Title: "Полномочие руководителя", fragment: 4, source: &sourceSpan{id: 20, text: "7.4. Руководитель подписывает отчёт."}},
+	}}
+	pairs := linkCandidates(&d)
+	if len(pairs) == 0 || pairs[0] != (nodePair{0, 2}) {
+		t.Fatalf("first candidate is not the referenced provision: %v", pairs)
 	}
 }

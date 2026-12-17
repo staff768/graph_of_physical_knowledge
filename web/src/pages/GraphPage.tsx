@@ -4,6 +4,7 @@ import { api, type Explanation, type GraphNode, type NodeDetails, type NodeType 
 import { ConceptPanel, type Tab } from '../components/ConceptPanel'
 import { GraphEditor } from '../components/GraphEditor'
 import { GraphView } from '../components/GraphView'
+import { GroupedGraphView } from '../components/GroupedGraphView'
 import { Search } from '../components/Search'
 import { Tex } from '../components/Tex'
 import { FailedView, ProcessingView } from '../components/ProcessingView'
@@ -16,9 +17,14 @@ import { linkClick, navigate, useLocation } from '../router'
 
 type View = 'graph' | 'list'
 
+function graphViewPath(id: string, slug: string | null, grouped: boolean) {
+  return graphPath(id, slug) + (grouped ? (slug ? '&groups=1' : '?groups=1') : '')
+}
+
 export function GraphPage({ id }: { id: string }) {
   const { query } = useLocation()
   const selected = query.get('n')
+  const grouped = query.get('groups') === '1'
   const [version, setVersion] = useState(0)
   const { data: graph, error: graphError, notFound } = useGraph(id, version)
   const meta = graph?.meta
@@ -35,8 +41,16 @@ export function GraphPage({ id }: { id: string }) {
   const [error, setError] = useState<string | null>(null)
   const [tab, setTab] = useState<Tab>('chain')
   const [view, setView] = useState<View>('graph')
+  const [showInferredEdges, setShowInferredEdges] = useState(false)
+  const visibleGraph = useMemo(() => {
+    if (!graph || showInferredEdges) return graph
+    const edges = graph.edges.filter((edge) => edge.origin !== 'inferred')
+    return edges.length === graph.edges.length ? graph : { nodes: graph.nodes, edges }
+  }, [graph, showInferredEdges])
   // На большом графе цепочку читать удобнее отдельно; весь граф — по кнопке в легенде.
   const [chainOnly, setChainOnly] = useState(true)
+  const [groupChainOnly, setGroupChainOnly] = useState(false)
+  const activeChainOnly = grouped ? groupChainOnly : chainOnly
   const [hiddenTypes, setHiddenTypes] = useState<Set<NodeType>>(new Set())
   const [focus, setFocus] = useState<{ slug: string; seq: number } | null>(null)
   const [editing, setEditing] = useState(false)
@@ -45,7 +59,14 @@ export function GraphPage({ id }: { id: string }) {
   const isPhone = useMediaQuery('(max-width: 680px)')
   const [sheetOpen, setSheetOpen] = useState(false)
 
-  const select = useCallback((slug: string | null) => navigate(graphPath(id, slug), { replace: true }), [id])
+  const select = useCallback((slug: string | null) => navigate(graphViewPath(id, slug, grouped), { replace: true }), [id, grouped])
+  const selectFromSearch = (slug: string) => {
+    if (grouped) {
+      setView('graph')
+      setGroupChainOnly(false)
+    }
+    select(slug)
+  }
 
   useEffect(() => {
     if (!selected) return
@@ -198,7 +219,7 @@ export function GraphPage({ id }: { id: string }) {
               select(next)
               reload()
             } else {
-              navigate(graphPath(savedID, next))
+              navigate(graphViewPath(savedID, next, grouped))
             }
           }}
         />
@@ -220,26 +241,53 @@ export function GraphPage({ id }: { id: string }) {
                 Список понятий
               </button>
             </div>
-            <Search key={version} graphId={id} onSelect={select} />
+            {view === 'graph' && !!graph?.nodes.length && (
+              <button
+                type="button"
+                className="graph-group-toggle"
+                aria-pressed={grouped}
+                onClick={() => {
+                  setGroupChainOnly(false)
+                  navigate(graphViewPath(id, selected, !grouped), { replace: true })
+                }}
+              >
+                <Icon src={icons.networkTab} size={16} />
+                {grouped ? 'Разгруппировать' : 'Сгруппировать'}
+              </button>
+            )}
+            <Search key={version} graphId={id} onSelect={selectFromSearch} />
           </div>
 
           <div className="workspace">
             <div className="workspace-main">
-              {!graph ? (
+              {!graph || !visibleGraph ? (
                 <div className="placeholder">{graphError ? `Не удалось загрузить граф: ${graphError}` : 'Загрузка графа…'}</div>
               ) : view === 'graph' ? (
                 <>
-                  <GraphView
-                    graph={graph}
+                  {grouped ? (
+                    <GroupedGraphView
+                      graph={graph}
+                      visibleGraph={visibleGraph}
+                      selected={selected}
+                      chain={chainSet}
+                      chainOnly={activeChainOnly && !!chainSet}
+                      hiddenTypes={hiddenTypes}
+                      focus={focus}
+                      onSelect={select}
+                    />
+                  ) : <GraphView
+                    graph={visibleGraph}
                     selected={selected}
                     chain={chainSet}
                     chainOnly={chainOnly && !!chainSet}
                     hiddenTypes={hiddenTypes}
                     focus={focus}
                     onSelect={select}
-                  />
+                  />}
                   <div className="legend">
-                    {chainSet ? (
+                    {grouped && !activeChainOnly ? (
+                      <span className="legend-item muted">Нажмите на группу, вершину или счётчик связей</span>
+                    ) : chainSet ? (
                       <span className="legend-item">
                         <Icon src={icons.legendDot} size={7} className="accent" />
                         Выбранное понятие и его связи
@@ -248,15 +296,18 @@ export function GraphPage({ id }: { id: string }) {
                       <span className="legend-item muted">Нажмите на понятие, чтобы увидеть его цепочку</span>
                     )}
                     {fromNotes && (
-                      <>
-                        <span className="legend-item">
-                          <span className="legend-line" /> Из конспекта
-                        </span>
-                        <span className="legend-item">
-                          <span className="legend-line dashed" /> Дополнено ИИ
-                        </span>
-                      </>
+                      <span className="legend-item">
+                        <span className="legend-line" /> Из конспекта
+                      </span>
                     )}
+                    <button
+                      type="button"
+                      className={showInferredEdges ? 'legend-toggle graph-ai-toggle on' : 'legend-toggle graph-ai-toggle'}
+                      aria-pressed={showInferredEdges}
+                      onClick={() => setShowInferredEdges((current) => !current)}
+                    >
+                      <span className="legend-line dashed" /> Связи ИИ
+                    </button>
                     {nodeTypeOrder.map((t) => (
                       <button key={t} className={hiddenTypes.has(t) ? 'legend-toggle off' : 'legend-toggle'} onClick={() => toggleType(t)} aria-pressed={!hiddenTypes.has(t)}>
                         <span className="type-dot" style={{ background: nodeTypes[t].color }} />
@@ -264,8 +315,8 @@ export function GraphPage({ id }: { id: string }) {
                       </button>
                     ))}
                     {chainSet && (
-                      <button className="legend-toggle on" onClick={() => setChainOnly((v) => !v)}>
-                        {chainOnly ? 'Показать весь граф' : 'Только цепочка'}
+                      <button className="legend-toggle on" onClick={() => (grouped ? setGroupChainOnly : setChainOnly)((v) => !v)}>
+                        {activeChainOnly ? (grouped ? 'Вернуться к группам' : 'Показать весь граф') : 'Только цепочка'}
                       </button>
                     )}
                   </div>
