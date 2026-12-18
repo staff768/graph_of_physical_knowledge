@@ -84,10 +84,13 @@ func run() error {
 		fmt.Println("  ✓ граф прошёл проверку структуры")
 	}
 
-	explicitNodes, inferredEdges := 0, 0
+	citedNodes, inferredEdges := 0, 0
 	for _, n := range g.Nodes {
-		if n.Origin == domain.OriginExplicit {
-			explicitNodes++
+		for _, source := range n.Sources {
+			if strings.TrimSpace(source.Quote) != "" {
+				citedNodes++
+				break
+			}
 		}
 	}
 	for _, e := range g.Edges {
@@ -95,7 +98,7 @@ func run() error {
 			inferredEdges++
 		}
 	}
-	fmt.Printf("  понятий с цитатой из конспекта: %d из %d (%.0f%%)\n", explicitNodes, len(g.Nodes), pct(explicitNodes, len(g.Nodes)))
+	fmt.Printf("  понятий с цитатой из конспекта: %d из %d (%.0f%%)\n", citedNodes, len(g.Nodes), pct(citedNodes, len(g.Nodes)))
 	fmt.Printf("  связей, дополненных моделью:    %d из %d (%.0f%%)\n", inferredEdges, len(g.Edges), pct(inferredEdges, len(g.Edges)))
 	iso, parts := graphConnectivity(g)
 	fmt.Printf("  понятий без связей:             %d, отдельных частей графа: %d\n", iso, parts)
@@ -195,13 +198,14 @@ func matchesAnyWarning(n domain.Node, groups [][]string) bool {
 	return false
 }
 
-// similar: одна строка содержит другую без учёта регистра, пробелов и тире.
+// Название узла должно содержать вариант из эталона. Обратная проверка
+// ошибочно засчитывала «Сопротивление» как «Внутреннее сопротивление».
 func similar(a, b string) bool {
 	a, b = key(a), key(b)
 	if a == "" || b == "" {
 		return false
 	}
-	return strings.Contains(a, b) || strings.Contains(b, a)
+	return strings.Contains(a, b)
 }
 
 func key(s string) string {

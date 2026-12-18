@@ -27,6 +27,19 @@ import (
 // ErrNoPhysics — модель не нашла в конспекте физических понятий.
 var ErrNoPhysics = errors.New("no physics concepts found")
 
+var errTruncated = errors.New("ответ модели оборвался на лимите токенов")
+
+// IncompleteExtraction describes a required fragment that exceeded the response limit.
+type IncompleteExtraction struct {
+	Range string
+}
+
+func (e *IncompleteExtraction) Error() string {
+	return fmt.Sprintf("%s: %v", e.Range, errTruncated)
+}
+
+func (e *IncompleteExtraction) Unwrap() error { return errTruncated }
+
 // Этапы построения для отображения пользователю.
 const (
 	StageReading    = "reading"
@@ -58,6 +71,7 @@ type Result struct {
 
 // Draft — граф в том виде, в котором его возвращает модель.
 type Draft struct {
+	Profile string      `json:"profile,omitempty"`
 	Title   string      `json:"title"`
 	Section string      `json:"section"`
 	Nodes   []DraftNode `json:"nodes"`
@@ -65,19 +79,31 @@ type Draft struct {
 }
 
 type DraftNode struct {
-	Slug    string `json:"slug"`
-	Type    string `json:"type"`
-	Title   string `json:"title"`
-	Summary string `json:"summary"`
-	Formula string `json:"formula,omitempty"`
-	Unit    string `json:"unit,omitempty"`
-	Origin  string `json:"origin"`
-	Quote   string `json:"quote,omitempty"`
-	Page    int    `json:"page,omitempty"`
-	Note    string `json:"note,omitempty"`
+	profile        string
+	Path           []string `json:"path,omitempty"`
+	sources        []domain.Citation
+	SourceLocation *domain.SourceLocation `json:"-"`
+	Source         int                    `json:"source,omitempty"`
+	Kind           string                 `json:"kind,omitempty"`
+	Scope          string                 `json:"scope,omitempty"`
+	source         *sourceSpan
+	fragment       int
+	Slug           string `json:"slug"`
+	Type           string `json:"type"`
+	Title          string `json:"title"`
+	Summary        string `json:"summary"`
+	Formula        string `json:"formula,omitempty"`
+	Unit           string `json:"unit,omitempty"`
+	Origin         string `json:"origin"`
+	Quote          string `json:"quote,omitempty"`
+	Page           int    `json:"page,omitempty"`
+	Note           string `json:"note,omitempty"`
 }
 
 type DraftEdge struct {
+	location    *domain.SourceLocation
+	photo       bool
+	Source      int    `json:"source,omitempty"`
 	From        string `json:"from"`
 	To          string `json:"to"`
 	Type        string `json:"type"`
@@ -96,6 +122,10 @@ func (b *Builder) log() *slog.Logger {
 
 // Build строит граф по документу. progress может быть nil.
 func (b *Builder) Build(ctx context.Context, doc document.Document, progress Progress) (Result, error) {
+	if len(doc.Pages) == 1 && content.IsModule(doc.Pages[0].OriginalText) {
+		module, err := content.ParseModule(doc.Pages[0].OriginalText)
+		return Result{Title: module.Meta.Title, Section: module.Meta.Section, Graph: module.Graph}, err
+	}
 	if progress == nil {
 		progress = func(string, string) {}
 	}
@@ -104,140 +134,83 @@ func (b *Builder) Build(ctx context.Context, doc document.Document, progress Pro
 
 	parts := b.split(doc)
 	for i, part := range parts {
-		note := "ищу понятия и формулы"
-		switch {
-		case len(parts) > 1 && part.page > 0:
-			note = fmt.Sprintf("страница %d из %d", part.page, len(parts))
-		case len(parts) > 1:
-			note = fmt.Sprintf("часть %d из %d", i+1, len(parts))
+		if err := b.extract(ctx, &res, &draft, part, i+1, len(parts), 0, progress); err != nil {
+			return res, err
 		}
-		if n := len(draft.Nodes); n > 0 {
-			note += fmt.Sprintf(" · найдено %d %s", n, plural(n, "понятие", "понятия", "понятий"))
-		}
-		progress(StageExtracting, note)
-
-		user := part.text
-		if len(draft.Nodes) > 0 {
-			user = knownNodes(draft) + "\n\nКонспект (продолжение):\n" + part.text
-		}
-		var d Draft
-		if err := b.ask(ctx, &res, "extract", extractPrompt, user, part.images, &d); err != nil {
-			return Result{}, err
-		}
-		merge(&draft, d)
 	}
 	if len(draft.Nodes) < 2 {
-		return Result{}, ErrNoPhysics
+		return res, ErrNoPhysics
 	}
 
-	progress(StageLinking, fmt.Sprintf("найдено %d %s, проверяю связи", len(draft.Nodes), plural(len(draft.Nodes), "понятие", "понятия", "понятий")))
-	// Страницы и части разбираются по отдельности, и связей между ними мало:
-	// отдельный проход связывает одиночные понятия и куски графа.
-	if isolated, parts := connectivity(draft); isolated > 0 || parts > 1 {
-		progress(StageLinking, fmt.Sprintf("связываю понятия: без связей %d, отдельных частей %d", isolated, parts))
-		b.link(ctx, &draft, doc, &res)
-	}
 	ground(&draft, doc, &res)
-	g := b.toGraph(&draft, &res)
-	// Ошибки структуры исправляются на месте: поменять тип или направление связи,
-	// разорвать цикл. Повторная генерация моделью медленная и помогала хуже.
-	g = enforce(g, &res)
-	if err := content.Validate(g); err != nil {
-		b.log().Warn("graph is still invalid after enforce", "err", err)
-		res.Fixes = append(res.Fixes, "граф не прошёл проверку: "+truncateRunes(err.Error(), 300))
+	progress(StageLinking, fmt.Sprintf("найдено %d %s, проверяю связи", len(draft.Nodes), plural(len(draft.Nodes), "понятие", "понятия", "понятий")))
+	// Optional model passes must leave time for graph validation and persistence.
+	extraCtx := ctx
+	if deadline, ok := ctx.Deadline(); ok {
+		var cancel context.CancelFunc
+		extraCtx, cancel = context.WithDeadline(ctx, deadline.Add(-15*time.Second))
+		defer cancel()
 	}
+	b.link(extraCtx, &draft, &res, progress)
+	if err := ctx.Err(); err != nil {
+		return res, err
+	}
+	g := enforce(b.toGraph(&draft, &res), &res)
 	if len(g.Nodes) < 2 {
-		return Result{}, ErrNoPhysics
+		return res, ErrNoPhysics
+	}
+	if err := content.Validate(g); err != nil {
+		return res, fmt.Errorf("validate graph: %w", err)
 	}
 
-	if b.CheckPhysics {
-		progress(StageChecking, "проверяю формулы")
-		b.checkPhysics(ctx, &g, &res)
+	if b.CheckPhysics && extraCtx.Err() == nil {
+		b.checkPhysics(extraCtx, &g, &res, progress)
+	}
+	if extraCtx.Err() == context.DeadlineExceeded && ctx.Err() == nil {
+		res.Fixes = append(res.Fixes, "время на дополнительную проверку графа истекло")
+	}
+	if err := ctx.Err(); err != nil {
+		return res, err
 	}
 
+	g = consolidateStudy(g, &res)
+	if err := content.Validate(g); err != nil {
+		return res, fmt.Errorf("validate consolidated graph: %w", err)
+	}
 	res.Title = strings.TrimSpace(draft.Title)
 	res.Section = strings.TrimSpace(draft.Section)
 	res.Graph = g
 	return res, nil
 }
 
-type part struct {
-	text   string
-	images []llm.Image
-	page   int // номер страницы для частей-фото, 0 — для текста
-}
-
-// split режет документ на части: изображения — по одному, текст — по страницам
-// до ChunkRunes символов. Страницы помечаются [стр. N], чтобы модель указывала их в цитатах.
-func (b *Builder) split(doc document.Document) []part {
-	var parts []part
-	for i, img := range doc.Images {
-		text := "Конспект — на изображении. Прочитай его внимательно, включая рукописный текст и формулы."
-		if len(doc.Images) > 1 {
-			text = fmt.Sprintf("Страница %d из %d конспекта — на изображении. Прочитай её внимательно, включая рукописный текст и формулы. "+
-				"У всех понятий и связей, взятых с этой страницы, укажи page = %d.", i+1, len(doc.Images), i+1)
-		}
-		parts = append(parts, part{text: text, images: []llm.Image{{MIME: img.MIME, Data: img.Data}}, page: i + 1})
-	}
-	limit := b.ChunkRunes
-	if limit <= 0 {
-		limit = 12000
-	}
-	var cur strings.Builder
-	flush := func() {
-		if strings.TrimSpace(cur.String()) != "" {
-			parts = append(parts, part{text: "Конспект:\n" + cur.String()})
-		}
-		cur.Reset()
-	}
-	for _, p := range doc.Pages {
-		text := p.Text
-		if p.Number > 0 {
-			text = fmt.Sprintf("[стр. %d]\n%s", p.Number, p.Text)
-		}
-		if cur.Len() > 0 && utf8.RuneCountInString(cur.String())+utf8.RuneCountInString(text) > limit {
-			flush()
-		}
-		cur.WriteString(text)
-		cur.WriteString("\n\n")
-	}
-	flush()
-	return parts
-}
-
-func knownNodes(d Draft) string {
-	var sb strings.Builder
-	sb.WriteString(knownNodesIntro)
-	for _, n := range d.Nodes {
-		fmt.Fprintf(&sb, "\n- %s (%s): %s", n.Slug, n.Type, n.Title)
-	}
-	return sb.String()
-}
-
 // ask отправляет запрос модели и разбирает JSON-ответ в out.
 // Сбои провайдера и лимиты повторяются с паузой.
-func (b *Builder) ask(ctx context.Context, res *Result, task, system, user string, images []llm.Image, out any) error {
+func (b *Builder) ask(ctx context.Context, res *Result, task, system, user string, images []llm.Image, out any, onRetry func()) error {
 	req := llm.Request{
 		Task: task,
 		Messages: []llm.Message{
 			{Role: "system", Text: system},
 			{Role: "user", Text: user, Images: images},
 		},
-		JSON: true,
-		// С большим запасом: сам граф — около 7 тыс. токенов, а «думающие» модели ещё
-		// столько же тратят на рассуждения. Оплачиваются только потраченные токены.
-		MaxTokens:   32000,
+		JSON:        true,
+		MaxTokens:   9000,
 		Temperature: 0.1,
 	}
 	var resp llm.Response
 	var err error
 	for attempt, delay := 0, 2*time.Second; attempt < 3; attempt, delay = attempt+1, delay*3 {
+		if attempt > 0 && onRetry != nil {
+			onRetry()
+		}
 		start := time.Now()
-		resp, err = b.LLM.Complete(ctx, req)
+		requestCtx, cancel := context.WithTimeout(ctx, 90*time.Second)
+		resp, err = b.LLM.Complete(requestCtx, req)
+		cancel()
+		res.Usage.InputTokens += resp.Usage.InputTokens
+		res.Usage.OutputTokens += resp.Usage.OutputTokens
 		b.log().Info("llm call", "task", task, "model", b.LLM.Name(), "duration", time.Since(start).Round(time.Millisecond),
-			"in", resp.Usage.InputTokens, "out", resp.Usage.OutputTokens, "err", err)
-		var apiErr *llm.APIError
-		if err == nil || !errors.As(err, &apiErr) || !apiErr.Retryable() {
+			"in", resp.Usage.InputTokens, "out", resp.Usage.OutputTokens, "truncated", resp.Truncated, "attempt", attempt+1, "err", err)
+		if err == nil || !llm.Retryable(err) || attempt == 2 {
 			break
 		}
 		select {
@@ -249,115 +222,13 @@ func (b *Builder) ask(ctx context.Context, res *Result, task, system, user strin
 	if err != nil {
 		return err
 	}
-	res.Usage.InputTokens += resp.Usage.InputTokens
-	res.Usage.OutputTokens += resp.Usage.OutputTokens
 	if resp.Truncated {
-		return fmt.Errorf("%s: ответ модели оборвался на лимите токенов (%d на выходе): уменьшите ChunkRunes или LLM_REASONING_EFFORT",
-			task, resp.Usage.OutputTokens)
+		return fmt.Errorf("%s: %w (%d на выходе)", task, errTruncated, resp.Usage.OutputTokens)
 	}
 	if err := parseJSON(resp.Text, out); err != nil {
 		return fmt.Errorf("%s: model returned invalid JSON: %w", task, err)
 	}
 	return nil
-}
-
-// connectivity считает понятия без связей и число связных частей черновика.
-func connectivity(d Draft) (isolated, parts int) {
-	parent := map[string]string{}
-	var find func(string) string
-	find = func(x string) string {
-		if parent[x] != x {
-			parent[x] = find(parent[x])
-		}
-		return parent[x]
-	}
-	for _, n := range d.Nodes {
-		parent[n.Slug] = n.Slug
-	}
-	degree := map[string]int{}
-	for _, e := range d.Edges {
-		if _, ok := parent[e.From]; !ok {
-			continue
-		}
-		if _, ok := parent[e.To]; !ok {
-			continue
-		}
-		degree[e.From]++
-		degree[e.To]++
-		parent[find(e.From)] = find(e.To)
-	}
-	roots := map[string]bool{}
-	for _, n := range d.Nodes {
-		roots[find(n.Slug)] = true
-		if degree[n.Slug] == 0 {
-			isolated++
-		}
-	}
-	return isolated, len(roots)
-}
-
-// linkTextLimit — сколько текста конспекта прикладывать к запросу связывания.
-const linkTextLimit = 12000
-
-// link просит модель связать одиночные понятия и отдельные части графа.
-// Сбой не ломает построение: граф просто останется менее связным.
-func (b *Builder) link(ctx context.Context, d *Draft, doc document.Document, res *Result) {
-	var sb strings.Builder
-	sb.WriteString("Понятия:\n")
-	for _, n := range d.Nodes {
-		fmt.Fprintf(&sb, "- %s (%s): %s — %s\n", n.Slug, n.Type, n.Title, n.Summary)
-	}
-	sb.WriteString("\nУже проведённые связи:\n")
-	for _, e := range d.Edges {
-		fmt.Fprintf(&sb, "- %s -[%s]-> %s\n", e.From, e.Type, e.To)
-	}
-	if text := doc.Text(); text != "" {
-		r := []rune(text)
-		if len(r) > linkTextLimit {
-			r = r[:linkTextLimit]
-		}
-		sb.WriteString("\nТекст конспекта:\n")
-		sb.WriteString(string(r))
-	}
-	var out struct {
-		Edges []DraftEdge `json:"edges"`
-	}
-	if err := b.ask(ctx, res, "link", linkPrompt, sb.String(), nil, &out); err != nil {
-		res.Fixes = append(res.Fixes, "связывание не удалось: "+err.Error())
-		return
-	}
-	// Берём только связи, которые соединяют разные части графа: каждая принятая связь
-	// объединяет две части, поэтому лишних «для количества» не бывает.
-	parent := map[string]string{}
-	var find func(string) string
-	find = func(x string) string {
-		if parent[x] != x {
-			parent[x] = find(parent[x])
-		}
-		return parent[x]
-	}
-	for _, n := range d.Nodes {
-		parent[n.Slug] = n.Slug
-	}
-	for _, e := range d.Edges {
-		if _, ok := parent[e.From]; ok {
-			if _, ok := parent[e.To]; ok {
-				parent[find(e.From)] = find(e.To)
-			}
-		}
-	}
-	accepted := 0
-	for _, e := range out.Edges {
-		_, okFrom := parent[e.From]
-		_, okTo := parent[e.To]
-		if !okFrom || !okTo || find(e.From) == find(e.To) {
-			continue
-		}
-		parent[find(e.From)] = find(e.To)
-		d.Edges = append(d.Edges, e)
-		accepted++
-	}
-	res.Fixes = append(res.Fixes, fmt.Sprintf("связывание: принято %d из %d предложенных связей", accepted, len(out.Edges)))
 }
 
 // parseJSON достаёт JSON-объект из ответа, даже если модель обернула его в ```json.
@@ -369,44 +240,97 @@ func parseJSON(text string, out any) error {
 	return json.Unmarshal([]byte(text[start:end+1]), out)
 }
 
-// merge добавляет в draft узлы и связи из следующей части конспекта.
-// Узел с тем же slug или тем же названием считается тем же понятием.
-func merge(draft *Draft, next Draft) {
+// merge resolves local IDs before appending edges. An ID may be reused independently
+// in each response, including after an overlong request was split in two.
+func merge(draft *Draft, next Draft, fromPhoto bool) {
 	if draft.Title == "" {
-		draft.Title, draft.Section = next.Title, next.Section
+		draft.Title = next.Title
 	}
-	bySlug := map[string]string{} // slug или ключ названия → итоговый slug
-	for _, n := range draft.Nodes {
-		bySlug[n.Slug] = n.Slug
-		bySlug[titleKey(n.Title)] = n.Slug
+	if draft.Section == "" {
+		draft.Section = next.Section
 	}
-	rename := map[string]string{}
+	used := make(map[string]bool, len(draft.Nodes))
+	byIdentity := make(map[string]int, len(draft.Nodes))
+	for i, n := range draft.Nodes {
+		used[n.Slug] = true
+		if key := identityKey(n); key != "" {
+			byIdentity[key] = i
+		}
+	}
+	ids := make(map[string]string, len(next.Nodes))
 	for _, n := range next.Nodes {
-		if existing, ok := bySlug[n.Slug]; ok {
-			rename[n.Slug] = existing
+		id := strings.TrimSpace(n.Slug)
+		if id == "" || ids[id] != "" {
 			continue
 		}
-		if existing, ok := bySlug[titleKey(n.Title)]; ok {
-			rename[n.Slug] = existing
+		normalizeQuantity(&n)
+		n.sources = cite(n.sources, n.SourceLocation, n.Quote, fromPhoto)
+		key := identityKey(n)
+		if i, ok := byIdentity[key]; ok {
+			existing := &draft.Nodes[i]
+			existing.sources = cite(existing.sources, n.SourceLocation, n.Quote, fromPhoto)
+			if existing.Type == "concept" && n.Type != "concept" {
+				existing.Type, existing.Kind = n.Type, n.Kind
+			}
+			if len(existing.Path) == 0 {
+				existing.Path = n.Path
+			}
+			ids[id] = existing.Slug
+			if n.SourceLocation != nil && (existing.SourceLocation == nil || (existing.Quote == "" && n.Quote != "")) {
+				existing.SourceLocation, existing.Page, existing.Quote = n.SourceLocation, n.Page, n.Quote
+				existing.Source, existing.source, existing.Origin = n.Source, n.source, n.Origin
+			}
+			if existing.Formula == "" {
+				existing.Formula = n.Formula
+			}
+			if existing.Unit == "" {
+				existing.Unit = n.Unit
+			}
 			continue
+		}
+		n.Slug = cleanSlug(id)
+		for i := len(draft.Nodes) + 1; n.Slug == "" || used[n.Slug]; i++ {
+			n.Slug = fmt.Sprintf("node-%d", i)
+		}
+		ids[id], used[n.Slug] = n.Slug, true
+		if key != "" {
+			byIdentity[key] = len(draft.Nodes)
 		}
 		draft.Nodes = append(draft.Nodes, n)
-		bySlug[n.Slug] = n.Slug
-		bySlug[titleKey(n.Title)] = n.Slug
 	}
 	for _, e := range next.Edges {
-		if r, ok := rename[e.From]; ok {
-			e.From = r
+		from, to := ids[e.From], ids[e.To]
+		if fromPhoto && from == "" && used[e.From] {
+			from = e.From
 		}
-		if r, ok := rename[e.To]; ok {
-			e.To = r
+		if fromPhoto && to == "" && used[e.To] {
+			to = e.To
 		}
-		draft.Edges = append(draft.Edges, e)
+		if from != "" && to != "" && from != to {
+			e.From, e.To = from, to
+			draft.Edges = append(draft.Edges, e)
+		}
 	}
 }
 
-func titleKey(title string) string {
-	return "title:" + squash(title)
+func identityKey(n DraftNode) string {
+	name := strings.Join(strings.Fields(strings.ToLower(n.Title)), " ")
+	kind := strings.ToLower(strings.TrimSpace(n.Kind))
+	scope := strings.Join(strings.Fields(strings.ToLower(n.Scope)), " ")
+	if name == "" || ((kind == "person" || kind == "role") && scope == "") {
+		return ""
+	}
+	// The same name and organization can still describe different people.
+	if kind == "person" && n.source != nil {
+		scope += fmt.Sprintf(":%d:%s", n.Source, n.source.text)
+	}
+	if key := studyIdentity(n); key != "" {
+		if n.Type == "quantity" {
+			key += "\x00" + strings.Join(strings.Fields(n.Unit), "")
+		}
+		return key + "\x00" + scope
+	}
+	return strings.Join([]string{strings.ToLower(strings.TrimSpace(n.Type)), kind, scope, name}, "\x00")
 }
 
 // squash приводит текст к виду для нечувствительного сравнения: нижний регистр,
@@ -435,32 +359,69 @@ func squash(s string) string {
 // Для изображений текста нет, и цитаты проверить нельзя — они принимаются как есть.
 func ground(d *Draft, doc document.Document, res *Result) {
 	if len(doc.Pages) == 0 {
-		return
-	}
-	pages := make([]string, len(doc.Pages))
-	for i, p := range doc.Pages {
-		pages[i] = squash(p.Text)
-	}
-	find := func(quote string) (page int, ok bool) {
-		q := squash(quote)
-		if utf8.RuneCountInString(q) < 3 {
-			return 0, false
-		}
-		for i, p := range pages {
-			if strings.Contains(p, q) {
-				return doc.Pages[i].Number, true
+		for i := range d.Nodes {
+			n := &d.Nodes[i]
+			if n.Origin == "inferred" {
+				n.Quote, n.Page, n.SourceLocation = "", 0, nil
+				continue
+			}
+			if n.Page == 0 && len(doc.Images) == 1 {
+				n.Page = 1
+			}
+			if n.Origin == string(domain.OriginExplicit) && n.Quote != "" && n.Page > 0 && n.Page <= len(doc.Images) {
+				n.SourceLocation = &domain.SourceLocation{File: n.Page - 1, Page: 1}
 			}
 		}
-		return 0, false
+		return
+	}
+	type searchablePage struct {
+		text string
+		ends []int
+	}
+	pages := make([]searchablePage, len(doc.Pages))
+	for i, p := range doc.Pages {
+		var text strings.Builder
+		for _, line := range p.Lines() {
+			text.WriteString(squash(line))
+			pages[i].ends = append(pages[i].ends, text.Len())
+		}
+		pages[i].text = text.String()
+	}
+	find := func(quote string, preferred int) (int, *domain.SourceLocation) {
+		q := squash(quote)
+		if utf8.RuneCountInString(q) < 3 {
+			return 0, nil
+		}
+		for _, preferPage := range []bool{true, false} {
+			for i, p := range pages {
+				page := doc.Pages[i]
+				if (page.Number == preferred) != preferPage {
+					continue
+				}
+				offset := strings.Index(p.text, q)
+				if offset < 0 {
+					continue
+				}
+				for line, end := range p.ends {
+					if end > offset {
+						return page.Number, &domain.SourceLocation{File: page.File, Page: page.LocalPage, Line: line + 1}
+					}
+				}
+			}
+		}
+		return 0, nil
 	}
 	for i := range d.Nodes {
 		n := &d.Nodes[i]
+		if n.SourceLocation != nil {
+			continue
+		}
 		if n.Origin != string(domain.OriginExplicit) {
 			n.Origin, n.Quote = string(domain.OriginInferred), ""
 			continue
 		}
-		page, ok := find(n.Quote)
-		if !ok {
+		page, location := find(n.Quote, n.Page)
+		if location == nil {
 			res.Fixes = append(res.Fixes, fmt.Sprintf("цитата узла %q не найдена в конспекте", n.Slug))
 			n.Origin, n.Quote, n.Page = string(domain.OriginInferred), "", 0
 			if n.Note == "" {
@@ -468,7 +429,7 @@ func ground(d *Draft, doc document.Document, res *Result) {
 			}
 			continue
 		}
-		n.Page = page
+		n.Page, n.SourceLocation = page, location
 	}
 	for i := range d.Edges {
 		e := &d.Edges[i]
@@ -478,7 +439,11 @@ func ground(d *Draft, doc document.Document, res *Result) {
 		}
 		// У связи цитата необязательна: связь, видимая из структуры конспекта, тоже явная.
 		if e.Quote != "" {
-			if _, ok := find(e.Quote); !ok {
+			if e.location != nil {
+				continue
+			}
+			_, e.location = find(e.Quote, 0)
+			if e.location == nil {
 				e.Origin = string(domain.OriginInferred)
 			}
 		}
@@ -491,6 +456,7 @@ var slugRe = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 // неверные slug, неизвестные типы, дубли, связи на несуществующие узлы и петли.
 func (b *Builder) toGraph(d *Draft, res *Result) domain.Graph {
 	var g domain.Graph
+	kinds := map[string]string{}
 	slugs := map[string]string{} // slug модели → итоговый
 	used := map[string]bool{}
 	for i, n := range d.Nodes {
@@ -505,39 +471,54 @@ func (b *Builder) toGraph(d *Draft, res *Result) domain.Graph {
 		}
 		used[slug] = true
 		slugs[n.Slug] = slug
+		kinds[slug] = n.Kind
 		summary := strings.TrimSpace(n.Summary)
 		if summary == "" {
 			summary = n.Title
 		}
+		if len(n.sources) == 0 {
+			n.sources = cite(nil, n.SourceLocation, n.Quote, false)
+		}
 		g.Nodes = append(g.Nodes, domain.Node{
-			Slug:        slug,
-			Type:        t,
-			Title:       strings.TrimSpace(n.Title),
-			Section:     strings.TrimSpace(d.Section),
-			Summary:     summary,
-			Formula:     strings.TrimSpace(n.Formula),
-			Unit:        strings.TrimSpace(n.Unit),
-			Origin:      domain.Origin(n.Origin),
-			SourceQuote: strings.TrimSpace(n.Quote),
-			SourcePage:  n.Page,
-			Note:        strings.TrimSpace(n.Note),
+			Slug:           slug,
+			Outline:        &domain.Outline{Profile: n.profile, Kind: n.Kind, Scope: n.Scope, Path: n.Path},
+			Sources:        n.sources,
+			Type:           t,
+			Title:          strings.TrimSpace(n.Title),
+			Section:        strings.TrimSpace(d.Section),
+			Summary:        summary,
+			Formula:        strings.TrimSpace(n.Formula),
+			Unit:           strings.TrimSpace(n.Unit),
+			Origin:         domain.Origin(n.Origin),
+			SourceQuote:    strings.TrimSpace(n.Quote),
+			SourcePage:     n.Page,
+			SourceLocation: n.SourceLocation,
+			Note:           strings.TrimSpace(n.Note),
 		})
 		d.Nodes[i].Slug = slug
 	}
-	type key struct{ from, to string }
-	seen := map[key]bool{}
 	for _, e := range d.Edges {
 		from, to := slugs[e.From], slugs[e.To]
 		et := domain.EdgeType(strings.ToLower(strings.TrimSpace(e.Type)))
-		if from == "" || to == "" || from == to || !et.Valid() || seen[key{from, to}] {
+		if from == "" || to == "" || from == to || !et.Valid() {
 			continue
 		}
-		seen[key{from, to}] = true
+		if e.location != nil && (et == domain.EdgeRequires || et == domain.EdgeRelated) {
+			switch kinds[to] {
+			case "deadline":
+				et = domain.EdgeDeadline
+			case "condition":
+				et = domain.EdgeCondition
+			}
+		}
+		if e.location == nil && (et == domain.EdgeResponsible || et == domain.EdgeReports || et == domain.EdgeApproves || et == domain.EdgeRegulates || et == domain.EdgeDeadline || et == domain.EdgeCondition) {
+			continue
+		}
 		desc := strings.TrimSpace(e.Description)
 		if desc == "" {
 			desc = strings.TrimSpace(e.Note)
 		}
-		g.Edges = append(g.Edges, domain.Edge{From: from, To: to, Type: et, Description: desc, Origin: domain.Origin(e.Origin)})
+		g.Edges = append(g.Edges, domain.Edge{From: from, To: to, Type: et, Sources: cite(nil, e.location, e.Quote, e.photo), Description: desc, Origin: domain.Origin(e.Origin)})
 	}
 	return g
 }
@@ -569,8 +550,18 @@ func enforce(g domain.Graph, res *Result) domain.Graph {
 	}
 	// Модель часто проводит осмысленную связь, но называет её не тем типом или ведёт
 	// в обратную сторону. Такую связь чиним, а не выбрасываем: иначе граф рассыпается.
+	// Не добавляем обратную догадку того же типа к подтверждённому факту.
+	explicit := map[[3]string]bool{}
+	for _, e := range g.Edges {
+		if e.Origin == domain.OriginExplicit {
+			explicit[[3]string{e.From, e.To, string(e.Type)}] = true
+		}
+	}
 	kept := g.Edges[:0:0]
 	for _, e := range g.Edges {
+		if e.Origin == domain.OriginInferred && explicit[[3]string{e.To, e.From, string(e.Type)}] {
+			continue
+		}
 		from, to := types[e.From], types[e.To]
 		switch {
 		case content.EdgeAllowed(e.Type, from, to):
@@ -610,22 +601,43 @@ func enforce(g domain.Graph, res *Result) domain.Graph {
 		}
 		drop := -1
 		for i, e := range g.Edges {
-			if onCycle(cycle, e) && (drop < 0 || rank(e) < rank(g.Edges[drop])) {
+			if e.Type == domain.EdgePartOf && onCycle(cycle, e) && (drop < 0 || rank(e) < rank(g.Edges[drop])) {
 				drop = i
+			}
+		}
+		if drop < 0 {
+			for i, e := range g.Edges {
+				if onCycle(cycle, e) {
+					drop = i
+					break
+				}
 			}
 		}
 		res.Fixes = append(res.Fixes, fmt.Sprintf("связь %s→%s удалена: цикл", g.Edges[drop].From, g.Edges[drop].To))
 		g.Edges = append(g.Edges[:drop:drop], g.Edges[drop+1:]...)
 	}
 	// Повторяющиеся связи между той же парой после разворота.
-	type key struct{ from, to string }
-	seen := map[key]bool{}
+	type key struct {
+		from, to string
+		typ      domain.EdgeType
+	}
+	seen := map[key]int{}
 	uniq := g.Edges[:0:0]
 	for _, e := range g.Edges {
-		if !seen[key{e.From, e.To}] {
-			seen[key{e.From, e.To}] = true
-			uniq = append(uniq, e)
+		k := key{e.From, e.To, e.Type}
+		if i, ok := seen[k]; ok {
+			old := &uniq[i]
+			if e.Origin == domain.OriginExplicit && old.Origin != domain.OriginExplicit {
+				old.Origin = e.Origin
+				old.Description = e.Description
+			}
+			for _, c := range e.Sources {
+				old.Sources = cite(old.Sources, &c.SourceLocation, c.Quote, c.Unverified)
+			}
+			continue
 		}
+		seen[k] = len(uniq)
+		uniq = append(uniq, e)
 	}
 	g.Edges = uniq
 	return g
@@ -642,7 +654,7 @@ func onCycle(cycle []string, e domain.Edge) bool {
 
 // checkPhysics отмечает узлы с вероятными ошибками в формулах. Сбой проверки
 // не ломает построение графа: граф полезен и без неё.
-func (b *Builder) checkPhysics(ctx context.Context, g *domain.Graph, res *Result) {
+func (b *Builder) checkPhysics(ctx context.Context, g *domain.Graph, res *Result, progress Progress) {
 	// Модель при извлечении иногда молча исправляет формулу из конспекта, поэтому
 	// проверяется прежде всего цитата — то, что записано в конспекте на самом деле.
 	var sb strings.Builder
@@ -668,7 +680,9 @@ func (b *Builder) checkPhysics(ctx context.Context, g *domain.Graph, res *Result
 			Issue string `json:"issue"`
 		} `json:"issues"`
 	}
-	if err := b.ask(ctx, res, "check", checkPrompt, "Формулы из конспекта:\n"+sb.String(), nil, &out); err != nil {
+	report := func() { progress(StageChecking, "проверяю формулы") }
+	report()
+	if err := b.ask(ctx, res, "check", checkPrompt, "Формулы из конспекта:\n"+sb.String(), nil, &out, report); err != nil {
 		res.Fixes = append(res.Fixes, "проверка формул не удалась: "+err.Error())
 		return
 	}

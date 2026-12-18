@@ -47,12 +47,20 @@ type Explanation struct {
 }
 
 var reasonTemplates = map[domain.EdgeType]string{
-	domain.EdgeFormulates: "Математическая запись закона «%s»",
-	domain.EdgeUsedIn:     "Использует величину «%s»",
-	domain.EdgeDerives:    "Выводится из «%s»",
-	domain.EdgeExplains:   "Объясняется через «%s»",
-	domain.EdgeCauses:     "Вызвано явлением «%s»",
-	domain.EdgeDefines:    "Величина вводится через «%s»",
+	domain.EdgeFormulates:  "Математическая запись закона «%s»",
+	domain.EdgeUsedIn:      "Использует величину «%s»",
+	domain.EdgeDerives:     "Выводится из «%s»",
+	domain.EdgeExplains:    "Объясняется через «%s»",
+	domain.EdgeCauses:      "Вызвано явлением «%s»",
+	domain.EdgeResponsible: "Отвечает «%s»",
+	domain.EdgeApproves:    "Утверждает «%s»",
+	domain.EdgeReports:     "Подчиняется этому руководителю «%s»",
+	domain.EdgeDeadline:    "Срок для действия «%s»",
+	domain.EdgeCondition:   "Условие для действия «%s»",
+	domain.EdgeRegulates:   "Регулирует «%s»",
+	domain.EdgeRequires:    "Требует «%s»",
+	domain.EdgePartOf:      "Включает «%s»",
+	domain.EdgeDefines:     "Величина вводится через «%s»",
 }
 
 // ReasonText формирует фразу-основание для ребра с точки зрения узла-следствия.
@@ -69,6 +77,7 @@ var typeOrder = map[domain.NodeType]int{
 	domain.NodeQuantity:   1,
 	domain.NodeFormula:    2,
 	domain.NodePhenomenon: 3,
+	domain.NodeConcept:    4,
 }
 
 // Build строит разбор для узла target по подграфу его предков sub
@@ -83,12 +92,32 @@ func Build(target string, sub domain.Graph) (Explanation, error) {
 		return Explanation{}, fmt.Errorf("target %q is not in subgraph", target)
 	}
 
+	// Оставляем взаимные отношения в исходном графе. Для пошагового
+	// разбора пропускаем обратные рёбра на текущем пути к выбранной цели.
+	all := make(map[string][]domain.Edge)
+	for _, e := range sub.Edges {
+		all[e.To] = append(all[e.To], e)
+	}
+	active, visited := map[string]bool{}, map[string]bool{}
+	var walk func(string)
 	incoming := make(map[string][]domain.Edge)
 	outgoing := make(map[string][]domain.Edge)
-	for _, e := range sub.Edges {
-		incoming[e.To] = append(incoming[e.To], e)
-		outgoing[e.From] = append(outgoing[e.From], e)
+	walk = func(id string) {
+		if visited[id] {
+			return
+		}
+		active[id], visited[id] = true, true
+		for _, e := range all[id] {
+			if active[e.From] {
+				continue
+			}
+			incoming[e.To] = append(incoming[e.To], e)
+			outgoing[e.From] = append(outgoing[e.From], e)
+			walk(e.From)
+		}
+		delete(active, id)
 	}
+	walk(target)
 
 	// Все узлы подграфа — предки цели, поэтому цель оказывается
 	// на последнем уровне и в конце разбора.

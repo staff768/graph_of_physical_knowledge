@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { api, type GraphNode } from '../api'
 import { Icon } from './Icon'
 import { icons } from '../icons'
-import { nodeTypes } from '../meta'
+import { nodeLabel, nodeTypes } from '../meta'
 
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform)
 
@@ -96,7 +96,7 @@ export function Search({ graphId, onSelect }: { graphId: string; onSelect: (slug
             >
               <span className="type-dot" style={{ background: nodeTypes[n.type].color }} />
               <span className="title">{n.title}</span>
-              <span className="muted type">{nodeTypes[n.type].label}</span>
+              <span className="muted type">{nodeLabel(n)}</span>
             </li>
           ))}
         </ul>

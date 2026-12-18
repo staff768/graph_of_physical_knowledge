@@ -30,8 +30,19 @@ var (
 
 // Page — текст одной страницы. Number = 0, если у формата нет страниц.
 type Page struct {
-	Number int
-	Text   string
+	Number       int
+	Text         string
+	OriginalText string
+	File         int
+	LocalPage    int
+}
+
+func (p Page) Lines() []string {
+	text := p.OriginalText
+	if text == "" {
+		text = p.Text
+	}
+	return strings.Split(text, "\n")
 }
 
 // Image — изображение, которое нужно прочитать модели со зрением.
@@ -91,7 +102,7 @@ func Parse(mime string, data []byte) (Document, error) {
 		if !utf8.Valid(data) {
 			return Document{}, fmt.Errorf("text file is not UTF-8: %w", ErrUnsupported)
 		}
-		return nonEmpty(Document{Pages: []Page{{Text: normalize(string(data))}}})
+		return nonEmpty(Document{Pages: []Page{{Text: normalize(string(data)), OriginalText: strings.ReplaceAll(strings.ReplaceAll(string(data), "\r\n", "\n"), "\r", "\n")}}})
 	}
 	return Document{}, ErrUnsupported
 }
@@ -102,24 +113,36 @@ type Input struct {
 	Data []byte
 }
 
-// ParseAll разбирает загрузку из одного или нескольких файлов. Несколько файлов —
-// это фото страниц рукописного конспекта: допускаются только изображения, их порядок
-// задаёт номера страниц. Документ (PDF, DOCX, TXT) загружается по одному.
+// ParseAll объединяет документы, сохраняя номера страниц внутри исходных файлов.
 func ParseAll(files []Input) (Document, error) {
-	switch {
-	case len(files) == 0:
+	if len(files) == 0 {
 		return Document{}, ErrNoText
-	case len(files) == 1:
-		return Parse(files[0].MIME, files[0].Data)
 	}
-	var doc Document
-	for _, f := range files {
-		if !strings.HasPrefix(f.MIME, "image/") {
-			return Document{}, fmt.Errorf("several files must all be images: %w", ErrUnsupported)
+	if len(files) == 1 {
+		doc, err := Parse(files[0].MIME, files[0].Data)
+		for i := range doc.Pages {
+			doc.Pages[i].LocalPage = doc.Pages[i].Number
 		}
-		doc.Images = append(doc.Images, Image{MIME: f.MIME, Data: f.Data})
+		return doc, err
 	}
-	return doc, nil
+	images := strings.HasPrefix(files[0].MIME, "image/")
+	var result Document
+	for i, f := range files {
+		if strings.HasPrefix(f.MIME, "image/") != images {
+			return Document{}, ErrUnsupported
+		}
+		doc, err := Parse(f.MIME, f.Data)
+		if err != nil {
+			return Document{}, fmt.Errorf("file %d: %w", i+1, err)
+		}
+		for _, p := range doc.Pages {
+			p.File, p.LocalPage = i, p.Number
+			p.Number = len(result.Pages) + 1
+			result.Pages = append(result.Pages, p)
+		}
+		result.Images = append(result.Images, doc.Images...)
+	}
+	return result, nil
 }
 
 // minTextPerPage — если текста меньше, считаем PDF сканом без текстового слоя.
@@ -146,7 +169,7 @@ func parsePDF(data []byte) (doc Document, err error) {
 		if err != nil {
 			return Document{}, fmt.Errorf("PDF page %d: %w", i, err)
 		}
-		text = normalize(text)
+		text = pdfParagraphs(normalize(text))
 		total += utf8.RuneCountInString(text)
 		doc.Pages = append(doc.Pages, Page{Number: i, Text: text})
 	}
@@ -193,6 +216,13 @@ func parseDOCX(data []byte) (Document, error) {
 			switch t.Name.Local {
 			case "t":
 				inText = true
+			case "num", "den":
+				if t.Name.Space == "http://schemas.openxmlformats.org/officeDocument/2006/math" {
+					if t.Name.Local == "den" {
+						sb.WriteString("/")
+					}
+					sb.WriteString("(")
+				}
 			case "tab":
 				sb.WriteByte('\t')
 			case "br":
@@ -202,6 +232,10 @@ func parseDOCX(data []byte) (Document, error) {
 			switch t.Name.Local {
 			case "t":
 				inText = false
+			case "num", "den":
+				if t.Name.Space == "http://schemas.openxmlformats.org/officeDocument/2006/math" {
+					sb.WriteString(")")
+				}
 			case "p":
 				sb.WriteByte('\n')
 			}
@@ -240,4 +274,37 @@ func normalize(s string) string {
 		out = append(out, l)
 	}
 	return strings.TrimSpace(strings.Join(out, "\n"))
+}
+
+// Some PDF producers emit a separate text object for each word. GetPlainText
+// then returns an empty line between words. Keep page boundaries and word
+// order so the browser can still highlight the original text layer.
+func pdfParagraphs(text string) string {
+	lines, single := 0, 0
+	for _, line := range strings.Split(text, "\n") {
+		if fields := strings.Fields(line); len(fields) > 0 {
+			lines++
+			if len(fields) == 1 {
+				single++
+			}
+		}
+	}
+	if lines < 20 || single*3 < lines*2 {
+		return text
+	}
+	var out strings.Builder
+	length := 0
+	for _, word := range strings.Fields(text) {
+		if length > 0 {
+			out.WriteByte(' ')
+		}
+		out.WriteString(word)
+		length += utf8.RuneCountInString(word) + 1
+		last, _ := utf8.DecodeLastRuneInString(word)
+		if (length >= 35 && strings.ContainsRune(".!?;", last)) || length >= 320 {
+			out.WriteByte('\n')
+			length = 0
+		}
+	}
+	return strings.TrimSpace(out.String())
 }

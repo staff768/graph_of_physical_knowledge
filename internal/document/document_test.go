@@ -138,3 +138,23 @@ func TestParseAll(t *testing.T) {
 		t.Errorf("single: %+v, %v", doc, err)
 	}
 }
+
+func TestPDFWordFragments(t *testing.T) {
+	words := strings.Repeat("Сила\n\nАмпера\n\nдействует\n\nна\n\nпроводник\n\nс\n\nтоком.\n\n", 4)
+	got := pdfParagraphs(words)
+	if !strings.HasPrefix(got, "Сила Ампера действует на проводник с током.\n") || strings.Join(strings.Fields(got), " ") != strings.Join(strings.Fields(words), " ") {
+		t.Fatal(got)
+	}
+	normal := "1. Введение\nПервая строка текста.\n\nЕщё один абзац."
+	if pdfParagraphs(normal) != normal {
+		t.Fatal("normal text changed")
+	}
+}
+
+func TestDOCXFraction(t *testing.T) {
+	data := makeDOCX(t, `<m:f xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"><m:num><m:t>Δr</m:t></m:num><m:den><m:t>Δt</m:t></m:den></m:f>`)
+	doc, err := parseDOCX(data)
+	if err != nil || doc.Text() != "(Δr)/(Δt)" {
+		t.Fatal(doc.Text(), err)
+	}
+}

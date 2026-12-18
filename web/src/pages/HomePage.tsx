@@ -13,7 +13,7 @@ const MAX_SIZE = 25 * 1024 * 1024
 const steps = [
   { n: '01', title: 'Загрузите материал', text: 'Печатный текст или фото записей' },
   { n: '02', title: 'Доверьте разбор ИИ', text: 'Выделим главное и найдём связи' },
-  { n: '03', title: 'Исследуйте свой граф', text: 'От понятия — к формуле и источнику' },
+  { n: '03', title: 'Исследуйте свой граф', text: 'Раскройте разделы, связи и цитаты' },
 ]
 
 export function HomePage() {
@@ -31,9 +31,9 @@ export function HomePage() {
       </div>
 
       <header className="hero">
-        <div className="eyebrow">ОТ КОНСПЕКТА К ПОНИМАНИЮ</div>
+        <div className="eyebrow">ОТ ДОКУМЕНТОВ К ГРАФУ</div>
         <h1 className="hero-title">Большая картина начинается со связи.</h1>
-        <p className="hero-lead">Загрузите конспект по физике — превратим записи в понятную карту знаний.</p>
+        <p className="hero-lead">Загрузите регламент, конспект или несколько документов по одной теме. Откройте разделы и проверьте связи по цитатам.</p>
       </header>
 
       <section className="new-graph">
@@ -51,7 +51,7 @@ export function HomePage() {
             <span className="explainer-law">F = ma</span>
           </div>
           <p className="explainer-title">Не просто выучить. Понять.</p>
-          <p className="explainer-text">Понятия, формулы и связи между ними — с опорой на ваш конспект.</p>
+          <p className="explainer-text">Понятия и связи опираются на исходные документы.</p>
         </aside>
       </section>
 
@@ -81,7 +81,7 @@ export function HomePage() {
           </EmptyState>
         ) : graphs && graphs.length === 0 ? (
           <EmptyState compact title="Здесь появятся ваши графы">
-            Загрузите первый конспект — и граф появится в этом списке.
+            Загрузите документы — и граф появится в этом списке.
           </EmptyState>
         ) : (
           <div className="card-grid">
@@ -137,13 +137,12 @@ function UploadZone() {
     }
     const docs = files.filter((f) => !isImage(f))
     if (docs.length > 0) {
-      // Документ (PDF, DOCX, TXT) отправляется сразу и только по одному.
-      if (files.length > 1 || pages.length > 0) {
-        setError('Документ загружайте отдельно. Несколько файлов можно, только если это фото страниц.')
+      if (docs.length !== files.length || pages.length > 0) {
+        setError('Загрузите документы и изображения отдельными наборами.')
         return
       }
-      if (docs[0].size > MAX_SIZE) {
-        setError('Файл больше 25 МБ.')
+      if (docs.length > MAX_FILES || docs.reduce((sum, f) => sum + f.size, 0) > MAX_SIZE) {
+        setError('Можно загрузить до 10 документов общим размером до 25 МБ.')
         return
       }
       void send(docs)
@@ -192,8 +191,8 @@ function UploadZone() {
             <Icon src={icons.fileUp} size={26} className="accent" />
           </div>
           <div className="upload-hint">
-            <div className="upload-title">{uploading ? 'Загружаем конспект…' : 'Здесь ваш следующий граф'}</div>
-            <div className="upload-sub">Перетащите конспект или фото страниц сюда либо выберите файлы</div>
+            <div className="upload-title">{uploading ? 'Загружаем файлы…' : 'Здесь ваш следующий граф'}</div>
+            <div className="upload-sub">Перетащите документы или фото страниц сюда либо выберите файлы</div>
           </div>
         </>
       )}
@@ -221,7 +220,7 @@ function UploadZone() {
       ) : (
         <button className="button primary" onClick={() => inputRef.current?.click()} disabled={uploading}>
           <Icon src={icons.plusWhite} size={18} />
-          Выбрать конспект
+          Выбрать файлы
         </button>
       )}
       <input
@@ -243,12 +242,12 @@ function UploadZone() {
         <div className="upload-formats">
           {pages.length > 0
             ? 'Порядок страниц — по именам файлов. Проверьте, что страницы идут по порядку.'
-            : 'PDF, DOCX или TXT — один файл; фото страниц JPG и PNG — до 10 штук · до 25 МБ'}
+            : 'PDF, DOCX, TXT, JPG и PNG · до 10 файлов и 25 МБ'}
         </div>
       )}
       <div className="upload-privacy">
         <Icon src={icons.lockSmall} size={12} />
-        Файлы удаляются сразу после построения графа
+        Исходные файлы доступны владельцу графа
       </div>
     </div>
   )
@@ -275,7 +274,7 @@ function forgetThumbs(files: File[]) {
 // Превью выбранных фото с номерами страниц.
 function PagesPreview({ pages, disabled, onRemove }: { pages: File[]; disabled: boolean; onRemove: (f: File) => void }) {
   return (
-    <ol className="pages-preview" aria-label="Страницы конспекта">
+    <ol className="pages-preview" aria-label="Страницы документа">
       {pages.map((f, i) => (
         <li key={`${f.name}:${f.size}`} className="page-thumb">
           <img src={thumbUrl(f)} alt={`Страница ${i + 1}`} />

@@ -1,0 +1,436 @@
+{
+  "nodes": [
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "process",
+        "path": [
+          "Внутренняя энергия"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Внутренняя энергия зависит от температуры тела, его агрегатного состояния и других факторов",
+          "unverified": true
+        }
+      ],
+      "slug": "n2",
+      "type": "concept",
+      "title": "Зависимость внутренней энергии",
+      "section": "Термодинамика",
+      "summary": "Зависит от температуры, агрегатного состояния и других факторов",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Внутренняя энергия зависит от температуры тела, его агрегатного состояния и других факторов",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "process",
+        "path": [
+          "Внутренняя энергия"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Внутренняя энергия не зависит от механического движения тела и его положения относительно других тел",
+          "unverified": true
+        }
+      ],
+      "slug": "n3",
+      "type": "concept",
+      "title": "Независимость внутренней энергии",
+      "section": "Термодинамика",
+      "summary": "Не зависит от механического движения и положения тела",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Внутренняя энергия не зависит от механического движения тела и его положения относительно других тел",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Внутренняя энергия"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Внутренняя энергия - сумма кинетических энергий всех частиц из которых состоит тело и потенциальных энергий их взаимодействия",
+          "unverified": true
+        },
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Обозначение: U",
+          "unverified": true
+        }
+      ],
+      "slug": "n4",
+      "type": "quantity",
+      "title": "Внутренняя энергия · U",
+      "section": "Термодинамика",
+      "summary": "Сумма кинетических энергий всех частиц тела и потенциальных энергий их взаимодействия",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Внутренняя энергия - сумма кинетических энергий всех частиц из которых состоит тело и потенциальных энергий их взаимодействия",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "path": [
+          "Внутренняя энергия"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Изменение внутренней энергии обозначается ΔU = U₂ - U₁",
+          "unverified": true
+        }
+      ],
+      "slug": "n5",
+      "type": "formula",
+      "title": "ΔU = U₂ - U₁",
+      "section": "Термодинамика",
+      "summary": "Изменение внутренней энергии",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Изменение внутренней энергии обозначается ΔU = U₂ - U₁",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "process",
+        "path": [
+          "Способы изменения внутренней энергии тела"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Совершение работы над телом или самим телом",
+          "unverified": true
+        }
+      ],
+      "slug": "n6",
+      "type": "concept",
+      "title": "Совершение работы",
+      "section": "Термодинамика",
+      "summary": "Способ изменения внутренней энергии тела",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Совершение работы над телом или самим телом",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Способы изменения внутренней энергии тела"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "пила и полено нагреваются",
+          "unverified": true
+        }
+      ],
+      "slug": "n7",
+      "type": "concept",
+      "title": "Пила и полено нагреваются",
+      "section": "Термодинамика",
+      "summary": "Пример изменения внутренней энергии при совершении работы",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "пила и полено нагреваются",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Способы изменения внутренней энергии тела"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Теплопередача - процесс изменения внутренней энергии тела без совершения работы над телом или самим телом",
+          "unverified": true
+        }
+      ],
+      "slug": "n8",
+      "type": "concept",
+      "title": "Теплопередача",
+      "section": "Термодинамика",
+      "summary": "Процесс изменения внутренней энергии тела без совершения работы",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Теплопередача - процесс изменения внутренней энергии тела без совершения работы над телом или самим телом",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "process",
+        "path": [
+          "Способы изменения внутренней энергии тела"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "теплопроводность",
+          "unverified": true
+        }
+      ],
+      "slug": "n9",
+      "type": "concept",
+      "title": "Теплопроводность",
+      "section": "Термодинамика",
+      "summary": "Вид теплопередачи",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "теплопроводность",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "process",
+        "path": [
+          "Способы изменения внутренней энергии тела"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "конвекция",
+          "unverified": true
+        }
+      ],
+      "slug": "n10",
+      "type": "concept",
+      "title": "Конвекция",
+      "section": "Термодинамика",
+      "summary": "Вид теплопередачи",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "конвекция",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "process",
+        "path": [
+          "Способы изменения внутренней энергии тела"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "излучение",
+          "unverified": true
+        }
+      ],
+      "slug": "n11",
+      "type": "concept",
+      "title": "Излучение",
+      "section": "Термодинамика",
+      "summary": "Вид теплопередачи",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "излучение",
+      "sourcePage": 1
+    }
+  ],
+  "edges": [
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Внутренняя энергия зависит от температуры тела, его агрегатного состояния и других факторов",
+          "unverified": true
+        }
+      ],
+      "from": "n4",
+      "to": "n2",
+      "type": "related",
+      "description": "Внутренняя энергия зависит от температуры, агрегатного состояния и других факторов",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Внутренняя энергия не зависит от механического движения тела и его положения относительно других тел",
+          "unverified": true
+        }
+      ],
+      "from": "n4",
+      "to": "n3",
+      "type": "related",
+      "description": "Внутренняя энергия не зависит от механического движения и положения тела",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "ΔU = U₂ - U₁",
+          "unverified": true
+        }
+      ],
+      "from": "n5",
+      "to": "n4",
+      "type": "related",
+      "description": "Формула изменения внутренней энергии",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Совершение работы над телом или самим телом",
+          "unverified": true
+        }
+      ],
+      "from": "n6",
+      "to": "n4",
+      "type": "related",
+      "description": "Способ изменения внутренней энергии",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "пила и полено нагреваются",
+          "unverified": true
+        }
+      ],
+      "from": "n7",
+      "to": "n6",
+      "type": "related",
+      "description": "Пример совершения работы",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Теплопередача - процесс изменения внутренней энергии тела без совершения работы над телом или самим телом",
+          "unverified": true
+        }
+      ],
+      "from": "n8",
+      "to": "n4",
+      "type": "related",
+      "description": "Способ изменения внутренней энергии",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "теплопроводность",
+          "unverified": true
+        }
+      ],
+      "from": "n9",
+      "to": "n8",
+      "type": "part_of",
+      "description": "Вид теплопередачи",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "конвекция",
+          "unverified": true
+        }
+      ],
+      "from": "n10",
+      "to": "n8",
+      "type": "part_of",
+      "description": "Вид теплопередачи",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "излучение",
+          "unverified": true
+        }
+      ],
+      "from": "n11",
+      "to": "n8",
+      "type": "part_of",
+      "description": "Вид теплопередачи",
+      "origin": "explicit"
+    }
+  ]
+}

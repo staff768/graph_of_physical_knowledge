@@ -7,7 +7,7 @@ import { EmptyState } from './EmptyState'
 import { Icon } from './Icon'
 
 const stages: { id: NonNullable<GraphMeta['stage']>; title: string }[] = [
-  { id: 'reading', title: 'Читаю конспект' },
+  { id: 'reading', title: 'Читаю документы' },
   { id: 'extracting', title: 'Нахожу понятия и формулы' },
   { id: 'linking', title: 'Строю связи между ними' },
   { id: 'checking', title: 'Проверяю формулы' },
@@ -151,7 +151,7 @@ export function FailedView({ meta }: { meta: GraphMeta }) {
             </>
           }
         >
-          {meta.error || 'Попробуйте загрузить конспект ещё раз.'}
+          {meta.error || 'Попробуйте загрузить документ ещё раз.'}
         </EmptyState>
       </div>
     </div>

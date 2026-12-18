@@ -1,0 +1,613 @@
+{
+  "nodes": [
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Свет"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Свет - видимое электромагнитное излучение",
+          "unverified": true
+        }
+      ],
+      "slug": "n1",
+      "type": "concept",
+      "title": "Свет",
+      "section": "Оптика",
+      "summary": "Видимое электромагнитное излучение",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Свет - видимое электромагнитное излучение",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Свет",
+          "Источники света"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Источники света -",
+          "unverified": true
+        }
+      ],
+      "slug": "n2",
+      "type": "concept",
+      "title": "Источники света",
+      "section": "Оптика",
+      "summary": "Тела, излучающие свет",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Источники света -",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Свет",
+          "Источники света",
+          "Естественные"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Солнце",
+          "unverified": true
+        }
+      ],
+      "slug": "n3",
+      "type": "concept",
+      "title": "Солнце",
+      "section": "Оптика",
+      "summary": "Естественный источник света",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Солнце",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Свет",
+          "Источники света",
+          "Естественные"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "звёзды",
+          "unverified": true
+        }
+      ],
+      "slug": "n4",
+      "type": "concept",
+      "title": "звёзды",
+      "section": "Оптика",
+      "summary": "Естественный источник света",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "звёзды",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Свет",
+          "Источники света",
+          "Естественные"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "молнии",
+          "unverified": true
+        }
+      ],
+      "slug": "n5",
+      "type": "concept",
+      "title": "молнии",
+      "section": "Оптика",
+      "summary": "Естественный источник света",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "молнии",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Свет",
+          "Источники света",
+          "Естественные"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "полярные сияния",
+          "unverified": true
+        }
+      ],
+      "slug": "n6",
+      "type": "concept",
+      "title": "полярные сияния",
+      "section": "Оптика",
+      "summary": "Естественный источник света",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "полярные сияния",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Свет",
+          "Источники света",
+          "Естественные"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "светлячки",
+          "unverified": true
+        }
+      ],
+      "slug": "n7",
+      "type": "concept",
+      "title": "светлячки",
+      "section": "Оптика",
+      "summary": "Естественный источник света",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "светлячки",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Свет",
+          "Источники света",
+          "Искусственные"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "электрические лампы",
+          "unverified": true
+        }
+      ],
+      "slug": "n8",
+      "type": "concept",
+      "title": "электрические лампы",
+      "section": "Оптика",
+      "summary": "Искусственный источник света",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "электрические лампы",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Свет",
+          "Источники света",
+          "Искусственные"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "свечи",
+          "unverified": true
+        }
+      ],
+      "slug": "n9",
+      "type": "concept",
+      "title": "свечи",
+      "section": "Оптика",
+      "summary": "Искусственный источник света",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "свечи",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Свет",
+          "Источники света",
+          "Искусственные"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "экраны телевизоров",
+          "unverified": true
+        }
+      ],
+      "slug": "n10",
+      "type": "concept",
+      "title": "экраны телевизоров",
+      "section": "Оптика",
+      "summary": "Искусственный источник света",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "экраны телевизоров",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Свет",
+          "Точечный источник"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Точечный источник - светящееся тело, размеры которого много меньше, чем расстояние до него",
+          "unverified": true
+        }
+      ],
+      "slug": "n11",
+      "type": "concept",
+      "title": "Точечный источник",
+      "section": "Оптика",
+      "summary": "Светящееся тело, размеры которого много меньше, чем расстояние до него",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Точечный источник - светящееся тело, размеры которого много меньше, чем расстояние до него",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Свет",
+          "Световой луч"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Световой луч - направленная линия, вдоль которой распространяется световая энергия",
+          "unverified": true
+        }
+      ],
+      "slug": "n12",
+      "type": "concept",
+      "title": "Световой луч",
+      "section": "Оптика",
+      "summary": "Направленная линия, вдоль которой распространяется световая энергия",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Световой луч - направленная линия, вдоль которой распространяется световая энергия",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "law",
+        "path": [
+          "Свет",
+          "Распространение света"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "В однородной среде свет распространяется прямолинейно",
+          "unverified": true
+        }
+      ],
+      "slug": "n13",
+      "type": "law",
+      "title": "Закон прямолинейного распространения света",
+      "section": "Оптика",
+      "summary": "В однородной среде свет распространяется прямолинейно",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "В однородной среде свет распространяется прямолинейно",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "process",
+        "path": [
+          "Свет",
+          "Доказательства"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "1. Образование тени",
+          "unverified": true
+        }
+      ],
+      "slug": "n14",
+      "type": "concept",
+      "title": "Образование тени",
+      "section": "Оптика",
+      "summary": "Доказательство прямолинейного распространения света",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "1. Образование тени",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "process",
+        "path": [
+          "Свет",
+          "Доказательства"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "2. Образование полутени",
+          "unverified": true
+        }
+      ],
+      "slug": "n15",
+      "type": "concept",
+      "title": "Образование полутени",
+      "section": "Оптика",
+      "summary": "Доказательство прямолинейного распространения света",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "2. Образование полутени",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "process",
+        "path": [
+          "Свет",
+          "Доказательства"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "3. Камера-обскура",
+          "unverified": true
+        }
+      ],
+      "slug": "n16",
+      "type": "concept",
+      "title": "Камера-обскура",
+      "section": "Оптика",
+      "summary": "Доказательство прямолинейного распространения света",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "3. Камера-обскура",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Свет",
+          "Изображение"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Действительное изображение - световая энергия попадает на экран",
+          "unverified": true
+        }
+      ],
+      "slug": "n17",
+      "type": "concept",
+      "title": "Действительное изображение",
+      "section": "Оптика",
+      "summary": "Изображение, при котором световая энергия попадает на экран",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Действительное изображение - световая энергия попадает на экран",
+      "sourcePage": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "type": "related",
+      "description": "Свет связан с источниками света"
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "type": "part_of",
+      "description": "Солнце — естественный источник света"
+    },
+    {
+      "from": "n2",
+      "to": "n4",
+      "type": "part_of",
+      "description": "звёзды — естественный источник света"
+    },
+    {
+      "from": "n2",
+      "to": "n5",
+      "type": "part_of",
+      "description": "молнии — естественный источник света"
+    },
+    {
+      "from": "n2",
+      "to": "n6",
+      "type": "part_of",
+      "description": "полярные сияния — естественный источник света"
+    },
+    {
+      "from": "n2",
+      "to": "n7",
+      "type": "part_of",
+      "description": "светлячки — естественный источник света"
+    },
+    {
+      "from": "n2",
+      "to": "n8",
+      "type": "part_of",
+      "description": "электрические лампы — искусственный источник света"
+    },
+    {
+      "from": "n2",
+      "to": "n9",
+      "type": "part_of",
+      "description": "свечи — искусственный источник света"
+    },
+    {
+      "from": "n2",
+      "to": "n10",
+      "type": "part_of",
+      "description": "экраны телевизоров — искусственный источник света"
+    },
+    {
+      "from": "n11",
+      "to": "n2",
+      "type": "part_of",
+      "description": "Точечный источник — вид источника света"
+    },
+    {
+      "from": "n12",
+      "to": "n1",
+      "type": "related",
+      "description": "Световой луч связан со светом"
+    },
+    {
+      "from": "n13",
+      "to": "n14",
+      "type": "requires",
+      "description": "Закон прямолинейного распространения света объясняет образование тени"
+    },
+    {
+      "from": "n13",
+      "to": "n15",
+      "type": "requires",
+      "description": "Закон прямолинейного распространения света объясняет образование полутени"
+    },
+    {
+      "from": "n13",
+      "to": "n16",
+      "type": "requires",
+      "description": "Закон прямолинейного распространения света объясняет работу камеры-обскуры"
+    },
+    {
+      "from": "n16",
+      "to": "n17",
+      "type": "requires",
+      "description": "Камера-обскура создаёт действительное изображение"
+    }
+  ]
+}

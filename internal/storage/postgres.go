@@ -130,11 +130,11 @@ func replaceContent(ctx context.Context, tx pgx.Tx, graphID string, g domain.Gra
 		var id int64
 		err := tx.QueryRow(ctx, `
 			INSERT INTO nodes (graph_id, slug, type, title, section, summary, formula, unit, body, example,
-				origin, source_quote, source_page, note, warning)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+				origin, source_quote, source_page, note, warning, source_location, outline, citations)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)
 			RETURNING id`,
 			graphID, n.Slug, n.Type, n.Title, n.Section, n.Summary, n.Formula, n.Unit, n.Body, n.Example,
-			n.Origin, n.SourceQuote, n.SourcePage, n.Note, n.Warning,
+			n.Origin, n.SourceQuote, n.SourcePage, n.Note, n.Warning, n.SourceLocation, n.Outline, n.Sources,
 		).Scan(&id)
 		if err != nil {
 			return fmt.Errorf("insert node %q: %w", n.Slug, err)
@@ -143,8 +143,8 @@ func replaceContent(ctx context.Context, tx pgx.Tx, graphID string, g domain.Gra
 	}
 	batch := &pgx.Batch{}
 	for _, e := range g.Edges {
-		batch.Queue(`INSERT INTO edges (graph_id, from_id, to_id, type, description, origin) VALUES ($1, $2, $3, $4, $5, $6)`,
-			graphID, ids[e.From], ids[e.To], e.Type, e.Description, e.Origin)
+		batch.Queue(`INSERT INTO edges (graph_id, from_id, to_id, type, description, origin, citations) VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+			graphID, ids[e.From], ids[e.To], e.Type, e.Description, e.Origin, e.Sources)
 	}
 	return tx.SendBatch(ctx, batch).Close()
 }
@@ -199,6 +199,7 @@ func (s *Store) GraphBySourceHash(ctx context.Context, owner, hash string) (stri
 	err := s.pool.QueryRow(ctx, `
 		SELECT id FROM graphs WHERE source_hash = $1 AND status IN ('processing', 'ready')
 			AND coalesce(owner, '') = $2
+            AND EXISTS (SELECT 1 FROM uploads WHERE graph_id = graphs.id)
 		ORDER BY created_at DESC LIMIT 1`, hash, owner).Scan(&id)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return "", ErrNotFound
@@ -276,7 +277,7 @@ func (s *Store) SetStage(ctx context.Context, graphID, stage, note string) error
 	return err
 }
 
-// CompleteGraph сохраняет построенный граф, помечает его готовым и удаляет исходный файл.
+// CompleteGraph сохраняет граф и оставляет документы доступными владельцу.
 func (s *Store) CompleteGraph(ctx context.Context, graphID, title, section string, pages int, g domain.Graph) error {
 	return pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
 		if err := replaceContent(ctx, tx, graphID, g); err != nil {
@@ -286,10 +287,6 @@ func (s *Store) CompleteGraph(ctx context.Context, graphID, title, section strin
 			UPDATE graphs SET status = 'ready', title = CASE WHEN $2 = '' THEN title ELSE $2 END,
 				section = $3, pages = $4, stage = '', stage_note = '', error = '', locked_at = NULL
 			WHERE id = $1`, graphID, title, section, pages)
-		if err != nil {
-			return err
-		}
-		_, err = tx.Exec(ctx, `DELETE FROM uploads WHERE graph_id = $1`, graphID)
 		return err
 	})
 }
@@ -396,10 +393,10 @@ func (s *Store) GraphMeta(ctx context.Context, graphID string) (domain.GraphMeta
 }
 
 const nodeColumns = `n.slug, n.type, n.title, n.section, n.summary, n.formula, n.unit, n.body, n.example,
-	n.origin, n.source_quote, n.source_page, n.note, n.warning`
+	n.origin, n.source_quote, n.source_page, n.note, n.warning, n.source_location, n.outline, n.citations`
 
 const edgeSelect = `
-	SELECT f.slug, t.slug, e.type, e.description, e.origin
+	SELECT f.slug, t.slug, e.type, e.description, e.origin, e.citations
 	FROM edges e
 	JOIN nodes f ON f.id = e.from_id
 	JOIN nodes t ON t.id = e.to_id`
@@ -408,7 +405,7 @@ func scanNodes(rows pgx.Rows) ([]domain.Node, error) {
 	return pgx.CollectRows(rows, func(r pgx.CollectableRow) (domain.Node, error) {
 		var n domain.Node
 		err := r.Scan(&n.Slug, &n.Type, &n.Title, &n.Section, &n.Summary, &n.Formula, &n.Unit, &n.Body, &n.Example,
-			&n.Origin, &n.SourceQuote, &n.SourcePage, &n.Note, &n.Warning)
+			&n.Origin, &n.SourceQuote, &n.SourcePage, &n.Note, &n.Warning, &n.SourceLocation, &n.Outline, &n.Sources)
 		return n, err
 	})
 }
@@ -416,7 +413,7 @@ func scanNodes(rows pgx.Rows) ([]domain.Node, error) {
 func scanEdges(rows pgx.Rows) ([]domain.Edge, error) {
 	return pgx.CollectRows(rows, func(r pgx.CollectableRow) (domain.Edge, error) {
 		var e domain.Edge
-		err := r.Scan(&e.From, &e.To, &e.Type, &e.Description, &e.Origin)
+		err := r.Scan(&e.From, &e.To, &e.Type, &e.Description, &e.Origin, &e.Sources)
 		return e, err
 	})
 }
@@ -471,11 +468,11 @@ func (s *Store) Node(ctx context.Context, graphID, slug string) (domain.Node, er
 // Neighbors возвращает входящие (основания) и исходящие (следствия) связи узла.
 func (s *Store) Neighbors(ctx context.Context, graphID, slug string) (incoming, outgoing []domain.Link, err error) {
 	rows, err := s.pool.Query(ctx, `
-		SELECT true, f.slug, f.title, f.type, e.type, e.description
+		SELECT true, f.slug, f.title, f.type, e.type, e.description, e.origin, e.citations
 		FROM edges e JOIN nodes f ON f.id = e.from_id JOIN nodes t ON t.id = e.to_id
 		WHERE t.graph_id = $1 AND t.slug = $2
 		UNION ALL
-		SELECT false, t.slug, t.title, t.type, e.type, e.description
+		SELECT false, t.slug, t.title, t.type, e.type, e.description, e.origin, e.citations
 		FROM edges e JOIN nodes f ON f.id = e.from_id JOIN nodes t ON t.id = e.to_id
 		WHERE f.graph_id = $1 AND f.slug = $2`, graphID, slug)
 	if err != nil {
@@ -486,7 +483,7 @@ func (s *Store) Neighbors(ctx context.Context, graphID, slug string) (incoming, 
 	for rows.Next() {
 		var in bool
 		var l domain.Link
-		if err := rows.Scan(&in, &l.Slug, &l.Title, &l.NodeType, &l.EdgeType, &l.Description); err != nil {
+		if err := rows.Scan(&in, &l.Slug, &l.Title, &l.NodeType, &l.EdgeType, &l.Description, &l.Origin, &l.Sources); err != nil {
 			return nil, nil, err
 		}
 		if in {
@@ -539,7 +536,8 @@ func (s *Store) Search(ctx context.Context, graphID, query string, limit int) ([
 	pattern := "%" + escapeLike(strings.ToLower(query)) + "%"
 	rows, err := s.pool.Query(ctx, `
 		SELECT `+nodeColumns+` FROM nodes n
-		WHERE n.graph_id = $1 AND (lower(n.title) LIKE $2 OR lower(n.summary) LIKE $2 OR lower(n.slug) LIKE $2)
+		WHERE n.graph_id = $1 AND (lower(n.title) LIKE $2 OR lower(n.summary) LIKE $2 OR lower(n.slug) LIKE $2
+			OR lower(n.outline->>'scope') LIKE $2 OR lower(n.outline->>'path') LIKE $2)
 		ORDER BY (lower(n.title) LIKE $2) DESC, length(n.title), n.title
 		LIMIT $3`, graphID, pattern, limit)
 	if err != nil {
@@ -626,4 +624,17 @@ func (s *Store) OwnerStats(ctx context.Context, owner string) (OwnerStats, error
 		return c, r.Scan(&c.Section, &c.Graphs)
 	})
 	return st, err
+}
+
+// SourceFile returns a retained document to the owner of its completed graph.
+func (s *Store) SourceFile(ctx context.Context, graphID, owner string, position int) (File, error) {
+	var f File
+	err := s.pool.QueryRow(ctx, `
+		SELECT u.filename, u.mime, u.data FROM uploads u JOIN graphs g ON g.id = u.graph_id
+		WHERE g.id = $1 AND g.owner = $2 AND g.status = 'ready' AND u.position = $3`,
+		graphID, owner, position).Scan(&f.Filename, &f.MIME, &f.Data)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return File{}, ErrNotFound
+	}
+	return f, err
 }

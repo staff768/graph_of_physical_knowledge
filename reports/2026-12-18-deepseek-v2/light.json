@@ -1,0 +1,463 @@
+{
+  "nodes": [
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition"
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Свет - видимое электромагнитное излучение",
+          "unverified": true
+        }
+      ],
+      "slug": "n1",
+      "type": "concept",
+      "title": "Свет",
+      "section": "Оптика",
+      "summary": "видимое электромагнитное излучение",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Свет - видимое электромагнитное излучение",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition"
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Источники света - самосветящиеся тела",
+          "unverified": true
+        }
+      ],
+      "slug": "n2",
+      "type": "concept",
+      "title": "Источники света",
+      "section": "Оптика",
+      "summary": "самосветящиеся тела",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Источники света - самосветящиеся тела",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Естественные источники"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Естественные Солнце звёзды молнии полярные сияния светлячки",
+          "unverified": true
+        }
+      ],
+      "slug": "n3",
+      "type": "concept",
+      "title": "Естественные источники",
+      "section": "Оптика",
+      "summary": "Солнце, звёзды, молнии, полярные сияния, светлячки",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Естественные Солнце звёзды молнии полярные сияния светлячки",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Искусственные источники"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Искусственные электрические лампы свечи экраны телевизоров",
+          "unverified": true
+        }
+      ],
+      "slug": "n4",
+      "type": "concept",
+      "title": "Искусственные источники",
+      "section": "Оптика",
+      "summary": "электрические лампы, свечи, экраны телевизоров",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Искусственные электрические лампы свечи экраны телевизоров",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition"
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Точечный источник - светящееся тело, размеры которого много меньше, чем расстояние до него",
+          "unverified": true
+        }
+      ],
+      "slug": "n5",
+      "type": "concept",
+      "title": "Точечный источник",
+      "section": "Оптика",
+      "summary": "светящееся тело, размеры которого много меньше, чем расстояние до него",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Точечный источник - светящееся тело, размеры которого много меньше, чем расстояние до него",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition"
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Световой луч - направленная линия, вдоль которой распространяется световая энергия",
+          "unverified": true
+        }
+      ],
+      "slug": "n6",
+      "type": "concept",
+      "title": "Световой луч",
+      "section": "Оптика",
+      "summary": "направленная линия, вдоль которой распространяется световая энергия",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Световой луч - направленная линия, вдоль которой распространяется световая энергия",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study"
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "В однородной среде свет распространяется прямолинейно",
+          "unverified": true
+        }
+      ],
+      "slug": "n7",
+      "type": "law",
+      "title": "Прямолинейное распространение света",
+      "section": "Оптика",
+      "summary": "В однородной среде свет распространяется прямолинейно",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "В однородной среде свет распространяется прямолинейно",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "path": [
+          "Доказательства",
+          "Образование тени"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "1. Образование тени",
+          "unverified": true
+        }
+      ],
+      "slug": "n8",
+      "type": "phenomenon",
+      "title": "Образование тени",
+      "section": "Оптика",
+      "summary": "явление образования тени",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "1. Образование тени",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "path": [
+          "Доказательства",
+          "Образование полутени"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "2. Образование полутени",
+          "unverified": true
+        }
+      ],
+      "slug": "n9",
+      "type": "phenomenon",
+      "title": "Образование полутени",
+      "section": "Оптика",
+      "summary": "явление образования полутени",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "2. Образование полутени",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "path": [
+          "Доказательства",
+          "Камера-обскура"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "3. Камера-обскура",
+          "unverified": true
+        }
+      ],
+      "slug": "n10",
+      "type": "phenomenon",
+      "title": "Камера-обскура",
+      "section": "Оптика",
+      "summary": "явление получения изображения с помощью камеры-обскуры",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "3. Камера-обскура",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Доказательства",
+          "Камера-обскура"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Действительное изображение - световая энергия попадает на экран",
+          "unverified": true
+        }
+      ],
+      "slug": "n11",
+      "type": "concept",
+      "title": "Действительное изображение",
+      "section": "Оптика",
+      "summary": "изображение, при котором световая энергия попадает на экран",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Действительное изображение - световая энергия попадает на экран",
+      "sourcePage": 1
+    }
+  ],
+  "edges": [
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "В однородной среде свет распространяется прямолинейно",
+          "unverified": true
+        }
+      ],
+      "from": "n7",
+      "to": "n8",
+      "type": "explains",
+      "description": "Закон прямолинейного распространения света объясняет образование тени",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "В однородной среде свет распространяется прямолинейно",
+          "unverified": true
+        }
+      ],
+      "from": "n7",
+      "to": "n9",
+      "type": "explains",
+      "description": "Закон прямолинейного распространения света объясняет образование полутени",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "В однородной среде свет распространяется прямолинейно",
+          "unverified": true
+        }
+      ],
+      "from": "n7",
+      "to": "n10",
+      "type": "explains",
+      "description": "Закон прямолинейного распространения света объясняет работу камеры-обскуры",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "3. Камера-обскура",
+          "unverified": true
+        }
+      ],
+      "from": "n10",
+      "to": "n11",
+      "type": "requires",
+      "description": "Камера-обскура создаёт действительное изображение",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Естественные",
+          "unverified": true
+        }
+      ],
+      "from": "n3",
+      "to": "n2",
+      "type": "part_of",
+      "description": "Естественные источники — часть источников света",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Искусственные",
+          "unverified": true
+        }
+      ],
+      "from": "n4",
+      "to": "n2",
+      "type": "part_of",
+      "description": "Искусственные источники — часть источников света",
+      "origin": "explicit"
+    },
+    {
+      "from": "n2",
+      "to": "n1",
+      "type": "related",
+      "description": "Источники света — это тела, испускающие свет; понятие источника света связано со светом как излучением.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n5",
+      "to": "n2",
+      "type": "part_of",
+      "description": "Точечный источник — это идеализированная модель источника света.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n7",
+      "to": "n6",
+      "type": "requires",
+      "description": "Закон прямолинейного распространения света объясняет, что световой луч в однородной среде является прямой линией.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n5",
+      "to": "n7",
+      "type": "related",
+      "description": "Точечный источник используется как идеализация при рассмотрении прямолинейного распространения света; размеры источника много меньше расстояния, что позволяет считать лучи исходящими из точки.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n5",
+      "to": "n8",
+      "type": "requires",
+      "description": "Точечный источник объясняет образование тени: от точечного источника на экране получается резкая тень.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n6",
+      "to": "n8",
+      "type": "requires",
+      "description": "Световой луч как направленная линия, вдоль которой распространяется свет, объясняет геометрию образования тени.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n5",
+      "to": "n9",
+      "type": "requires",
+      "description": "Точечный источник не даёт полутени; полутень возникает от протяжённого источника, поэтому связь с точечным источником указывает на условие отсутствия полутени.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n6",
+      "to": "n9",
+      "type": "requires",
+      "description": "Световые лучи от разных точек протяжённого источника объясняют образование полутени.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n6",
+      "to": "n10",
+      "type": "requires",
+      "description": "Световые лучи, проходя через малое отверстие, объясняют образование изображения в камере-обскуре.",
+      "origin": "inferred"
+    }
+  ]
+}

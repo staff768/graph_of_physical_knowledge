@@ -1,0 +1,1105 @@
+{
+  "nodes": [
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Обозначение"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "обозначение: I",
+          "unverified": true
+        }
+      ],
+      "slug": "n2",
+      "type": "concept",
+      "title": "Обозначение силы тока",
+      "section": "Электричество",
+      "summary": "Сила тока обозначается I",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "обозначение: I",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "path": [
+          "Формула"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "J = q / t",
+          "unverified": true
+        }
+      ],
+      "slug": "n3",
+      "type": "formula",
+      "title": "Формула силы тока",
+      "section": "Электричество",
+      "summary": "Сила тока равна отношению заряда ко времени",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "J = q / t",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Формула"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "q - заряд, Кл",
+          "unverified": true
+        },
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "q = It",
+          "unverified": true
+        }
+      ],
+      "slug": "n4",
+      "type": "quantity",
+      "title": "Заряд · q",
+      "section": "Электричество",
+      "summary": "Электрический заряд, измеряется в кулонах",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "q - заряд, Кл",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Формула"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "t - время, с",
+          "unverified": true
+        },
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "q = It",
+          "unverified": true
+        }
+      ],
+      "slug": "n5",
+      "type": "quantity",
+      "title": "Время · t",
+      "section": "Электричество",
+      "summary": "Время прохождения заряда, измеряется в секундах",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "t - время, с",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Единица измерения"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Единица измерения: основная, есть эталон",
+          "unverified": true
+        }
+      ],
+      "slug": "n6",
+      "type": "concept",
+      "title": "Единица измерения силы тока",
+      "section": "Электричество",
+      "summary": "Основная единица измерения силы тока — ампер",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Единица измерения: основная, есть эталон",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Единица измерения"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "За единицу силы тока принимают силу тока, при которой отрезки таких параллельных проводников длиной 1 м взаимодействуют с силой 2·10⁻⁷ Н",
+          "unverified": true
+        }
+      ],
+      "slug": "n7",
+      "type": "concept",
+      "title": "Эталон ампера",
+      "section": "Электричество",
+      "summary": "Сила тока, при которой отрезки параллельных проводников длиной 1 м взаимодействуют с силой 2·10⁻⁷ Н",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "За единицу силы тока принимают силу тока, при которой отрезки таких параллельных проводников длиной 1 м взаимодействуют с силой 2·10⁻⁷ Н",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Единица измерения"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "2·10⁻⁷ Н",
+          "unverified": true
+        }
+      ],
+      "slug": "n8",
+      "type": "quantity",
+      "title": "Сила взаимодействия · F",
+      "section": "Электричество",
+      "summary": "Сила взаимодействия параллельных проводников",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "2·10⁻⁷ Н",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Единица измерения"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "длиной 1 м",
+          "unverified": true
+        }
+      ],
+      "slug": "n9",
+      "type": "quantity",
+      "title": "Длина проводника · l",
+      "section": "Электричество",
+      "summary": "Длина параллельных проводников",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "длиной 1 м",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Единица измерения"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "[I] = ампер = А",
+          "unverified": true
+        }
+      ],
+      "slug": "n10",
+      "type": "concept",
+      "title": "Ампер",
+      "section": "Электричество",
+      "summary": "Единица силы тока в СИ",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "[I] = ампер = А",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Единица измерения"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "1 миллиампер = 1 мА = 10⁻³ А",
+          "unverified": true
+        }
+      ],
+      "slug": "n11",
+      "type": "concept",
+      "title": "Миллиампер",
+      "section": "Электричество",
+      "summary": "Дольная единица силы тока",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "1 миллиампер = 1 мА = 10⁻³ А",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Единица измерения"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "1 микроампер = 1 мкА = 10⁻⁶ А",
+          "unverified": true
+        }
+      ],
+      "slug": "n12",
+      "type": "concept",
+      "title": "Микроампер",
+      "section": "Электричество",
+      "summary": "Дольная единица силы тока",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "1 микроампер = 1 мкА = 10⁻⁶ А",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Единица измерения"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "1 килоампер = 1 кА = 10³ А",
+          "unverified": true
+        }
+      ],
+      "slug": "n13",
+      "type": "concept",
+      "title": "Килоампер",
+      "section": "Электричество",
+      "summary": "Кратная единица силы тока",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "1 килоампер = 1 кА = 10³ А",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Единица измерения заряда"
+        ]
+      },
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "За единицу измерения заряда принимают электрический заряд , проходящий через поперечное сечение проводника при силе тока 1А за время 1 с",
+          "unverified": true
+        }
+      ],
+      "slug": "node-14",
+      "type": "concept",
+      "title": "Единица измерения заряда",
+      "section": "Электричество",
+      "summary": "За единицу измерения заряда принимают электрический заряд, проходящий через поперечное сечение проводника при силе тока 1 А за время 1 с",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 1,
+        "page": 1
+      },
+      "sourceQuote": "За единицу измерения заряда принимают электрический заряд , проходящий через поперечное сечение проводника при силе тока 1А за время 1 с",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "path": [
+          "Единица измерения заряда"
+        ]
+      },
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "q = It",
+          "unverified": true
+        }
+      ],
+      "slug": "node-15",
+      "type": "formula",
+      "title": "q = It",
+      "section": "Электричество",
+      "summary": "Формула заряда через силу тока и время",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 1,
+        "page": 1
+      },
+      "sourceQuote": "q = It",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Определение"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Сила тока называется физическая величина, равная отношению электрического заряда, прошедшего через поперечное сечение проводника, ко времени его прохождения",
+          "unverified": true
+        },
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "q = It",
+          "unverified": true
+        }
+      ],
+      "slug": "node-16",
+      "type": "quantity",
+      "title": "Сила тока · I",
+      "section": "Электричество",
+      "summary": "Физическая величина, равная отношению электрического заряда, прошедшего через поперечное сечение проводника, ко времени его прохождения",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Сила тока называется физическая величина, равная отношению электрического заряда, прошедшего через поперечное сечение проводника, ко времени его прохождения",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "process",
+        "path": [
+          "Способ измерения"
+        ]
+      },
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "Способ измерения",
+          "unverified": true
+        }
+      ],
+      "slug": "node-17",
+      "type": "concept",
+      "title": "Способ измерения",
+      "section": "Электричество",
+      "summary": "Измерение силы тока амперметром",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 1,
+        "page": 1
+      },
+      "sourceQuote": "Способ измерения",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "resource",
+        "path": [
+          "Способ измерения"
+        ]
+      },
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "прибор - амперметр",
+          "unverified": true
+        }
+      ],
+      "slug": "node-18",
+      "type": "concept",
+      "title": "Амперметр",
+      "section": "Электричество",
+      "summary": "Прибор для измерения силы тока",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 1,
+        "page": 1
+      },
+      "sourceQuote": "прибор - амперметр",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "rule",
+        "path": [
+          "Способ измерения"
+        ]
+      },
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "амперметр включают в цепь последовательно с участком цепи , силу тока в котором измеряют",
+          "unverified": true
+        }
+      ],
+      "slug": "node-19",
+      "type": "concept",
+      "title": "Включение амперметра последовательно",
+      "section": "Электричество",
+      "summary": "Амперметр включают в цепь последовательно с участком цепи, силу тока в котором измеряют",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 1,
+        "page": 1
+      },
+      "sourceQuote": "амперметр включают в цепь последовательно с участком цепи , силу тока в котором измеряют",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "rule",
+        "path": [
+          "Способ измерения"
+        ]
+      },
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "в цепь постоянного тока амперметр включают «плюс к плюсу » и «минус к минусу »",
+          "unverified": true
+        }
+      ],
+      "slug": "node-20",
+      "type": "concept",
+      "title": "Полярность включения амперметра",
+      "section": "Электричество",
+      "summary": "В цепь постоянного тока амперметр включают «плюс к плюсу» и «минус к минусу»",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 1,
+        "page": 1
+      },
+      "sourceQuote": "в цепь постоянного тока амперметр включают «плюс к плюсу » и «минус к минусу »",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "rule",
+        "path": [
+          "Способ измерения"
+        ]
+      },
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "Запрещается включать амперметр в цепь без нагрузки (лампы , резистора). Прибор может сгореть",
+          "unverified": true
+        }
+      ],
+      "slug": "node-21",
+      "type": "concept",
+      "title": "Запрет включения амперметра без нагрузки",
+      "section": "Электричество",
+      "summary": "Запрещается включать амперметр в цепь без нагрузки (лампы, резистора). Прибор может сгореть",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 1,
+        "page": 1
+      },
+      "sourceQuote": "Запрещается включать амперметр в цепь без нагрузки (лампы , резистора). Прибор может сгореть",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "rule",
+        "path": [
+          "Способ измерения"
+        ]
+      },
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "амперметр должен быть рассчитан на измеряемую силу тока",
+          "unverified": true
+        }
+      ],
+      "slug": "node-22",
+      "type": "concept",
+      "title": "Выбор амперметра по силе тока",
+      "section": "Электричество",
+      "summary": "Амперметр должен быть рассчитан на измеряемую силу тока",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 1,
+        "page": 1
+      },
+      "sourceQuote": "амперметр должен быть рассчитан на измеряемую силу тока",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Способ измерения"
+        ]
+      },
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "Для человека опасна сила тока 1 мА",
+          "unverified": true
+        }
+      ],
+      "slug": "node-23",
+      "type": "concept",
+      "title": "Опасная сила тока для человека",
+      "section": "Электричество",
+      "summary": "Для человека опасна сила тока 1 мА",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 1,
+        "page": 1
+      },
+      "sourceQuote": "Для человека опасна сила тока 1 мА",
+      "sourcePage": 2
+    }
+  ],
+  "edges": [
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Сила тока называется физическая величина, равная отношению электрического заряда, прошедшего через поперечное сечение проводника, ко времени его прохождения",
+          "unverified": true
+        }
+      ],
+      "from": "node-16",
+      "to": "n3",
+      "type": "requires",
+      "description": "Определение силы тока задаёт формулу",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "q - заряд, Кл",
+          "unverified": true
+        }
+      ],
+      "from": "n4",
+      "to": "n3",
+      "type": "used_in",
+      "description": "Заряд входит в формулу силы тока",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "t - время, с",
+          "unverified": true
+        }
+      ],
+      "from": "n5",
+      "to": "n3",
+      "type": "used_in",
+      "description": "Время входит в формулу силы тока",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "[I] = ампер = А",
+          "unverified": true
+        }
+      ],
+      "from": "n6",
+      "to": "n10",
+      "type": "related",
+      "description": "Единица измерения силы тока — ампер",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "2·10⁻⁷ Н",
+          "unverified": true
+        }
+      ],
+      "from": "n7",
+      "to": "n8",
+      "type": "related",
+      "description": "Эталон ампера использует силу взаимодействия",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "длиной 1 м",
+          "unverified": true
+        }
+      ],
+      "from": "n7",
+      "to": "n9",
+      "type": "related",
+      "description": "Эталон ампера использует длину проводников",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "1 миллиампер = 1 мА = 10⁻³ А",
+          "unverified": true
+        }
+      ],
+      "from": "n10",
+      "to": "n11",
+      "type": "related",
+      "description": "Миллиампер — дольная единица ампера",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "1 микроампер = 1 мкА = 10⁻⁶ А",
+          "unverified": true
+        }
+      ],
+      "from": "n10",
+      "to": "n12",
+      "type": "related",
+      "description": "Микроампер — дольная единица ампера",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "1 килоампер = 1 кА = 10³ А",
+          "unverified": true
+        }
+      ],
+      "from": "n10",
+      "to": "n13",
+      "type": "related",
+      "description": "Килоампер — кратная единица ампера",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "q = It",
+          "unverified": true
+        }
+      ],
+      "from": "node-15",
+      "to": "n4",
+      "type": "defines",
+      "description": "Формула определяет заряд",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "q = It",
+          "unverified": true
+        }
+      ],
+      "from": "node-16",
+      "to": "node-15",
+      "type": "used_in",
+      "description": "Сила тока используется в формуле",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "q = It",
+          "unverified": true
+        }
+      ],
+      "from": "n5",
+      "to": "node-15",
+      "type": "used_in",
+      "description": "Время используется в формуле",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "прибор - амперметр",
+          "unverified": true
+        }
+      ],
+      "from": "node-18",
+      "to": "node-17",
+      "type": "part_of",
+      "description": "Амперметр — прибор для способа измерения",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "амперметр включают в цепь последовательно",
+          "unverified": true
+        }
+      ],
+      "from": "node-19",
+      "to": "node-17",
+      "type": "part_of",
+      "description": "Правило включения — часть способа измерения",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "в цепь постоянного тока амперметр включают «плюс к плюсу »",
+          "unverified": true
+        }
+      ],
+      "from": "node-20",
+      "to": "node-17",
+      "type": "part_of",
+      "description": "Правило полярности — часть способа измерения",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "Запрещается включать амперметр в цепь без нагрузки",
+          "unverified": true
+        }
+      ],
+      "from": "node-21",
+      "to": "node-17",
+      "type": "part_of",
+      "description": "Запрет — часть способа измерения",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "амперметр должен быть рассчитан на измеряемую силу тока",
+          "unverified": true
+        }
+      ],
+      "from": "node-22",
+      "to": "node-17",
+      "type": "part_of",
+      "description": "Требование к прибору — часть способа измерения",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "Для человека опасна сила тока 1 мА",
+          "unverified": true
+        }
+      ],
+      "from": "node-23",
+      "to": "node-17",
+      "type": "related",
+      "description": "Опасная сила тока — дополнительная информация",
+      "origin": "explicit"
+    },
+    {
+      "from": "node-16",
+      "to": "node-23",
+      "type": "related",
+      "description": "Понятие силы тока связано с опасной силой тока для человека (1 мА).",
+      "origin": "inferred"
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "type": "related",
+      "description": "Обозначение силы тока (I) связано с формулой силы тока (J = q / t).",
+      "origin": "inferred"
+    },
+    {
+      "from": "n2",
+      "to": "n6",
+      "type": "related",
+      "description": "Обозначение силы тока связано с единицей измерения силы тока.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n3",
+      "to": "node-16",
+      "type": "defines",
+      "description": "Формула силы тока J = q / t определяет quantity Сила тока · I.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n3",
+      "to": "node-22",
+      "type": "related",
+      "description": "Формула силы тока связана с выбором амперметра по силе тока.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n2",
+      "to": "n4",
+      "type": "related",
+      "description": "Обозначение силы тока связано с quantity Заряд · q.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n2",
+      "to": "n5",
+      "type": "related",
+      "description": "Обозначение силы тока связано с quantity Время · t.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n6",
+      "to": "node-14",
+      "type": "related",
+      "description": "Единица измерения силы тока связана с единицей измерения заряда.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n6",
+      "to": "node-16",
+      "type": "related",
+      "description": "Единица измерения силы тока связана с quantity Сила тока · I.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n8",
+      "to": "node-16",
+      "type": "related",
+      "description": "Сила взаимодействия (2·10⁻⁷ Н) связана с силой тока (определение ампера).",
+      "origin": "inferred"
+    },
+    {
+      "from": "n8",
+      "to": "node-23",
+      "type": "related",
+      "description": "Сила взаимодействия связана с опасной силой тока для человека.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n10",
+      "to": "node-14",
+      "type": "part_of",
+      "description": "Ампер (n10) является единицей силы тока, используемой в определении единицы заряда (node-14): заряд в 1 Кл при токе 1 А за 1 с.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n11",
+      "to": "node-14",
+      "type": "part_of",
+      "description": "Миллиампер (n11) — дольная единица ампера, которая может использоваться в определении единицы заряда через ток.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n12",
+      "to": "node-14",
+      "type": "part_of",
+      "description": "Микроампер (n12) — дольная единица ампера, применимая в определении единицы заряда через ток.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n13",
+      "to": "node-14",
+      "type": "part_of",
+      "description": "Килоампер (n13) — кратная единица ампера, применимая в определении единицы заряда через ток.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-14",
+      "to": "node-15",
+      "type": "related",
+      "description": "Единица заряда (node-14) связана с формулой q = It (node-15), выражающей заряд через силу тока и время.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-14",
+      "to": "node-16",
+      "type": "related",
+      "description": "Единица заряда (node-14) связана с величиной силы тока (node-16), так как заряд определяется через силу тока.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-14",
+      "to": "node-17",
+      "type": "related",
+      "description": "Единица заряда (node-14) может быть измерена способом измерения (node-17), например, через измерение силы тока и времени.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-14",
+      "to": "node-18",
+      "type": "related",
+      "description": "Единица заряда (node-14) связана с амперметром (node-18), который измеряет силу тока, необходимую для определения заряда.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n2",
+      "to": "node-16",
+      "type": "related",
+      "description": "Обозначение силы тока I (n2) связано с величиной силы тока (node-16), которая обозначается I.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n6",
+      "to": "node-17",
+      "type": "related",
+      "description": "Единица измерения силы тока (n6) связана со способом измерения (node-17), так как для основной единицы существует эталон.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-16",
+      "to": "node-22",
+      "type": "related",
+      "description": "Сила тока (n1) связана с выбором амперметра по силе тока (node-22), поскольку амперметр должен быть рассчитан на измеряемую силу тока.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n2",
+      "to": "node-22",
+      "type": "related",
+      "description": "Обозначение силы тока I (n2) связано с выбором амперметра по силе тока (node-22), так как при выборе учитывается значение силы тока.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n2",
+      "to": "node-23",
+      "type": "related",
+      "description": "Обозначение силы тока I связано с понятием опасной силы тока для человека, так как оба относятся к силе тока.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n3",
+      "to": "node-23",
+      "type": "related",
+      "description": "Формула силы тока J = q / t связана с понятием опасной силы тока для человека, так как оба относятся к силе тока.",
+      "origin": "inferred"
+    }
+  ]
+}

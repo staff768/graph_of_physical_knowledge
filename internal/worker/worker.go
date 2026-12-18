@@ -38,7 +38,7 @@ type Worker struct {
 }
 
 func New(store Store, b *builder.Builder, log *slog.Logger) *Worker {
-	return &Worker{Store: store, Builder: b, Log: log, Poll: 5 * time.Second, JobTimeout: 10 * time.Minute, wake: make(chan struct{}, 1)}
+	return &Worker{Store: store, Builder: b, Log: log, Poll: 5 * time.Second, JobTimeout: 20 * time.Minute, wake: make(chan struct{}, 1)}
 }
 
 // Notify будит воркер сразу после загрузки нового конспекта.
@@ -76,7 +76,7 @@ func (w *Worker) Run(ctx context.Context) {
 const (
 	msgNoText      = "В файле не нашлось текста. Если это скан или фото, загрузите страницы как изображения JPG или PNG."
 	msgUnsupported = "Этот формат не поддерживается. Подойдут PDF, DOCX, TXT, JPG и PNG."
-	msgNoPhysics   = "В этом файле не нашлось физики. Похоже, это конспект по другому предмету или пустая страница."
+	msgNoPhysics   = "В документах не нашлось достаточно понятий для построения графа."
 	msgService     = "Сервис распознавания сейчас недоступен. Попробуйте загрузить конспект чуть позже."
 	msgInternal    = "Не удалось построить граф. Попробуйте загрузить конспект ещё раз."
 )
@@ -91,6 +91,7 @@ func (w *Worker) process(ctx context.Context, up storage.Upload) {
 	ctx, cancel := context.WithTimeout(ctx, w.JobTimeout)
 	defer cancel()
 	start := time.Now()
+	var usage llm.Usage
 
 	fail := func(reason string, err error) {
 		if parent.Err() != nil {
@@ -98,9 +99,12 @@ func (w *Worker) process(ctx context.Context, up storage.Upload) {
 			log.Info("graph build interrupted by shutdown")
 			return
 		}
-		log.Warn("graph build failed", "reason", reason, "err", err, "duration", time.Since(start).Round(time.Second))
+		log.Warn("graph build failed", "reason", reason, "err", err, "duration", time.Since(start).Round(time.Second),
+			"tokens_in", usage.InputTokens, "tokens_out", usage.OutputTokens)
 		// Ошибку записываем даже после отмены ctx: иначе граф навсегда останется «в обработке».
-		if ferr := w.Store.FailGraph(context.WithoutCancel(ctx), up.GraphID, reason); ferr != nil {
+		failCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+		defer cancel()
+		if ferr := w.Store.FailGraph(failCtx, up.GraphID, reason); ferr != nil {
 			log.Error("mark failed", "err", ferr)
 		}
 	}
@@ -125,17 +129,24 @@ func (w *Worker) process(ctx context.Context, up storage.Upload) {
 	pages := doc.PageCount()
 	_ = w.Store.SetStage(ctx, up.GraphID, builder.StageReading, fmt.Sprintf("%d %s", pages, plural(pages, "страница", "страницы", "страниц")))
 
-	res, err := w.Builder.Build(ctx, doc, func(stage, note string) {
+	jobBuilder := *w.Builder
+	jobBuilder.Log = log
+	res, err := jobBuilder.Build(ctx, doc, func(stage, note string) {
 		if err := w.Store.SetStage(ctx, up.GraphID, stage, note); err != nil {
 			log.Warn("set stage", "err", err)
 		}
 	})
+	usage = res.Usage
 	var apiErr *llm.APIError
+	var incomplete *builder.IncompleteExtraction
 	switch {
+	case errors.As(err, &incomplete):
+		fail(fmt.Sprintf("Ответ модели оборвался при обработке фрагмента (%s).", incomplete.Range), err)
+		return
 	case errors.Is(err, builder.ErrNoPhysics):
 		fail(msgNoPhysics, err)
 		return
-	case errors.As(err, &apiErr), errors.Is(err, context.DeadlineExceeded):
+	case llm.Retryable(err), errors.As(err, &apiErr), errors.Is(err, context.DeadlineExceeded):
 		fail(msgService, err)
 		return
 	case err != nil:

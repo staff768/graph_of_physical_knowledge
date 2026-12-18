@@ -1,5 +1,4 @@
-// Команда seed валидирует контент из YAML и создаёт или полностью заменяет
-// этот граф в БД (остальные графы не затрагиваются).
+// Команда seed загружает демо-графы из каталога контента.
 //
 //	go run ./cmd/seed               # загрузить content/*.yaml в БД
 //	go run ./cmd/seed -check        # только проверить контент
@@ -7,9 +6,11 @@ package main
 
 import (
 	"context"
+	"errors"
 	"flag"
 	"fmt"
 	"os"
+	"path/filepath"
 
 	"graph_of_physical_knowledge/internal/content"
 	"graph_of_physical_knowledge/internal/storage"
@@ -31,7 +32,21 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	fmt.Printf("content OK: graph %q, %d nodes, %d edges\n", b.Meta.ID, len(b.Graph.Nodes), len(b.Graph.Edges))
+	bundles := []content.Bundle{b}
+	data, err := os.ReadFile(filepath.Join(*dir, "itmo-physics.txt"))
+	if err == nil {
+		module, err := content.ParseModule(string(data))
+		if err != nil {
+			return err
+		}
+		module.Meta.Demo = true
+		bundles = append(bundles, module)
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	for _, bundle := range bundles {
+		fmt.Printf("content OK: graph %q, %d nodes, %d edges\n", bundle.Meta.ID, len(bundle.Graph.Nodes), len(bundle.Graph.Edges))
+	}
 	if *check {
 		return nil
 	}
@@ -49,9 +64,11 @@ func run() error {
 	if err := store.Migrate(ctx); err != nil {
 		return err
 	}
-	if err := store.ReplaceGraph(ctx, b.Meta, b.Graph); err != nil {
-		return err
+	for _, bundle := range bundles {
+		if err := store.ReplaceGraph(ctx, bundle.Meta, bundle.Graph); err != nil {
+			return err
+		}
+		fmt.Printf("graph %q seeded\n", bundle.Meta.ID)
 	}
-	fmt.Printf("graph %q seeded\n", b.Meta.ID)
 	return nil
 }

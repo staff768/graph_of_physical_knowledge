@@ -79,6 +79,7 @@ func New(store Store, log *slog.Logger, static fs.FS, uploads *Uploads, stories 
 				r.Post("/copies", h.editGraph(true))
 				r.Delete("/", h.deleteGraph)
 				r.Get("/search", h.search)
+				r.Get("/sources/{position}", h.source)
 				r.Get("/nodes/{slug}", h.node)
 				r.Get("/nodes/{slug}/chain", h.chain)
 				r.Get("/nodes/{slug}/story", h.story)

@@ -1,0 +1,1879 @@
+{
+  "nodes": [
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Магнитная индукция"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 282,
+          "quote": "Силовую"
+        }
+      ],
+      "slug": "n1",
+      "type": "concept",
+      "title": "Магнитная индукция",
+      "section": "Физика",
+      "summary": "Силовая характеристика магнитного поля, векторная величина.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1,
+        "line": 282
+      },
+      "sourceQuote": "Силовую",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Магнитная индукция"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 23,
+          "quote": "магнитную"
+        }
+      ],
+      "slug": "n2",
+      "type": "concept",
+      "title": "Магнитная стрелка",
+      "section": "Физика",
+      "summary": "Используется для определения сторон света и направления магнитной индукции.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1,
+        "line": 23
+      },
+      "sourceQuote": "магнитную",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Магнитная индукция"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 27,
+          "quote": "Северным"
+        }
+      ],
+      "slug": "n3",
+      "type": "concept",
+      "title": "Северный полюс магнитной стрелки",
+      "section": "Физика",
+      "summary": "Тот полюс, который указывает на северный географический полюс.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1,
+        "line": 27
+      },
+      "sourceQuote": "Северным",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Магнитная индукция"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 65,
+          "quote": "южный."
+        }
+      ],
+      "slug": "n4",
+      "type": "concept",
+      "title": "Южный полюс магнита",
+      "section": "Физика",
+      "summary": "Один из двух полюсов магнита.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1,
+        "line": 65
+      },
+      "sourceQuote": "южный.",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "phenomenon",
+        "path": [
+          "Магнитная индукция"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 69,
+          "quote": "взаимодействии"
+        }
+      ],
+      "slug": "n5",
+      "type": "phenomenon",
+      "title": "Взаимодействие магнитов",
+      "section": "Физика",
+      "summary": "Одноименные полюса отталкиваются, разноименные притягиваются.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1,
+        "line": 69
+      },
+      "sourceQuote": "взаимодействии",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "phenomenon",
+        "path": [
+          "Магнитная индукция"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 85,
+          "quote": "Опытами"
+        }
+      ],
+      "slug": "n6",
+      "type": "phenomenon",
+      "title": "Опыты Эрстеда",
+      "section": "Физика",
+      "summary": "Установили связь электрических и магнитных явлений.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1,
+        "line": 85
+      },
+      "sourceQuote": "Опытами",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Магнитная индукция"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 195,
+          "quote": "магнитного"
+        }
+      ],
+      "slug": "n7",
+      "type": "concept",
+      "title": "Магнитное поле",
+      "section": "Физика",
+      "summary": "Создается движущимися зарядами и действует на движущиеся заряды.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1,
+        "line": 195
+      },
+      "sourceQuote": "магнитного",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "law",
+        "path": [
+          "Магнитная индукция"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 371,
+          "quote": "правилом"
+        }
+      ],
+      "slug": "n8",
+      "type": "law",
+      "title": "Правило правой руки",
+      "section": "Физика",
+      "summary": "Определяет направление магнитной индукции по направлению тока в витке.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1,
+        "line": 371
+      },
+      "sourceQuote": "правилом",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "law",
+        "path": [
+          "Магнитная индукция"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 457,
+          "quote": "правило"
+        }
+      ],
+      "slug": "n9",
+      "type": "law",
+      "title": "Правило буравчика",
+      "section": "Физика",
+      "summary": "Альтернатива правилу правой руки для определения направления магнитной индукции.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1,
+        "line": 457
+      },
+      "sourceQuote": "правило",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Магнитная индукция"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 499,
+          "quote": "магнитная"
+        }
+      ],
+      "slug": "n10",
+      "type": "quantity",
+      "title": "Магнитная индукция (величина)",
+      "section": "Физика",
+      "summary": "Измеряется в теслах.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1,
+        "line": 499
+      },
+      "sourceQuote": "магнитная",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "law",
+        "path": [
+          "Магнитная индукция"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 551,
+          "quote": "принцип"
+        }
+      ],
+      "slug": "n11",
+      "type": "law",
+      "title": "Принцип суперпозиции",
+      "section": "Физика",
+      "summary": "Магнитная индукция системы источников равна векторной сумме индукций отдельных источников.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1,
+        "line": 551
+      },
+      "sourceQuote": "принцип",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Магнитная индукция"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 583,
+          "quote": "Линии"
+        }
+      ],
+      "slug": "n12",
+      "type": "concept",
+      "title": "Линии магнитной индукции",
+      "section": "Физика",
+      "summary": "Линии, касательные к которым совпадают с направлением магнитной индукции.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1,
+        "line": 583
+      },
+      "sourceQuote": "Линии",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "phenomenon",
+        "path": [
+          "Магнитная индукция"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 643,
+          "quote": "Такое"
+        }
+      ],
+      "slug": "n13",
+      "type": "phenomenon",
+      "title": "Вихревое поле",
+      "section": "Физика",
+      "summary": "Поле, линии индукции которого замкнуты, непотенциальное.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1,
+        "line": 643
+      },
+      "sourceQuote": "Такое",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Сила Ампера"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 2,
+          "line": 7,
+          "quote": "Сила"
+        }
+      ],
+      "slug": "n14",
+      "type": "concept",
+      "title": "Сила Ампера",
+      "section": "Физика",
+      "summary": "Сила, действующая на проводник с током в магнитном поле.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 2,
+        "line": 7
+      },
+      "sourceQuote": "Сила",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "law",
+        "path": [
+          "Сила Ампера"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 2,
+          "line": 128,
+          "quote": "правилом"
+        }
+      ],
+      "slug": "n15",
+      "type": "law",
+      "title": "Правило левой руки",
+      "section": "Физика",
+      "summary": "Определяет направление силы Ампера.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 2,
+        "line": 128
+      },
+      "sourceQuote": "правилом",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Сила Ампера"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 2,
+          "line": 174,
+          "quote": "Пример."
+        }
+      ],
+      "slug": "n16",
+      "type": "concept",
+      "title": "Пример с проводником на нитях",
+      "section": "Физика",
+      "summary": "Проводник массой 100 г, длиной 20 см, ток 20 А, индукция 0,25 Тл, угол отклонения 45°.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 2,
+        "line": 174
+      },
+      "sourceQuote": "Пример.",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Сила Лоренца"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 2,
+          "line": 306,
+          "quote": "Сила"
+        }
+      ],
+      "slug": "n17",
+      "type": "concept",
+      "title": "Сила Лоренца",
+      "section": "Физика",
+      "summary": "Сила, действующая на свободную заряженную частицу, движущуюся в магнитном поле.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 2,
+        "line": 306
+      },
+      "sourceQuote": "Сила",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "phenomenon",
+        "path": [
+          "Сила Лоренца"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 2,
+          "line": 580,
+          "quote": "В"
+        }
+      ],
+      "slug": "n18",
+      "type": "phenomenon",
+      "title": "Движение заряженной частицы в магнитном поле",
+      "section": "Физика",
+      "summary": "В однородном поперечном поле частица движется по окружности; под углом — по спирали.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 2,
+        "line": 580
+      },
+      "sourceQuote": "В",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Сила Лоренца"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 69,
+          "quote": "Пример"
+        }
+      ],
+      "slug": "n19",
+      "type": "concept",
+      "title": "Пример с электроном",
+      "section": "Физика",
+      "summary": "Электрон со скоростью 10^7 м/с влетает в поле с индукцией 10^-3 Тл, направление скорости перпендикулярно индукции.",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 69
+      },
+      "sourceQuote": "Пример",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 144,
+          "quote": "заряда"
+        }
+      ],
+      "slug": "node-20",
+      "type": "quantity",
+      "title": "удельный заряд",
+      "section": "Физика",
+      "summary": "Отношение заряда к массе частицы",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 144
+      },
+      "sourceQuote": "заряда",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 150,
+          "quote": "γ"
+        }
+      ],
+      "slug": "node-21",
+      "type": "quantity",
+      "title": "γ",
+      "section": "Физика",
+      "summary": "Удельный заряд, равный 1,76·10^11 Кл/кг",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 150
+      },
+      "sourceQuote": "γ",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 159,
+          "quote": "угол"
+        }
+      ],
+      "slug": "node-22",
+      "type": "quantity",
+      "title": "угол α",
+      "section": "Физика",
+      "summary": "Угол, равный 30°",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 159
+      },
+      "sourceQuote": "угол",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "phenomenon",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 169,
+          "quote": "Электрон"
+        }
+      ],
+      "slug": "node-23",
+      "type": "phenomenon",
+      "title": "движение электрона в поперечном поле",
+      "section": "Физика",
+      "summary": "Электрон движется по дуге Ларморовского радиуса",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 169
+      },
+      "sourceQuote": "Электрон",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 183,
+          "quote": "Ларморовского"
+        }
+      ],
+      "slug": "node-24",
+      "type": "quantity",
+      "title": "Ларморовский радиус",
+      "section": "Физика",
+      "summary": "Радиус дуги, по которой движется электрон",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 183
+      },
+      "sourceQuote": "Ларморовского",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 193,
+          "quote": "Пример"
+        }
+      ],
+      "slug": "node-25",
+      "type": "concept",
+      "title": "Пример 2",
+      "section": "Физика",
+      "summary": "Пучок протонов влетает в область однородного магнитного поля",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 193
+      },
+      "sourceQuote": "Пример",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 216,
+          "quote": "индукцией"
+        }
+      ],
+      "slug": "node-26",
+      "type": "quantity",
+      "title": "индукция магнитного поля B",
+      "section": "Физика",
+      "summary": "Индукция магнитного поля, равная 0,1 Тл",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 216
+      },
+      "sourceQuote": "индукцией",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 245,
+          "quote": "радиусом"
+        }
+      ],
+      "slug": "node-27",
+      "type": "quantity",
+      "title": "радиус окружности r",
+      "section": "Физика",
+      "summary": "Радиус дуги окружности, равный 0,2 м",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 245
+      },
+      "sourceQuote": "радиусом",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 283,
+          "quote": "Сила"
+        }
+      ],
+      "slug": "node-28",
+      "type": "quantity",
+      "title": "сила тока в пучке I",
+      "section": "Физика",
+      "summary": "Сила тока в пучке протонов, равная 0,1 мА",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 283
+      },
+      "sourceQuote": "Сила",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 299,
+          "quote": "Удельный"
+        }
+      ],
+      "slug": "node-29",
+      "type": "quantity",
+      "title": "удельный заряд протона q/m",
+      "section": "Физика",
+      "summary": "Отношение заряда протона к его массе, равное 10^8 Кл/кг",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 299
+      },
+      "sourceQuote": "Удельный",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "phenomenon",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 235,
+          "quote": "протоны"
+        }
+      ],
+      "slug": "node-30",
+      "type": "phenomenon",
+      "title": "движение протонов по дуге окружности",
+      "section": "Физика",
+      "summary": "Протоны движутся по дуге окружности радиусом r в магнитном поле",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 235
+      },
+      "sourceQuote": "протоны",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "phenomenon",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 257,
+          "quote": "попадают"
+        }
+      ],
+      "slug": "node-31",
+      "type": "phenomenon",
+      "title": "попадание протонов на заземленную мишень",
+      "section": "Физика",
+      "summary": "Протоны попадают на заземленную мишень",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 257
+      },
+      "sourceQuote": "попадают",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 265,
+          "quote": "Рассчитайте"
+        }
+      ],
+      "slug": "node-32",
+      "type": "quantity",
+      "title": "мощность, выделившаяся в мишени",
+      "section": "Физика",
+      "summary": "Тепловая мощность, выделяющаяся в мишени при попадании протонов",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 265
+      },
+      "sourceQuote": "Рассчитайте",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 321,
+          "quote": "N"
+        }
+      ],
+      "slug": "node-33",
+      "type": "quantity",
+      "title": "N",
+      "section": "Физика",
+      "summary": "Число протонов в пучке",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 321
+      },
+      "sourceQuote": "N",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "law",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 329,
+          "quote": "условие"
+        }
+      ],
+      "slug": "node-34",
+      "type": "law",
+      "title": "условие движения протона по дуге окружности",
+      "section": "Физика",
+      "summary": "Условие, при котором протон движется по дуге окружности",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 329
+      },
+      "sourceQuote": "условие",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 343,
+          "quote": "силу"
+        }
+      ],
+      "slug": "node-35",
+      "type": "quantity",
+      "title": "сила тока в пучке",
+      "section": "Физика",
+      "summary": "Сила тока в пучке протонов",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 343
+      },
+      "sourceQuote": "силу",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 353,
+          "quote": "кинетическая"
+        }
+      ],
+      "slug": "node-36",
+      "type": "quantity",
+      "title": "кинетическая энергия пучка частиц",
+      "section": "Физика",
+      "summary": "Кинетическая энергия пучка протонов",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 353
+      },
+      "sourceQuote": "кинетическая",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "phenomenon",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 361,
+          "quote": "При"
+        }
+      ],
+      "slug": "node-37",
+      "type": "phenomenon",
+      "title": "переход кинетической энергии в тепловую",
+      "section": "Физика",
+      "summary": "При ударе частиц о мишень их кинетическая энергия переходит в тепловую",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 361
+      },
+      "sourceQuote": "При",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 385,
+          "quote": "Тогда"
+        }
+      ],
+      "slug": "node-38",
+      "type": "quantity",
+      "title": "тепловая мощность",
+      "section": "Физика",
+      "summary": "Тепловая мощность, выделяющаяся в мишени, равна 2 Вт",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 385
+      },
+      "sourceQuote": "Тогда",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "law",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 411,
+          "quote": "Сила"
+        }
+      ],
+      "slug": "n20",
+      "type": "law",
+      "title": "Сила Ампера",
+      "section": "Физика",
+      "summary": "Формула силы Ампера",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 411
+      },
+      "sourceQuote": "Сила",
+      "sourcePage": 3
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "law",
+        "path": [
+          "Электромагнетизм",
+          "Движение заряженных частиц"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 415,
+          "quote": "Сила"
+        }
+      ],
+      "slug": "n21",
+      "type": "law",
+      "title": "Сила Лоренца",
+      "section": "Физика",
+      "summary": "Формула силы Лоренца",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 3,
+        "line": 415
+      },
+      "sourceQuote": "Сила",
+      "sourcePage": 3
+    }
+  ],
+  "edges": [
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 305,
+          "quote": "направление"
+        }
+      ],
+      "from": "n1",
+      "to": "n2",
+      "type": "related",
+      "description": "Магнитная индукция направлена по северному концу магнитной стрелки.",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 27,
+          "quote": "Северным"
+        }
+      ],
+      "from": "n2",
+      "to": "n3",
+      "type": "part_of",
+      "description": "Северный полюс — часть магнитной стрелки.",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 51,
+          "quote": "Магниты"
+        }
+      ],
+      "from": "n3",
+      "to": "n4",
+      "type": "related",
+      "description": "Магниты имеют два полюса: северный и южный.",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 85,
+          "quote": "Опытами"
+        }
+      ],
+      "from": "n5",
+      "to": "n6",
+      "type": "related",
+      "description": "Опыты Эрстеда связаны с взаимодействием магнитов.",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 105,
+          "quote": "установлено,"
+        }
+      ],
+      "from": "n6",
+      "to": "n7",
+      "type": "requires",
+      "description": "Опыты Эрстеда объясняют связь электрических и магнитных явлений.",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 282,
+          "quote": "Силовую"
+        }
+      ],
+      "from": "n7",
+      "to": "n1",
+      "type": "requires",
+      "description": "Магнитное поле описывается магнитной индукцией.",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 371,
+          "quote": "правилом"
+        }
+      ],
+      "from": "n8",
+      "to": "n1",
+      "type": "requires",
+      "description": "Правило правой руки определяет направление магнитной индукции.",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 457,
+          "quote": "правило"
+        }
+      ],
+      "from": "n9",
+      "to": "n1",
+      "type": "requires",
+      "description": "Правило буравчика определяет направление магнитной индукции.",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 499,
+          "quote": "магнитная"
+        }
+      ],
+      "from": "n10",
+      "to": "n1",
+      "type": "related",
+      "description": "Магнитная индукция измеряется в теслах.",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 551,
+          "quote": "принцип"
+        }
+      ],
+      "from": "n11",
+      "to": "n1",
+      "type": "requires",
+      "description": "Принцип суперпозиции для магнитной индукции.",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 583,
+          "quote": "Линии"
+        }
+      ],
+      "from": "n12",
+      "to": "n1",
+      "type": "related",
+      "description": "Линии магнитной индукции касательны к направлению индукции.",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "line": 643,
+          "quote": "Такое"
+        }
+      ],
+      "from": "n13",
+      "to": "n12",
+      "type": "related",
+      "description": "Вихревое поле имеет замкнутые линии индукции.",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 2,
+          "line": 128,
+          "quote": "правилом"
+        }
+      ],
+      "from": "n14",
+      "to": "n15",
+      "type": "requires",
+      "description": "Направление силы Ампера определяется правилом левой руки.",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 2,
+          "line": 174,
+          "quote": "Пример."
+        }
+      ],
+      "from": "n16",
+      "to": "n14",
+      "type": "related",
+      "description": "Пример иллюстрирует силу Ампера.",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 2,
+          "line": 580,
+          "quote": "В"
+        }
+      ],
+      "from": "n17",
+      "to": "n18",
+      "type": "requires",
+      "description": "Сила Лоренца объясняет движение заряженной частицы в магнитном поле.",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 69,
+          "quote": "Пример"
+        }
+      ],
+      "from": "n19",
+      "to": "n17",
+      "type": "related",
+      "description": "Пример иллюстрирует силу Лоренца.",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 150,
+          "quote": "γ"
+        }
+      ],
+      "from": "node-20",
+      "to": "node-21",
+      "type": "derives",
+      "description": "Удельный заряд обозначен как γ",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 183,
+          "quote": "Ларморовского"
+        }
+      ],
+      "from": "node-24",
+      "to": "node-23",
+      "type": "explains",
+      "description": "Движение электрона в поперечном поле объясняется через Ларморовский радиус",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 216,
+          "quote": "индукцией"
+        }
+      ],
+      "from": "node-25",
+      "to": "node-26",
+      "type": "requires",
+      "description": "Пример 2 требует знания индукции магнитного поля",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 245,
+          "quote": "радиусом"
+        }
+      ],
+      "from": "node-25",
+      "to": "node-27",
+      "type": "requires",
+      "description": "Пример 2 требует знания радиуса окружности",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 283,
+          "quote": "Сила"
+        }
+      ],
+      "from": "node-25",
+      "to": "node-28",
+      "type": "requires",
+      "description": "Пример 2 требует знания силы тока в пучке",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 299,
+          "quote": "Удельный"
+        }
+      ],
+      "from": "node-25",
+      "to": "node-29",
+      "type": "requires",
+      "description": "Пример 2 требует знания удельного заряда протона",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 257,
+          "quote": "попадают"
+        }
+      ],
+      "from": "node-30",
+      "to": "node-31",
+      "type": "causes",
+      "description": "Движение протонов по дуге приводит к попаданию на мишень",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 265,
+          "quote": "Рассчитайте"
+        }
+      ],
+      "from": "node-31",
+      "to": "node-32",
+      "type": "defines",
+      "description": "Попадание протонов на мишень вызывает выделение мощности",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 329,
+          "quote": "условие"
+        }
+      ],
+      "from": "node-34",
+      "to": "node-30",
+      "type": "explains",
+      "description": "Условие движения протона по дуге окружности объясняет движение протонов",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 343,
+          "quote": "силу"
+        }
+      ],
+      "from": "node-35",
+      "to": "node-28",
+      "type": "derives",
+      "description": "Сила тока в пучке обозначена как I",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 353,
+          "quote": "кинетическая"
+        }
+      ],
+      "from": "node-36",
+      "to": "node-37",
+      "type": "explains",
+      "description": "Кинетическая энергия пучка частиц объясняет переход энергии в тепловую",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 385,
+          "quote": "Тогда"
+        }
+      ],
+      "from": "node-37",
+      "to": "node-38",
+      "type": "defines",
+      "description": "Переход кинетической энергии в тепловую вызывает тепловую мощность",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 3,
+          "line": 411,
+          "quote": "Сила"
+        }
+      ],
+      "from": "n20",
+      "to": "n21",
+      "type": "related",
+      "description": "Сила Ампера и Сила Лоренца связаны как исходные формулы",
+      "origin": "explicit"
+    },
+    {
+      "from": "n1",
+      "to": "node-26",
+      "type": "requires",
+      "description": "Понятие магнитной индукции определяет величину индукции магнитного поля B.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n7",
+      "to": "node-23",
+      "type": "requires",
+      "description": "Магнитное поле объясняет движение электрона в поперечном поле.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n10",
+      "to": "node-26",
+      "type": "derives",
+      "description": "Магнитная индукция как величина определяет индукцию магнитного поля B.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n13",
+      "to": "node-23",
+      "type": "causes",
+      "description": "Вихревое поле объясняет движение электрона в поперечном поле.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n14",
+      "to": "n20",
+      "type": "requires",
+      "description": "Понятие силы Ампера определяет закон силы Ампера.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n14",
+      "to": "node-28",
+      "type": "requires",
+      "description": "Сила Ампера требует знания силы тока в пучке I для расчёта.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n16",
+      "to": "node-25",
+      "type": "related",
+      "description": "Пример с проводником на нитях связан с примером 2.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n17",
+      "to": "n21",
+      "type": "requires",
+      "description": "Понятие силы Лоренца определяет закон силы Лоренца.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n17",
+      "to": "node-28",
+      "type": "requires",
+      "description": "Сила Лоренца требует знания силы тока в пучке I для расчёта.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n18",
+      "to": "node-23",
+      "type": "related",
+      "description": "Движение заряженной частицы в магнитном поле связано с движением электрона в поперечном поле.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n18",
+      "to": "node-30",
+      "type": "related",
+      "description": "Движение заряженной частицы в магнитном поле связано с движением протонов по дуге окружности.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n19",
+      "to": "node-25",
+      "type": "related",
+      "description": "Пример с электроном связан с примером 2.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n19",
+      "to": "node-22",
+      "type": "related",
+      "description": "Пример с электроном иллюстрирует движение частицы под углом α к полю, что связывает пример с величиной угла α.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-20",
+      "to": "node-22",
+      "type": "related",
+      "description": "Удельный заряд частицы используется вместе с углом α при описании движения в магнитном поле.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-21",
+      "to": "node-22",
+      "type": "related",
+      "description": "Величина γ связана с углом α в кинематических соотношениях движения частицы.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n18",
+      "to": "node-22",
+      "type": "related",
+      "description": "Движение заряженной частицы в магнитном поле характеризуется углом α между скоростью и вектором индукции.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-22",
+      "to": "node-23",
+      "type": "related",
+      "description": "Угол α определяет характер движения электрона в поперечном поле (например, при α=90° — окружность).",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-22",
+      "to": "node-24",
+      "type": "related",
+      "description": "Ларморовский радиус зависит от угла α между скоростью и магнитным полем.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-22",
+      "to": "node-25",
+      "type": "related",
+      "description": "Пример 2 использует угол α при рассмотрении движения частицы в магнитном поле.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-22",
+      "to": "node-26",
+      "type": "related",
+      "description": "Индукция магнитного поля B вместе с углом α входит в выражение для силы Лоренца.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-29",
+      "to": "node-33",
+      "type": "related",
+      "description": "Удельный заряд протона q/m используется при расчёте числа N протонов, попадающих на мишень.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-30",
+      "to": "node-33",
+      "type": "related",
+      "description": "Движение протонов по дуге окружности связано с числом N протонов, достигающих мишени.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-31",
+      "to": "node-33",
+      "type": "related",
+      "description": "Попадание протонов на заземлённую мишень определяет число N протонов, участвующих в процессе.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-32",
+      "to": "node-33",
+      "type": "related",
+      "description": "Мощность, выделившаяся в мишени, рассчитывается через число N попавших протонов.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-34",
+      "to": "node-33",
+      "type": "requires",
+      "description": "Условие движения протона по дуге окружности определяет число частиц N в пучке через радиус траектории и магнитное поле.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-35",
+      "to": "node-33",
+      "type": "requires",
+      "description": "Сила тока в пучке пропорциональна числу частиц N, проходящих через поперечное сечение за единицу времени.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n14",
+      "to": "node-35",
+      "type": "requires",
+      "description": "Сила Ампера, действующая на проводник с током, объясняет возникновение силы тока в пучке заряженных частиц.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n17",
+      "to": "node-35",
+      "type": "requires",
+      "description": "Сила Лоренца, действующая на движущиеся заряды, объясняет формирование силы тока в пучке.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-36",
+      "to": "node-33",
+      "type": "requires",
+      "description": "Кинетическая энергия пучка частиц зависит от числа частиц N и их скорости.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n17",
+      "to": "n20",
+      "type": "related",
+      "description": "Сила Лоренца и сила Ампера связаны: сила Ампера есть результат действия силы Лоренца на носители тока в проводнике.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n14",
+      "to": "n21",
+      "type": "related",
+      "description": "Сила Ампера и сила Лоренца связаны: сила Ампера выражается через силу Лоренца, действующую на отдельные заряды.",
+      "origin": "inferred"
+    }
+  ]
+}
