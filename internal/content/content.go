@@ -177,7 +177,8 @@ func TypeFor(from, to domain.NodeType) (domain.EdgeType, bool) {
 
 // EdgeAllowed сообщает, допустима ли связь типа t между узлами этих типов.
 func EdgeAllowed(t domain.EdgeType, from, to domain.NodeType) bool {
-	if t == domain.EdgeRequires || t == domain.EdgePartOf {
+	switch t {
+	case domain.EdgeRequires, domain.EdgePartOf, domain.EdgeResponsible, domain.EdgeReports, domain.EdgeApproves, domain.EdgeRegulates, domain.EdgeDeadline, domain.EdgeCondition, domain.EdgeRelated:
 		return from.Valid() && to.Valid()
 	}
 	for _, pair := range allowedEdges[t] {
@@ -192,7 +193,19 @@ func EdgeAllowed(t domain.EdgeType, from, to domain.NodeType) bool {
 // или nil, если граф ацикличен.
 func FindCycle(g domain.Graph) []string {
 	out := make(map[string][]string)
+	// Старые графы были DAG. В новых проверяем только вложенность, поскольку
+	// смысловые связи (например, определение и применение величины) могут быть взаимными.
+	structured := false
+	for _, n := range g.Nodes {
+		if n.Outline != nil {
+			structured = true
+			break
+		}
+	}
 	for _, e := range g.Edges {
+		if structured && e.Type != domain.EdgePartOf {
+			continue
+		}
 		out[e.From] = append(out[e.From], e.To)
 	}
 	const (

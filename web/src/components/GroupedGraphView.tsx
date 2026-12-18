@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Position } from 'cytoscape'
 import type { Graph, GraphData, GraphEdge, NodeType } from '../api'
 import { edgeId, loadGraphPartition, projectGroups, type GraphGroup, type GraphPartition } from '../graphGroups'
+import { Evidence } from './ConceptPanel'
 import { edgeTypes } from '../meta'
 import { useMediaQuery } from '../hooks'
 import { GROUPED_CARD_H, GROUPED_CARD_W, layoutPositions } from '../graphLayout'
@@ -243,12 +244,13 @@ function GroupedScene({ graph, visibleGraph, selected, hiddenTypes, chain, chain
   }, [panelOpen, relationList])
 
   if (chainOnly) {
-    return <GraphView key="chain" graph={visibleGraph} selected={selected} chain={chain} chainOnly hiddenTypes={hiddenTypes} focus={focus} onSelect={selectNode} />
+    return <GraphView sourceId={graph.meta.canRename ? graph.meta.id : undefined} key="chain" graph={visibleGraph} selected={selected} chain={chain} chainOnly hiddenTypes={hiddenTypes} focus={focus} onSelect={selectNode} />
   }
 
   return (
     <>
       <GraphView
+        sourceId={graph.meta.canRename ? graph.meta.id : undefined}
         key="groups"
         graph={scene.graph}
         chain={null}
@@ -294,7 +296,7 @@ function GroupedScene({ graph, visibleGraph, selected, hiddenTypes, chain, chain
             <button type="button" onClick={closeRelationList} aria-label="Закрыть список связей">×</button>
           </div>
           <ul>
-            {relationships.map((edge) => <RelationRow key={edgeId(edge)} edge={edge} nodes={bySlug} onSelect={selectNode} />)}
+            {relationships.map((edge) => <RelationRow key={edgeId(edge)} edge={edge} graphId={graph.meta.canRename ? graph.meta.id : undefined} nodes={bySlug} onSelect={selectNode} />)}
           </ul>
         </aside>
       )}
@@ -302,7 +304,8 @@ function GroupedScene({ graph, visibleGraph, selected, hiddenTypes, chain, chain
   )
 }
 
-function RelationRow({ edge, nodes, onSelect }: {
+function RelationRow({ edge, nodes, onSelect, graphId }: {
+  graphId?: string
   edge: GraphEdge
   nodes: Map<string, Graph['nodes'][number]>
   onSelect: (slug: string) => void
@@ -313,6 +316,9 @@ function RelationRow({ edge, nodes, onSelect }: {
       <span className="relation-direction"> → {edgeTypes[edge.type].label} → </span>
       <button type="button" onClick={() => onSelect(edge.to)}>{nodes.get(edge.to)?.title ?? edge.to}</button>
       {edge.description && <p>{edge.description}</p>}
+      {!!edge.sources?.length && <details className="citations"><summary>Источник связи · {edge.sources.length}</summary>
+        <Evidence sources={edge.sources} graphId={graphId} slug={edge.from} edge={edge} />
+      </details>}
     </li>
   )
 }

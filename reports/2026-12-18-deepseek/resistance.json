@@ -1,0 +1,467 @@
+{
+  "nodes": [
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity"
+      },
+      "slug": "n1",
+      "type": "concept",
+      "title": "R",
+      "section": "Электричество",
+      "summary": "Сопротивление проводника, Ом",
+      "origin": "explicit",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity"
+      },
+      "slug": "n2",
+      "type": "concept",
+      "title": "l",
+      "section": "Электричество",
+      "summary": "Длина проводника, м",
+      "origin": "explicit",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity"
+      },
+      "slug": "n3",
+      "type": "concept",
+      "title": "S",
+      "section": "Электричество",
+      "summary": "Площадь поперечного сечения, м²",
+      "origin": "explicit",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity"
+      },
+      "slug": "n4",
+      "type": "concept",
+      "title": "ρ",
+      "section": "Электричество",
+      "summary": "Удельное сопротивление вещества проводника",
+      "origin": "explicit",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "formula"
+      },
+      "slug": "n5",
+      "type": "formula",
+      "title": "R = ρ l / S",
+      "section": "Электричество",
+      "summary": "Формула сопротивления проводника",
+      "formula": "R = \\rho \\frac{l}{S}",
+      "origin": "explicit",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "law"
+      },
+      "slug": "n6",
+      "type": "law",
+      "title": "Зависимость сопротивления проводника",
+      "section": "Электричество",
+      "summary": "Сопротивление прямо пропорционально длине, обратно пропорционально площади сечения и зависит от вещества",
+      "origin": "explicit",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Удельное сопротивление проводника"
+        ]
+      },
+      "slug": "node-7",
+      "type": "concept",
+      "title": "Удельное сопротивление проводника",
+      "section": "Электричество",
+      "summary": "Физическая величина, обозначаемая ρ"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Удельное сопротивление проводника"
+        ]
+      },
+      "slug": "node-8",
+      "type": "quantity",
+      "title": "ρ",
+      "section": "Электричество",
+      "summary": "Удельное сопротивление"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Удельное сопротивление проводника"
+        ]
+      },
+      "slug": "node-9",
+      "type": "quantity",
+      "title": "R",
+      "section": "Электричество",
+      "summary": "Сопротивление, Ом"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Удельное сопротивление проводника"
+        ]
+      },
+      "slug": "node-10",
+      "type": "quantity",
+      "title": "S",
+      "section": "Электричество",
+      "summary": "Площадь, м²"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Удельное сопротивление проводника"
+        ]
+      },
+      "slug": "node-11",
+      "type": "quantity",
+      "title": "l",
+      "section": "Электричество",
+      "summary": "Длина, м"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "formula",
+        "path": [
+          "Удельное сопротивление проводника"
+        ]
+      },
+      "slug": "node-12",
+      "type": "formula",
+      "title": "ρ = RS / l",
+      "section": "Электричество",
+      "summary": "Формула удельного сопротивления"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Удельное сопротивление проводника"
+        ]
+      },
+      "slug": "n7",
+      "type": "concept",
+      "title": "Единица измерения",
+      "section": "Электричество",
+      "summary": "Единица измерения удельного сопротивления"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "formula",
+        "path": [
+          "Удельное сопротивление проводника"
+        ]
+      },
+      "slug": "n8",
+      "type": "formula",
+      "title": "[ρ] = [R][S] / [l] = Ом·м² / м = Ом·м",
+      "section": "Электричество",
+      "summary": "Единица измерения в СИ"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "formula",
+        "path": [
+          "Удельное сопротивление проводника"
+        ]
+      },
+      "slug": "n9",
+      "type": "formula",
+      "title": "[ρ] = Ом·мм² / м",
+      "section": "Электричество",
+      "summary": "Единица измерения вне СИ"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "formula",
+        "path": [
+          "Удельное сопротивление проводника"
+        ]
+      },
+      "slug": "n10",
+      "type": "formula",
+      "title": "1 Ом·мм² / м = 10⁻⁶ Ом·м",
+      "section": "Электричество",
+      "summary": "Перевод единиц"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Реостат"
+        ]
+      },
+      "slug": "n11",
+      "type": "concept",
+      "title": "Реостат",
+      "section": "Электричество",
+      "summary": "Устройство, позволяющее менять силу тока в цепи за счёт изменения сопротивления"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "process",
+        "path": [
+          "Реостат"
+        ]
+      },
+      "slug": "n12",
+      "type": "phenomenon",
+      "title": "Изменение силы тока",
+      "section": "Электричество",
+      "summary": "Процесс изменения силы тока в цепи"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Реостат"
+        ]
+      },
+      "slug": "n14",
+      "type": "quantity",
+      "title": "I",
+      "section": "Электричество",
+      "summary": "Сила тока"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n5",
+      "to": "n1",
+      "type": "requires",
+      "description": "Формула определяет сопротивление R",
+      "origin": "explicit"
+    },
+    {
+      "from": "n5",
+      "to": "n2",
+      "type": "requires",
+      "description": "Длина l используется в формуле",
+      "origin": "explicit"
+    },
+    {
+      "from": "n5",
+      "to": "n3",
+      "type": "requires",
+      "description": "Площадь S используется в формуле",
+      "origin": "explicit"
+    },
+    {
+      "from": "n5",
+      "to": "n4",
+      "type": "requires",
+      "description": "Удельное сопротивление ρ используется в формуле",
+      "origin": "explicit"
+    },
+    {
+      "from": "n6",
+      "to": "n5",
+      "type": "formulates",
+      "description": "Закон формулирует зависимость, выраженную формулой",
+      "origin": "explicit"
+    },
+    {
+      "from": "node-12",
+      "to": "node-8",
+      "type": "defines",
+      "description": "Формула определяет удельное сопротивление"
+    },
+    {
+      "from": "node-9",
+      "to": "node-12",
+      "type": "used_in",
+      "description": "R используется в формуле"
+    },
+    {
+      "from": "node-10",
+      "to": "node-12",
+      "type": "used_in",
+      "description": "S используется в формуле"
+    },
+    {
+      "from": "node-11",
+      "to": "node-12",
+      "type": "used_in",
+      "description": "l используется в формуле"
+    },
+    {
+      "from": "n8",
+      "to": "node-8",
+      "type": "defines",
+      "description": "Формула определяет единицу измерения ρ"
+    },
+    {
+      "from": "n9",
+      "to": "node-8",
+      "type": "defines",
+      "description": "Формула определяет единицу измерения ρ вне СИ"
+    },
+    {
+      "from": "n10",
+      "to": "n8",
+      "type": "derives",
+      "description": "Перевод единиц"
+    },
+    {
+      "from": "n10",
+      "to": "n9",
+      "type": "derives",
+      "description": "Перевод единиц"
+    },
+    {
+      "from": "n11",
+      "to": "n12",
+      "type": "requires",
+      "description": "Реостат вызывает изменение силы тока"
+    },
+    {
+      "from": "node-9",
+      "to": "n14",
+      "type": "related",
+      "description": "R → I ↑, R ← I ↓"
+    },
+    {
+      "from": "n3",
+      "to": "node-7",
+      "type": "related",
+      "description": "Площадь поперечного сечения S является одной из величин, связанных с удельным сопротивлением ρ через формулу сопротивления проводника.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n4",
+      "to": "node-7",
+      "type": "related",
+      "description": "Удельное сопротивление вещества проводника ρ — это та же физическая величина, что и удельное сопротивление проводника.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n5",
+      "to": "node-7",
+      "type": "requires",
+      "description": "Формула сопротивления проводника R = ρ l / S использует удельное сопротивление ρ.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n6",
+      "to": "node-7",
+      "type": "related",
+      "description": "Закон зависимости сопротивления проводника включает удельное сопротивление ρ как характеристику вещества.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-7",
+      "to": "node-8",
+      "type": "related",
+      "description": "Удельное сопротивление проводника — это физическая величина, обозначаемая ρ, то есть quantity ρ.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-7",
+      "to": "node-9",
+      "type": "related",
+      "description": "Удельное сопротивление проводника связано с сопротивлением R через формулу R = ρ l / S.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-9",
+      "to": "n7",
+      "type": "related",
+      "description": "Сопротивление R имеет единицу измерения Ом, что связано с единицей измерения удельного сопротивления.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-7",
+      "to": "node-10",
+      "type": "related",
+      "description": "Удельное сопротивление проводника связано с площадью поперечного сечения S через формулу R = ρ l / S.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-10",
+      "to": "n7",
+      "type": "related",
+      "description": "Площадь S входит в формулу сопротивления, которая определяет единицу измерения удельного сопротивления.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-7",
+      "to": "node-11",
+      "type": "related",
+      "description": "Удельное сопротивление проводника связано с длиной l через формулу R = ρ l / S.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-11",
+      "to": "n7",
+      "type": "related",
+      "description": "Длина l входит в формулу сопротивления, которая определяет единицу измерения удельного сопротивления.",
+      "origin": "inferred"
+    },
+    {
+      "from": "node-12",
+      "to": "n7",
+      "type": "related",
+      "description": "Формула удельного сопротивления ρ = RS / l определяет единицу измерения удельного сопротивления.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n7",
+      "to": "n8",
+      "type": "requires",
+      "description": "Единица измерения удельного сопротивления определяется через формулу СИ [ρ] = Ом·м.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n7",
+      "to": "n9",
+      "type": "requires",
+      "description": "Единица измерения удельного сопротивления определяется через внесистемную формулу [ρ] = Ом·мм²/м.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n7",
+      "to": "n10",
+      "type": "related",
+      "description": "Перевод единиц связывает внесистемную единицу удельного сопротивления с единицей СИ.",
+      "origin": "inferred"
+    }
+  ]
+}

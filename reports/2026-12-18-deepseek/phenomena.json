@@ -1,0 +1,744 @@
+{
+  "nodes": [
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "phenomenon"
+      },
+      "slug": "n1",
+      "type": "concept",
+      "title": "Электризация тел при соприкосновении",
+      "section": "Физика",
+      "summary": "Возникновение электрического заряда на телах при трении",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition"
+      },
+      "slug": "n2",
+      "type": "concept",
+      "title": "Электризация",
+      "section": "Физика",
+      "summary": "Способность тела после натирания притягивать другие тела",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "process"
+      },
+      "slug": "n3",
+      "type": "concept",
+      "title": "Трение",
+      "section": "Физика",
+      "summary": "Процесс, при котором на теле возникает электрический заряд",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Два рода зарядов"
+        ]
+      },
+      "slug": "n4",
+      "type": "concept",
+      "title": "Положительный заряд",
+      "section": "Физика",
+      "summary": "Заряд, возникающий на стекле, потертом о шелк",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Два рода зарядов"
+        ]
+      },
+      "slug": "n5",
+      "type": "concept",
+      "title": "Отрицательный заряд",
+      "section": "Физика",
+      "summary": "Заряд, возникающий на эбоните, потертом о мех",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "phenomenon",
+        "path": [
+          "Взаимодействие зарядов"
+        ]
+      },
+      "slug": "n6",
+      "type": "concept",
+      "title": "Отталкивание одноименных зарядов",
+      "section": "Физика",
+      "summary": "Тела с одноименными зарядами взаимно отталкиваются",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "phenomenon",
+        "path": [
+          "Взаимодействие зарядов"
+        ]
+      },
+      "slug": "n7",
+      "type": "concept",
+      "title": "Притяжение разноименных зарядов",
+      "section": "Физика",
+      "summary": "Тела с разноименными зарядами взаимно притягиваются",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Электроскоп"
+        ]
+      },
+      "slug": "node-8",
+      "type": "concept",
+      "title": "Электроскоп",
+      "section": "Физика",
+      "summary": "Прибор для обнаружения электрических зарядов и сравнения их величины",
+      "origin": "explicit",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "resource",
+        "path": [
+          "Электроскоп"
+        ]
+      },
+      "slug": "node-9",
+      "type": "concept",
+      "title": "металлический стержень",
+      "section": "Физика",
+      "summary": "Металлический стержень электроскопа",
+      "origin": "explicit",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "resource",
+        "path": [
+          "Электроскоп"
+        ]
+      },
+      "slug": "node-10",
+      "type": "concept",
+      "title": "листочки",
+      "section": "Физика",
+      "summary": "Листочки электроскопа",
+      "origin": "explicit",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Электрометр"
+        ]
+      },
+      "slug": "node-11",
+      "type": "concept",
+      "title": "Электрометр",
+      "section": "Физика",
+      "summary": "Прибор для измерения электрических зарядов",
+      "origin": "explicit",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "resource",
+        "path": [
+          "Электрометр"
+        ]
+      },
+      "slug": "node-12",
+      "type": "concept",
+      "title": "стрелка",
+      "section": "Физика",
+      "summary": "Стрелка электрометра",
+      "origin": "explicit",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "resource",
+        "path": [
+          "Электрометр"
+        ]
+      },
+      "slug": "node-13",
+      "type": "concept",
+      "title": "шкала",
+      "section": "Физика",
+      "summary": "Шкала электрометра",
+      "origin": "explicit",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Проводники"
+        ]
+      },
+      "slug": "n8",
+      "type": "concept",
+      "title": "Проводники",
+      "section": "Физика",
+      "summary": "Тела, через которые могут проходить электрические заряды",
+      "origin": "explicit",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Проводники"
+        ]
+      },
+      "slug": "n9",
+      "type": "concept",
+      "title": "металлы",
+      "section": "Физика",
+      "summary": "Пример проводника",
+      "origin": "explicit",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Проводники"
+        ]
+      },
+      "slug": "n10",
+      "type": "concept",
+      "title": "раствор солей",
+      "section": "Физика",
+      "summary": "Пример проводника",
+      "origin": "explicit",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Проводники"
+        ]
+      },
+      "slug": "n11",
+      "type": "concept",
+      "title": "щелочей",
+      "section": "Физика",
+      "summary": "Пример проводника",
+      "origin": "explicit",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Проводники"
+        ]
+      },
+      "slug": "n12",
+      "type": "concept",
+      "title": "кислот",
+      "section": "Физика",
+      "summary": "Пример проводника",
+      "origin": "explicit",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Непроводники"
+        ]
+      },
+      "slug": "n13",
+      "type": "concept",
+      "title": "Непроводники",
+      "section": "Физика",
+      "summary": "Тела, которые не проводят электрические заряды",
+      "origin": "explicit",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Непроводники"
+        ]
+      },
+      "slug": "n14",
+      "type": "concept",
+      "title": "фарфор",
+      "section": "Физика",
+      "summary": "Пример непроводника",
+      "origin": "explicit",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Непроводники"
+        ]
+      },
+      "slug": "n15",
+      "type": "concept",
+      "title": "стекло",
+      "section": "Физика",
+      "summary": "Пример непроводника",
+      "origin": "explicit",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Непроводники"
+        ]
+      },
+      "slug": "n16",
+      "type": "concept",
+      "title": "резина",
+      "section": "Физика",
+      "summary": "Пример непроводника",
+      "origin": "explicit",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "example",
+        "path": [
+          "Непроводники"
+        ]
+      },
+      "slug": "n17",
+      "type": "concept",
+      "title": "пластмассы",
+      "section": "Физика",
+      "summary": "Пример непроводника",
+      "origin": "explicit",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Электрическое поле"
+        ]
+      },
+      "slug": "node-24",
+      "type": "concept",
+      "title": "Электрическое поле",
+      "section": "Физика",
+      "summary": "Особый вид материи, создаваемый электрическими зарядами и воздействующий на них"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "phenomenon",
+        "path": [
+          "Электрическое поле"
+        ]
+      },
+      "slug": "node-25",
+      "type": "phenomenon",
+      "title": "Ослабление поля при удалении",
+      "section": "Физика",
+      "summary": "Вблизи заряженного тела действие поля сильнее, при удалении ослабевает"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "process",
+        "path": [
+          "Делимость электрического заряда"
+        ]
+      },
+      "slug": "node-26",
+      "type": "concept",
+      "title": "Делимость электрического заряда",
+      "section": "Физика",
+      "summary": "Заряд можно разделить между телами, но не до бесконечности"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Делимость электрического заряда"
+        ]
+      },
+      "slug": "node-27",
+      "type": "concept",
+      "title": "Элементарный заряд",
+      "section": "Физика",
+      "summary": "Наименьший заряд, который нельзя разделить"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Делимость электрического заряда"
+        ]
+      },
+      "slug": "node-28",
+      "type": "concept",
+      "title": "Электрон",
+      "section": "Физика",
+      "summary": "Частица, обладающая наименьшим зарядом"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Электрический заряд"
+        ]
+      },
+      "slug": "node-29",
+      "type": "concept",
+      "title": "Электрический заряд",
+      "section": "Физика",
+      "summary": "Физическая величина"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Электрический заряд"
+        ]
+      },
+      "slug": "node-30",
+      "type": "concept",
+      "title": "Обозначение заряда",
+      "section": "Физика",
+      "summary": "Обозначается q"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Электрический заряд"
+        ]
+      },
+      "slug": "node-31",
+      "type": "concept",
+      "title": "Единица измерения заряда",
+      "section": "Физика",
+      "summary": "В СИ измеряется в кулонах"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Электрический заряд"
+        ]
+      },
+      "slug": "node-32",
+      "type": "quantity",
+      "title": "q",
+      "section": "Физика",
+      "summary": "Электрический заряд"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Электрический заряд"
+        ]
+      },
+      "slug": "node-33",
+      "type": "quantity",
+      "title": "Кл",
+      "section": "Физика",
+      "summary": "Кулон — единица измерения заряда"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "process",
+        "path": [
+          "Опыт Иоффе — Милликена"
+        ]
+      },
+      "slug": "node-34",
+      "type": "concept",
+      "title": "Опыт Иоффе — Милликена",
+      "section": "Физика",
+      "summary": "Определение заряда электрона"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Опыт Иоффе — Милликена"
+        ]
+      },
+      "slug": "node-35",
+      "type": "quantity",
+      "title": "Заряд электрона",
+      "section": "Физика",
+      "summary": "Заряд электрона равен -1,6·10⁻¹⁹ Кл"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Опыт Иоффе — Милликена"
+        ]
+      },
+      "slug": "node-36",
+      "type": "quantity",
+      "title": "Масса электрона",
+      "section": "Физика",
+      "summary": "Масса электрона равна 9,1·10⁻³¹ кг"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "formula",
+        "path": [
+          "Опыт Иоффе — Милликена"
+        ]
+      },
+      "slug": "node-37",
+      "type": "formula",
+      "title": "q_e = -1,6·10⁻¹⁹ Кл",
+      "section": "Физика",
+      "summary": "Формула заряда электрона"
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "formula",
+        "path": [
+          "Опыт Иоффе — Милликена"
+        ]
+      },
+      "slug": "node-38",
+      "type": "formula",
+      "title": "m_e = 9,1·10⁻³¹ кг",
+      "section": "Физика",
+      "summary": "Формула массы электрона"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n3",
+      "to": "n1",
+      "type": "requires",
+      "description": "При трении на теле возникает электрический заряд"
+    },
+    {
+      "from": "n2",
+      "to": "n1",
+      "type": "requires",
+      "description": "Электризация — способность тела после натирания притягивать другие тела"
+    },
+    {
+      "from": "n4",
+      "to": "n6",
+      "type": "related",
+      "description": "Одноименные заряды отталкиваются"
+    },
+    {
+      "from": "n5",
+      "to": "n7",
+      "type": "related",
+      "description": "Разноименные заряды притягиваются"
+    },
+    {
+      "from": "node-9",
+      "to": "node-8",
+      "type": "part_of",
+      "description": "Металлический стержень является частью электроскопа"
+    },
+    {
+      "from": "node-10",
+      "to": "node-8",
+      "type": "part_of",
+      "description": "Листочки являются частью электроскопа"
+    },
+    {
+      "from": "node-12",
+      "to": "node-11",
+      "type": "part_of",
+      "description": "Стрелка является частью электрометра"
+    },
+    {
+      "from": "node-9",
+      "to": "node-11",
+      "type": "part_of",
+      "description": "Металлический стержень является частью электрометра"
+    },
+    {
+      "from": "node-13",
+      "to": "node-11",
+      "type": "part_of",
+      "description": "Шкала является частью электрометра"
+    },
+    {
+      "from": "n9",
+      "to": "n8",
+      "type": "related",
+      "description": "Металлы — пример проводников"
+    },
+    {
+      "from": "n10",
+      "to": "n8",
+      "type": "related",
+      "description": "Раствор солей — пример проводников"
+    },
+    {
+      "from": "n11",
+      "to": "n8",
+      "type": "related",
+      "description": "Щелочи — пример проводников"
+    },
+    {
+      "from": "n12",
+      "to": "n8",
+      "type": "related",
+      "description": "Кислоты — пример проводников"
+    },
+    {
+      "from": "n14",
+      "to": "n13",
+      "type": "related",
+      "description": "Фарфор — пример непроводников"
+    },
+    {
+      "from": "n15",
+      "to": "n13",
+      "type": "related",
+      "description": "Стекло — пример непроводников"
+    },
+    {
+      "from": "n16",
+      "to": "n13",
+      "type": "related",
+      "description": "Резина — пример непроводников"
+    },
+    {
+      "from": "n17",
+      "to": "n13",
+      "type": "related",
+      "description": "Пластмассы — пример непроводников"
+    },
+    {
+      "from": "node-24",
+      "to": "node-25",
+      "type": "requires",
+      "description": "Электрическое поле ослабевает при удалении от заряженного тела"
+    },
+    {
+      "from": "node-26",
+      "to": "node-27",
+      "type": "requires",
+      "description": "Делимость заряда ограничена элементарным зарядом"
+    },
+    {
+      "from": "node-27",
+      "to": "node-28",
+      "type": "related",
+      "description": "Элементарный заряд — заряд электрона"
+    },
+    {
+      "from": "node-29",
+      "to": "node-30",
+      "type": "related",
+      "description": "Электрический заряд обозначается q"
+    },
+    {
+      "from": "node-29",
+      "to": "node-31",
+      "type": "related",
+      "description": "Электрический заряд измеряется в кулонах"
+    },
+    {
+      "from": "node-32",
+      "to": "node-33",
+      "type": "derives",
+      "description": "q измеряется в Кл"
+    },
+    {
+      "from": "node-34",
+      "to": "node-35",
+      "type": "requires",
+      "description": "Опыт Иоффе — Милликена определил заряд электрона"
+    },
+    {
+      "from": "node-34",
+      "to": "node-36",
+      "type": "requires",
+      "description": "Опыт Иоффе — Милликена определил массу электрона"
+    },
+    {
+      "from": "node-35",
+      "to": "node-37",
+      "type": "used_in",
+      "description": "Формула заряда электрона"
+    },
+    {
+      "from": "node-36",
+      "to": "node-38",
+      "type": "used_in",
+      "description": "Формула массы электрона"
+    },
+    {
+      "from": "n4",
+      "to": "node-29",
+      "type": "part_of",
+      "description": "Положительный заряд является одним из видов электрического заряда, следовательно, он является частью понятия электрического заряда.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n5",
+      "to": "node-29",
+      "type": "part_of",
+      "description": "Отрицательный заряд является одним из видов электрического заряда, следовательно, он является частью понятия электрического заряда.",
+      "origin": "inferred"
+    }
+  ]
+}

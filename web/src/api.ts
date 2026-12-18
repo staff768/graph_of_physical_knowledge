@@ -1,11 +1,21 @@
 export type NodeType = 'concept' | 'law' | 'quantity' | 'formula' | 'phenomenon'
 
-export type EdgeType = 'requires' | 'part_of' | 'formulates' | 'used_in' | 'derives' | 'explains' | 'causes' | 'defines'
+export type EdgeType = 'requires' | 'part_of' | 'formulates' | 'used_in' | 'derives' | 'explains' | 'causes' | 'defines' | 'responsible_for' | 'approves' | 'reports_to' | 'regulates' | 'deadline' | 'condition' | 'related'
 
 // '' (нет поля) — граф собран вручную, explicit — из конспекта, inferred — дополнено моделью.
 export type Origin = 'explicit' | 'inferred'
 
+export interface Citation {
+  file: number
+  page?: number
+  line?: number
+  quote: string
+  unverified?: boolean
+}
+
 export interface GraphNode {
+  outline?: { profile: 'study' | 'regulation' | 'general'; kind?: string; scope?: string; path?: string[] }
+  sources?: Citation[]
   slug: string
   type: NodeType
   title: string
@@ -24,6 +34,7 @@ export interface GraphNode {
 }
 
 export interface GraphEdge {
+  sources?: Citation[]
   from: string
   to: string
   type: EdgeType
@@ -37,6 +48,8 @@ export interface Graph {
 }
 
 export interface Link {
+  sources?: Citation[]
+  origin?: Origin
   slug: string
   title: string
   nodeType: NodeType

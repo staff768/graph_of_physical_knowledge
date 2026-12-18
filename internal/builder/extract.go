@@ -15,6 +15,8 @@ import (
 )
 
 type sourceSpan struct {
+	guide                           *guide
+	path                            []string
 	id, page, file, localPage, line int
 	text                            string
 }
@@ -52,7 +54,7 @@ func (b *Builder) split(doc document.Document) []part {
 			flush()
 		}
 		localPage := page.LocalPage
-		if localPage == 0 {
+		if localPage == 0 && doc.Pages[len(doc.Pages)-1].File == 0 {
 			localPage = page.Number
 		}
 		var paragraph strings.Builder
@@ -84,7 +86,7 @@ func (b *Builder) split(doc document.Document) []part {
 			}
 		}
 		for line, text := range page.Lines() {
-			if strings.TrimSpace(text) == "" || numberedParagraph.MatchString(text) || paragraph.Len() >= 700 {
+			if strings.TrimSpace(text) == "" || numberedParagraph.MatchString(text) || sectionStart.MatchString(text) || paragraph.Len() >= 700 {
 				emit()
 			}
 			if strings.TrimSpace(text) == "" {
@@ -100,6 +102,7 @@ func (b *Builder) split(doc document.Document) []part {
 		emit()
 	}
 	flush()
+	planDocument(parts)
 	return parts
 }
 
@@ -188,6 +191,7 @@ func (b *Builder) extract(ctx context.Context, res *Result, draft *Draft, p part
 	report()
 
 	var user strings.Builder
+	user.WriteString(p.context())
 	var images []llm.Image
 	if p.image != nil {
 		fmt.Fprintf(&user, "Страница %d из %d конспекта — на изображении. Укажи page = %d.", p.imagePage, p.imageCount, p.imagePage)
@@ -201,7 +205,7 @@ func (b *Builder) extract(ctx context.Context, res *Result, draft *Draft, p part
 	extractor := *b
 	extractor.Log = b.log().With("range", label, "fragment", index, "split_depth", depth)
 	var next Draft
-	err := extractor.ask(ctx, res, "extract", extractPrompt, user.String(), images, &next, report)
+	err := extractor.ask(ctx, res, "extract", p.instruction(), user.String(), images, &next, report)
 	if errors.Is(err, errTruncated) {
 		if depth < 3 {
 			if left, right, ok := p.bisect(); ok {
@@ -218,6 +222,7 @@ func (b *Builder) extract(ctx context.Context, res *Result, draft *Draft, p part
 	}
 
 	p.resolveSources(&next)
+	p.classify(&next)
 	for i := range next.Nodes {
 		next.Nodes[i].fragment = index
 	}
@@ -227,6 +232,25 @@ func (b *Builder) extract(ctx context.Context, res *Result, draft *Draft, p part
 
 func (p part) resolveSources(draft *Draft) {
 	if p.image != nil {
+		for i := range draft.Nodes {
+			n := &draft.Nodes[i]
+			if n.Origin != "inferred" {
+				n.Quote = strings.TrimSpace(n.Quote)
+				if n.Quote != "" {
+					n.Origin = "explicit"
+				}
+				n.Page = p.imagePage
+				n.SourceLocation = &domain.SourceLocation{File: p.imagePage - 1, Page: 1}
+			}
+		}
+		for i := range draft.Edges {
+			e := &draft.Edges[i]
+			if strings.TrimSpace(e.Quote) != "" && e.Origin != "inferred" {
+				e.Origin = "explicit"
+				e.location = &domain.SourceLocation{File: p.imagePage - 1, Page: 1}
+				e.photo = true
+			}
+		}
 		return
 	}
 	spans := make(map[int]*sourceSpan, len(p.spans))
@@ -237,7 +261,18 @@ func (p part) resolveSources(draft *Draft) {
 	nodes := draft.Nodes[:0]
 	for _, candidate := range draft.Nodes {
 		candidate.source = spans[candidate.Source]
-		if strings.EqualFold(strings.TrimSpace(candidate.Kind), "person") &&
+		if candidate.source == nil && candidate.Origin == "explicit" && len([]rune(squash(candidate.Quote))) >= 3 {
+			for i := range p.spans {
+				span := &p.spans[i]
+				if (candidate.Page == 0 || candidate.Page == span.page) && strings.Contains(squash(span.text), squash(candidate.Quote)) {
+					candidate.source = span
+					candidate.SourceLocation = span.reference(candidate.Quote)
+					break
+				}
+			}
+		}
+		kind := strings.ToLower(strings.TrimSpace(candidate.Kind))
+		if (kind == "person" || kind == "contact") &&
 			(candidate.source == nil || !strings.Contains(squash(candidate.source.text), squash(candidate.Title))) {
 			continue
 		}
@@ -249,28 +284,32 @@ func (p part) resolveSources(draft *Draft) {
 		span := node.source
 		node.Origin = string(domain.OriginExplicit)
 		node.Page = span.page
-		// Prefer the line containing the extracted name or formula. The excerpt is
-		// taken from the PDF's own text, including for formula verification.
-		name, formula := squash(node.Title), squash(node.Formula)
-		for offset, line := range strings.Split(span.text, "\n") {
-			normalized := squash(line)
-			if (name != "" && strings.Contains(normalized, name)) || (formula != "" && strings.Contains(normalized, formula)) {
-				node.SourceLocation = &domain.SourceLocation{File: span.file, Page: span.localPage, Line: span.line + offset}
-				node.Quote = sourceExcerpt(line, 200)
-				break
-			}
-		}
 		if node.SourceLocation == nil {
-			node.SourceLocation = &domain.SourceLocation{File: span.file, Page: span.localPage, Line: span.line}
-			node.Quote = sourceExcerpt(span.text, 200)
+			node.Quote, node.SourceLocation = span.evidence(node.Title, node.Formula)
 		}
 	}
 	draft.Nodes = nodes
+	names := make(map[string]string, len(nodes))
+	for _, n := range nodes {
+		names[n.Slug] = n.Title
+	}
 	for i := range draft.Edges {
 		edge := &draft.Edges[i]
+		if edge.Source == 0 && edge.Origin == "explicit" && len([]rune(squash(edge.Quote))) >= 3 {
+			for i := range p.spans {
+				if strings.Contains(squash(p.spans[i].text), squash(edge.Quote)) {
+					edge.location = p.spans[i].reference(edge.Quote)
+					break
+				}
+			}
+		}
 		if span := spans[edge.Source]; span != nil {
 			edge.Origin = string(domain.OriginExplicit)
-			edge.Quote = sourceExcerpt(span.text, 160)
+			if len(strings.Fields(edge.Quote)) < 2 || !strings.Contains(span.text, edge.Quote) {
+				edge.Quote, edge.location = span.evidence(names[edge.From], names[edge.To])
+			} else {
+				edge.location = span.reference(edge.Quote)
+			}
 		}
 	}
 }

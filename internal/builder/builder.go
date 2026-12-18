@@ -71,6 +71,7 @@ type Result struct {
 
 // Draft — граф в том виде, в котором его возвращает модель.
 type Draft struct {
+	Profile string      `json:"profile,omitempty"`
 	Title   string      `json:"title"`
 	Section string      `json:"section"`
 	Nodes   []DraftNode `json:"nodes"`
@@ -78,6 +79,9 @@ type Draft struct {
 }
 
 type DraftNode struct {
+	profile        string
+	Path           []string `json:"path,omitempty"`
+	sources        []domain.Citation
 	SourceLocation *domain.SourceLocation `json:"-"`
 	Source         int                    `json:"source,omitempty"`
 	Kind           string                 `json:"kind,omitempty"`
@@ -97,6 +101,8 @@ type DraftNode struct {
 }
 
 type DraftEdge struct {
+	location    *domain.SourceLocation
+	photo       bool
 	Source      int    `json:"source,omitempty"`
 	From        string `json:"from"`
 	To          string `json:"to"`
@@ -116,6 +122,10 @@ func (b *Builder) log() *slog.Logger {
 
 // Build строит граф по документу. progress может быть nil.
 func (b *Builder) Build(ctx context.Context, doc document.Document, progress Progress) (Result, error) {
+	if len(doc.Pages) == 1 && content.IsModule(doc.Pages[0].OriginalText) {
+		module, err := content.ParseModule(doc.Pages[0].OriginalText)
+		return Result{Title: module.Meta.Title, Section: module.Meta.Section, Graph: module.Graph}, err
+	}
 	if progress == nil {
 		progress = func(string, string) {}
 	}
@@ -163,6 +173,10 @@ func (b *Builder) Build(ctx context.Context, doc document.Document, progress Pro
 		return res, err
 	}
 
+	g = consolidateStudy(g, &res)
+	if err := content.Validate(g); err != nil {
+		return res, fmt.Errorf("validate consolidated graph: %w", err)
+	}
 	res.Title = strings.TrimSpace(draft.Title)
 	res.Section = strings.TrimSpace(draft.Section)
 	res.Graph = g
@@ -249,11 +263,20 @@ func merge(draft *Draft, next Draft, fromPhoto bool) {
 		if id == "" || ids[id] != "" {
 			continue
 		}
+		normalizeQuantity(&n)
+		n.sources = cite(n.sources, n.SourceLocation, n.Quote, fromPhoto)
 		key := identityKey(n)
 		if i, ok := byIdentity[key]; ok {
 			existing := &draft.Nodes[i]
+			existing.sources = cite(existing.sources, n.SourceLocation, n.Quote, fromPhoto)
+			if existing.Type == "concept" && n.Type != "concept" {
+				existing.Type, existing.Kind = n.Type, n.Kind
+			}
+			if len(existing.Path) == 0 {
+				existing.Path = n.Path
+			}
 			ids[id] = existing.Slug
-			if existing.SourceLocation == nil && n.SourceLocation != nil {
+			if n.SourceLocation != nil && (existing.SourceLocation == nil || (existing.Quote == "" && n.Quote != "")) {
 				existing.SourceLocation, existing.Page, existing.Quote = n.SourceLocation, n.Page, n.Quote
 				existing.Source, existing.source, existing.Origin = n.Source, n.source, n.Origin
 			}
@@ -301,6 +324,12 @@ func identityKey(n DraftNode) string {
 	if kind == "person" && n.source != nil {
 		scope += fmt.Sprintf(":%d:%s", n.Source, n.source.text)
 	}
+	if key := studyIdentity(n); key != "" {
+		if n.Type == "quantity" {
+			key += "\x00" + strings.Join(strings.Fields(n.Unit), "")
+		}
+		return key + "\x00" + scope
+	}
 	return strings.Join([]string{strings.ToLower(strings.TrimSpace(n.Type)), kind, scope, name}, "\x00")
 }
 
@@ -332,6 +361,10 @@ func ground(d *Draft, doc document.Document, res *Result) {
 	if len(doc.Pages) == 0 {
 		for i := range d.Nodes {
 			n := &d.Nodes[i]
+			if n.Origin == "inferred" {
+				n.Quote, n.Page, n.SourceLocation = "", 0, nil
+				continue
+			}
 			if n.Page == 0 && len(doc.Images) == 1 {
 				n.Page = 1
 			}
@@ -406,7 +439,11 @@ func ground(d *Draft, doc document.Document, res *Result) {
 		}
 		// У связи цитата необязательна: связь, видимая из структуры конспекта, тоже явная.
 		if e.Quote != "" {
-			if _, location := find(e.Quote, 0); location == nil {
+			if e.location != nil {
+				continue
+			}
+			_, e.location = find(e.Quote, 0)
+			if e.location == nil {
 				e.Origin = string(domain.OriginInferred)
 			}
 		}
@@ -419,6 +456,7 @@ var slugRe = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 // неверные slug, неизвестные типы, дубли, связи на несуществующие узлы и петли.
 func (b *Builder) toGraph(d *Draft, res *Result) domain.Graph {
 	var g domain.Graph
+	kinds := map[string]string{}
 	slugs := map[string]string{} // slug модели → итоговый
 	used := map[string]bool{}
 	for i, n := range d.Nodes {
@@ -433,12 +471,18 @@ func (b *Builder) toGraph(d *Draft, res *Result) domain.Graph {
 		}
 		used[slug] = true
 		slugs[n.Slug] = slug
+		kinds[slug] = n.Kind
 		summary := strings.TrimSpace(n.Summary)
 		if summary == "" {
 			summary = n.Title
 		}
+		if len(n.sources) == 0 {
+			n.sources = cite(nil, n.SourceLocation, n.Quote, false)
+		}
 		g.Nodes = append(g.Nodes, domain.Node{
 			Slug:           slug,
+			Outline:        &domain.Outline{Profile: n.profile, Kind: n.Kind, Scope: n.Scope, Path: n.Path},
+			Sources:        n.sources,
 			Type:           t,
 			Title:          strings.TrimSpace(n.Title),
 			Section:        strings.TrimSpace(d.Section),
@@ -453,20 +497,28 @@ func (b *Builder) toGraph(d *Draft, res *Result) domain.Graph {
 		})
 		d.Nodes[i].Slug = slug
 	}
-	type key struct{ from, to string }
-	seen := map[key]bool{}
 	for _, e := range d.Edges {
 		from, to := slugs[e.From], slugs[e.To]
 		et := domain.EdgeType(strings.ToLower(strings.TrimSpace(e.Type)))
-		if from == "" || to == "" || from == to || !et.Valid() || seen[key{from, to}] {
+		if from == "" || to == "" || from == to || !et.Valid() {
 			continue
 		}
-		seen[key{from, to}] = true
+		if e.location != nil && (et == domain.EdgeRequires || et == domain.EdgeRelated) {
+			switch kinds[to] {
+			case "deadline":
+				et = domain.EdgeDeadline
+			case "condition":
+				et = domain.EdgeCondition
+			}
+		}
+		if e.location == nil && (et == domain.EdgeResponsible || et == domain.EdgeReports || et == domain.EdgeApproves || et == domain.EdgeRegulates || et == domain.EdgeDeadline || et == domain.EdgeCondition) {
+			continue
+		}
 		desc := strings.TrimSpace(e.Description)
 		if desc == "" {
 			desc = strings.TrimSpace(e.Note)
 		}
-		g.Edges = append(g.Edges, domain.Edge{From: from, To: to, Type: et, Description: desc, Origin: domain.Origin(e.Origin)})
+		g.Edges = append(g.Edges, domain.Edge{From: from, To: to, Type: et, Sources: cite(nil, e.location, e.Quote, e.photo), Description: desc, Origin: domain.Origin(e.Origin)})
 	}
 	return g
 }
@@ -498,8 +550,18 @@ func enforce(g domain.Graph, res *Result) domain.Graph {
 	}
 	// Модель часто проводит осмысленную связь, но называет её не тем типом или ведёт
 	// в обратную сторону. Такую связь чиним, а не выбрасываем: иначе граф рассыпается.
+	// Не добавляем обратную догадку того же типа к подтверждённому факту.
+	explicit := map[[3]string]bool{}
+	for _, e := range g.Edges {
+		if e.Origin == domain.OriginExplicit {
+			explicit[[3]string{e.From, e.To, string(e.Type)}] = true
+		}
+	}
 	kept := g.Edges[:0:0]
 	for _, e := range g.Edges {
+		if e.Origin == domain.OriginInferred && explicit[[3]string{e.To, e.From, string(e.Type)}] {
+			continue
+		}
 		from, to := types[e.From], types[e.To]
 		switch {
 		case content.EdgeAllowed(e.Type, from, to):
@@ -539,22 +601,43 @@ func enforce(g domain.Graph, res *Result) domain.Graph {
 		}
 		drop := -1
 		for i, e := range g.Edges {
-			if onCycle(cycle, e) && (drop < 0 || rank(e) < rank(g.Edges[drop])) {
+			if e.Type == domain.EdgePartOf && onCycle(cycle, e) && (drop < 0 || rank(e) < rank(g.Edges[drop])) {
 				drop = i
+			}
+		}
+		if drop < 0 {
+			for i, e := range g.Edges {
+				if onCycle(cycle, e) {
+					drop = i
+					break
+				}
 			}
 		}
 		res.Fixes = append(res.Fixes, fmt.Sprintf("связь %s→%s удалена: цикл", g.Edges[drop].From, g.Edges[drop].To))
 		g.Edges = append(g.Edges[:drop:drop], g.Edges[drop+1:]...)
 	}
 	// Повторяющиеся связи между той же парой после разворота.
-	type key struct{ from, to string }
-	seen := map[key]bool{}
+	type key struct {
+		from, to string
+		typ      domain.EdgeType
+	}
+	seen := map[key]int{}
 	uniq := g.Edges[:0:0]
 	for _, e := range g.Edges {
-		if !seen[key{e.From, e.To}] {
-			seen[key{e.From, e.To}] = true
-			uniq = append(uniq, e)
+		k := key{e.From, e.To, e.Type}
+		if i, ok := seen[k]; ok {
+			old := &uniq[i]
+			if e.Origin == domain.OriginExplicit && old.Origin != domain.OriginExplicit {
+				old.Origin = e.Origin
+				old.Description = e.Description
+			}
+			for _, c := range e.Sources {
+				old.Sources = cite(old.Sources, &c.SourceLocation, c.Quote, c.Unverified)
+			}
+			continue
 		}
+		seen[k] = len(uniq)
+		uniq = append(uniq, e)
 	}
 	g.Edges = uniq
 	return g

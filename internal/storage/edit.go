@@ -53,9 +53,27 @@ func (s *Store) SaveGraphEdit(ctx context.Context, graphID, owner, revision, cop
 		for i := range graph.Nodes {
 			node := &graph.Nodes[i]
 			original := sources[node.Slug]
-			node.SourceLocation = nil
+			node.Outline = original.Outline
+			node.SourceLocation, node.Sources = nil, nil
 			if copyID == "" && node.Origin == original.Origin && node.SourceQuote == original.SourceQuote {
-				node.SourceLocation = original.SourceLocation
+				node.SourceLocation, node.Sources = original.SourceLocation, original.Sources
+			}
+		}
+		// Never accept source coordinates supplied by an editor or copy them across owners.
+		type edgeKey struct {
+			from, to string
+			kind     domain.EdgeType
+		}
+		edges := make(map[edgeKey]domain.Edge)
+		for _, e := range current.Edges {
+			edges[edgeKey{e.From, e.To, e.Type}] = e
+		}
+		for i := range graph.Edges {
+			e := &graph.Edges[i]
+			old := edges[edgeKey{e.From, e.To, e.Type}]
+			e.Sources = nil
+			if copyID == "" && e.Origin == old.Origin && e.Description == old.Description {
+				e.Sources = old.Sources
 			}
 		}
 		if copyID != "" {

@@ -1,0 +1,533 @@
+{
+  "nodes": [
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition"
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Сопротивление проводника прямо пропорционально длине проводника, обратно пропорционально площади его поперечного сечения и зависит от вещества проводника.",
+          "unverified": true
+        }
+      ],
+      "slug": "n1",
+      "type": "concept",
+      "title": "Сопротивление проводника",
+      "section": "Электричество",
+      "summary": "Сопротивление проводника прямо пропорционально длине, обратно пропорционально площади поперечного сечения и зависит от вещества проводника",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "Сопротивление проводника прямо пропорционально длине проводника, обратно пропорционально площади его поперечного сечения и зависит от вещества проводника.",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Удельное сопротивление проводника"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "R-сопротивление, Ом",
+          "unverified": true
+        },
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "R - сопротивление, Ом",
+          "unverified": true
+        },
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "R",
+          "unverified": true
+        }
+      ],
+      "slug": "n2",
+      "type": "quantity",
+      "title": "Сопротивление · R",
+      "section": "Электричество",
+      "summary": "Сопротивление, Ом",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "R-сопротивление, Ом",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity"
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "l - длина, м",
+          "unverified": true
+        },
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "ℓ - длина, м",
+          "unverified": true
+        }
+      ],
+      "slug": "n3",
+      "type": "quantity",
+      "title": "Длина · l",
+      "section": "Электричество",
+      "summary": "Длина, м",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "l - длина, м",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Удельное сопротивление проводника"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "S - площадь, м²",
+          "unverified": true
+        },
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "S - площадь, м²",
+          "unverified": true
+        }
+      ],
+      "slug": "n4",
+      "type": "quantity",
+      "title": "Площадь · S",
+      "section": "Электричество",
+      "summary": "Площадь, м²",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "S - площадь, м²",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study"
+      },
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "R = ρ l / S",
+          "unverified": true
+        }
+      ],
+      "slug": "n5",
+      "type": "formula",
+      "title": "R = ρ l / S",
+      "section": "Электричество",
+      "summary": "Формула сопротивления проводника",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "page": 1
+      },
+      "sourceQuote": "R = ρ l / S",
+      "sourcePage": 1
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Удельное сопротивление проводника"
+        ]
+      },
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "ρ - удельное сопротивление проводника",
+          "unverified": true
+        }
+      ],
+      "slug": "node-6",
+      "type": "concept",
+      "title": "Удельное сопротивление проводника",
+      "section": "Электричество",
+      "summary": "Свойство проводника, определяемое формулой ρ = RS/ℓ",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 1,
+        "page": 1
+      },
+      "sourceQuote": "ρ - удельное сопротивление проводника",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "formula",
+        "path": [
+          "Удельное сопротивление проводника"
+        ]
+      },
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "ρ = RS/ℓ",
+          "unverified": true
+        }
+      ],
+      "slug": "node-8",
+      "type": "formula",
+      "title": "ρ = RS/ℓ",
+      "section": "Электричество",
+      "summary": "Формула удельного сопротивления",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 1,
+        "page": 1
+      },
+      "sourceQuote": "ρ = RS/ℓ",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Удельное сопротивление проводника"
+        ]
+      },
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "[ρ] = [R][S]/[ℓ] = Ом·м²/м = Ом·м",
+          "unverified": true
+        }
+      ],
+      "slug": "n6",
+      "type": "quantity",
+      "title": "Удельное сопротивление · ρ",
+      "section": "Электричество",
+      "summary": "Удельное сопротивление, Ом·м",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 1,
+        "page": 1
+      },
+      "sourceQuote": "[ρ] = [R][S]/[ℓ] = Ом·м²/м = Ом·м",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "definition",
+        "path": [
+          "Реостат"
+        ]
+      },
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "Реостат - устройство, позволяющее менять силу тока в цепи за счет изменения сопротивления",
+          "unverified": true
+        }
+      ],
+      "slug": "n7",
+      "type": "concept",
+      "title": "Реостат",
+      "section": "Электричество",
+      "summary": "Устройство, позволяющее менять силу тока в цепи за счет изменения сопротивления",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 1,
+        "page": 1
+      },
+      "sourceQuote": "Реостат - устройство, позволяющее менять силу тока в цепи за счет изменения сопротивления",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "process",
+        "path": [
+          "Реостат"
+        ]
+      },
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "Включение в цепь",
+          "unverified": true
+        }
+      ],
+      "slug": "n8",
+      "type": "concept",
+      "title": "Включение в цепь",
+      "section": "Электричество",
+      "summary": "Схема включения реостата в цепь",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 1,
+        "page": 1
+      },
+      "sourceQuote": "Включение в цепь",
+      "sourcePage": 2
+    },
+    {
+      "outline": {
+        "profile": "study",
+        "kind": "quantity",
+        "path": [
+          "Реостат"
+        ]
+      },
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "I",
+          "unverified": true
+        }
+      ],
+      "slug": "n9",
+      "type": "quantity",
+      "title": "Сила тока · I",
+      "section": "Электричество",
+      "summary": "Сила тока в цепи",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 1,
+        "page": 1
+      },
+      "sourceQuote": "I",
+      "sourcePage": 2
+    }
+  ],
+  "edges": [
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "R = ρ l / S",
+          "unverified": true
+        }
+      ],
+      "from": "n5",
+      "to": "n2",
+      "type": "defines",
+      "description": "Формула определяет сопротивление",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "l - длина, м",
+          "unverified": true
+        }
+      ],
+      "from": "n3",
+      "to": "n5",
+      "type": "used_in",
+      "description": "Длина используется в формуле",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "S - площадь, м²",
+          "unverified": true
+        }
+      ],
+      "from": "n4",
+      "to": "n5",
+      "type": "used_in",
+      "description": "Площадь используется в формуле",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "page": 1,
+          "quote": "Сопротивление проводника прямо пропорционально длине проводника, обратно пропорционально площади его поперечного сечения и зависит от вещества проводника.",
+          "unverified": true
+        }
+      ],
+      "from": "n1",
+      "to": "n5",
+      "type": "requires",
+      "description": "Определение объясняет формулу",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "ρ = RS/ℓ",
+          "unverified": true
+        }
+      ],
+      "from": "node-8",
+      "to": "node-6",
+      "type": "requires",
+      "description": "Формула определяет удельное сопротивление",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "ρ = RS/ℓ",
+          "unverified": true
+        }
+      ],
+      "from": "n2",
+      "to": "node-8",
+      "type": "used_in",
+      "description": "R входит в формулу",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "ρ = RS/ℓ",
+          "unverified": true
+        }
+      ],
+      "from": "n4",
+      "to": "node-8",
+      "type": "used_in",
+      "description": "S входит в формулу",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "ρ = RS/ℓ",
+          "unverified": true
+        }
+      ],
+      "from": "n3",
+      "to": "node-8",
+      "type": "used_in",
+      "description": "ℓ входит в формулу",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "ρ = RS/ℓ",
+          "unverified": true
+        }
+      ],
+      "from": "node-8",
+      "to": "n6",
+      "type": "defines",
+      "description": "Формула определяет удельное сопротивление",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "Включение в цепь",
+          "unverified": true
+        }
+      ],
+      "from": "n7",
+      "to": "n8",
+      "type": "requires",
+      "description": "Реостат включается в цепь",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "I",
+          "unverified": true
+        }
+      ],
+      "from": "n8",
+      "to": "n9",
+      "type": "related",
+      "description": "Включение влияет на силу тока",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 1,
+          "page": 1,
+          "quote": "R",
+          "unverified": true
+        }
+      ],
+      "from": "n8",
+      "to": "n2",
+      "type": "related",
+      "description": "Включение связано с сопротивлением",
+      "origin": "explicit"
+    },
+    {
+      "from": "n1",
+      "to": "n6",
+      "type": "requires",
+      "description": "Сопротивление проводника зависит от удельного сопротивления вещества проводника; формула R = ρℓ/S показывает, что для определения сопротивления необходимо знать удельное сопротивление.",
+      "origin": "inferred"
+    },
+    {
+      "from": "n2",
+      "to": "n6",
+      "type": "requires",
+      "description": "Сопротивление R выражается через удельное сопротивление ρ по формуле R = ρℓ/S, поэтому удельное сопротивление требуется для расчёта сопротивления.",
+      "origin": "inferred"
+    }
+  ]
+}

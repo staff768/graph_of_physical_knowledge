@@ -136,6 +136,11 @@ test('в режиме групп открывается исходная стр�
   const response = await page.request.get(href!)
   expect(response.headers()['content-type']).toContain('application/pdf')
   expect(await response.body()).toEqual(pdf)
+  const opened = page.waitForEvent('popup')
+  await page.getByRole('link', { name: /Открыть источник · стр/ }).first().click()
+  const reader = await opened
+  await expect(reader.locator('.pdf-citation-highlight').first()).toBeVisible()
+  await reader.close()
 })
 
 function denseGraph(meta: GraphData['meta'], revision: string): GraphData {

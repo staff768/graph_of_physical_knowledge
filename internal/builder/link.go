@@ -180,6 +180,11 @@ func (b *Builder) linkBatch(ctx context.Context, d *Draft, res *Result, pairs []
 			for _, node := range []DraftNode{d.Nodes[from], d.Nodes[to]} {
 				if len([]rune(quote)) >= 3 && strings.Contains(squash(linkExcerpt(node)), quote) {
 					edge.Origin = string(domain.OriginExplicit)
+					edge.location = node.SourceLocation
+					if node.source != nil {
+						edge.location = node.source.reference(edge.Quote)
+					}
+					edge.photo = len(node.sources) > 0 && node.sources[0].Unverified
 					break
 				}
 			}

@@ -1,8 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test('в демо-графе можно найти понятие и открыть его причины и следствия', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('link', { name: 'Посмотреть пример', exact: true }).click()
+  await page.goto('/g/demo?n=lightning')
   await expect(page.getByRole('heading', { name: 'Электричество', exact: true })).toBeVisible()
 
   await page.getByRole('searchbox', { name: 'Найти понятие в графе' }).fill('Короткое замыкание')
@@ -42,7 +41,9 @@ test('владелец может загрузить, переименовать
   await expect(page.getByText('В ИСТОЧНИКЕ', { exact: true })).toBeVisible()
   await expect(page.getByRole('blockquote')).toContainText('Закон Ома')
 
-  await page.getByRole('button', { name: 'Архивный каталог', exact: true }).click()
+  // Отдельные документы могут не иметь общей связи.
+  await page.getByRole('tab', { name: 'Список понятий' }).click()
+  await page.getByRole('button', { name: /^Архивный каталог/ }).click()
   const source = page.getByRole('link', { name: 'Открыть источник · строка 3' })
   const popupPromise = page.waitForEvent('popup')
   await source.click()

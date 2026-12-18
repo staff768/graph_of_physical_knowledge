@@ -1,0 +1,482 @@
+{
+  "nodes": [
+    {
+      "outline": {
+        "profile": "regulation",
+        "kind": "role",
+        "path": [
+          "Учебный процесс"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "line": 3,
+          "quote": "Декан утверждает учебный план."
+        }
+      ],
+      "slug": "n1",
+      "type": "concept",
+      "title": "Декан",
+      "section": "Учебный процесс",
+      "summary": "Утверждает учебный план",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "line": 3
+      },
+      "sourceQuote": "Декан утверждает учебный план."
+    },
+    {
+      "outline": {
+        "profile": "regulation",
+        "kind": "process",
+        "path": [
+          "Учебный процесс"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "line": 3,
+          "quote": "Декан утверждает учебный план."
+        }
+      ],
+      "slug": "n2",
+      "type": "concept",
+      "title": "Утверждение учебного плана",
+      "section": "Учебный процесс",
+      "summary": "Декан утверждает учебный план",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "line": 3
+      },
+      "sourceQuote": "Декан утверждает учебный план."
+    },
+    {
+      "outline": {
+        "profile": "regulation",
+        "kind": "role",
+        "path": [
+          "Учебный процесс"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "line": 4,
+          "quote": "Руководитель программы отвечает за содержание дисциплин."
+        }
+      ],
+      "slug": "n3",
+      "type": "concept",
+      "title": "Руководитель программы",
+      "section": "Учебный процесс",
+      "summary": "Отвечает за содержание дисциплин",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "line": 4
+      },
+      "sourceQuote": "Руководитель программы отвечает за содержание дисциплин."
+    },
+    {
+      "outline": {
+        "profile": "regulation",
+        "kind": "process",
+        "path": [
+          "Учебный процесс"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "line": 4,
+          "quote": "Руководитель программы отвечает за содержание дисциплин."
+        }
+      ],
+      "slug": "n4",
+      "type": "concept",
+      "title": "Содержание дисциплин",
+      "section": "Учебный процесс",
+      "summary": "Предмет ответственности руководителя программы",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "line": 4
+      },
+      "sourceQuote": "Руководитель программы отвечает за содержание дисциплин."
+    },
+    {
+      "outline": {
+        "profile": "regulation",
+        "kind": "process",
+        "path": [
+          "Учебный процесс"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "line": 5,
+          "quote": "Изменение плана рассматривают на заседании учебного совета."
+        }
+      ],
+      "slug": "n5",
+      "type": "concept",
+      "title": "Изменение плана",
+      "section": "Учебный процесс",
+      "summary": "Рассматривают на заседании учебного совета",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "line": 5
+      },
+      "sourceQuote": "Изменение плана рассматривают на заседании учебного совета."
+    },
+    {
+      "outline": {
+        "profile": "regulation",
+        "kind": "organization",
+        "path": [
+          "Учебный процесс"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "line": 3,
+          "quote": "Декан утверждает учебный план."
+        }
+      ],
+      "slug": "n6",
+      "type": "concept",
+      "title": "Учебный совет",
+      "section": "Учебный процесс",
+      "summary": "Проводит заседание, на котором рассматривают изменение плана",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "line": 3
+      },
+      "sourceQuote": "Декан утверждает учебный план."
+    },
+    {
+      "outline": {
+        "profile": "regulation",
+        "kind": "role",
+        "path": [
+          "Документы"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "line": 8,
+          "quote": "Секретарь отвечает за протокол заседания."
+        }
+      ],
+      "slug": "n7",
+      "type": "concept",
+      "title": "Секретарь",
+      "section": "Учебный процесс",
+      "summary": "Отвечает за протокол заседания",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "line": 8
+      },
+      "sourceQuote": "Секретарь отвечает за протокол заседания."
+    },
+    {
+      "outline": {
+        "profile": "regulation",
+        "kind": "process",
+        "path": [
+          "Документы"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "line": 8,
+          "quote": "Секретарь отвечает за протокол заседания."
+        }
+      ],
+      "slug": "n8",
+      "type": "concept",
+      "title": "Протокол заседания",
+      "section": "Учебный процесс",
+      "summary": "Документ, за который отвечает секретарь",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "line": 8
+      },
+      "sourceQuote": "Секретарь отвечает за протокол заседания."
+    },
+    {
+      "outline": {
+        "profile": "regulation",
+        "kind": "process",
+        "path": [
+          "Документы"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "line": 8,
+          "quote": "Секретарь отвечает за протокол заседания."
+        }
+      ],
+      "slug": "n9",
+      "type": "concept",
+      "title": "Направление протокола участникам",
+      "section": "Учебный процесс",
+      "summary": "Протокол направляют участникам в течение трёх рабочих дней",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "line": 8
+      },
+      "sourceQuote": "Секретарь отвечает за протокол заседания."
+    },
+    {
+      "outline": {
+        "profile": "regulation",
+        "kind": "deadline",
+        "path": [
+          "Документы"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "line": 8,
+          "quote": "Секретарь отвечает за протокол заседания."
+        }
+      ],
+      "slug": "n10",
+      "type": "concept",
+      "title": "Три рабочих дня",
+      "section": "Учебный процесс",
+      "summary": "Срок направления протокола участникам",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "line": 8
+      },
+      "sourceQuote": "Секретарь отвечает за протокол заседания."
+    },
+    {
+      "outline": {
+        "profile": "regulation",
+        "kind": "role",
+        "path": [
+          "Расписание"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "line": 12,
+          "quote": "Координатор отвечает за расписание занятий."
+        }
+      ],
+      "slug": "n11",
+      "type": "concept",
+      "title": "Координатор",
+      "section": "Учебный процесс",
+      "summary": "Отвечает за расписание занятий",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "line": 12
+      },
+      "sourceQuote": "Координатор отвечает за расписание занятий."
+    },
+    {
+      "outline": {
+        "profile": "regulation",
+        "kind": "process",
+        "path": [
+          "Расписание"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "line": 12,
+          "quote": "Координатор отвечает за расписание занятий."
+        }
+      ],
+      "slug": "n12",
+      "type": "concept",
+      "title": "Расписание занятий",
+      "section": "Учебный процесс",
+      "summary": "Предмет ответственности координатора",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "line": 12
+      },
+      "sourceQuote": "Координатор отвечает за расписание занятий."
+    },
+    {
+      "outline": {
+        "profile": "regulation",
+        "kind": "process",
+        "path": [
+          "Расписание"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "line": 13,
+          "quote": "Запрос на перенос занятия подают не позднее чем за два рабочих дня."
+        }
+      ],
+      "slug": "n13",
+      "type": "concept",
+      "title": "Запрос на перенос занятия",
+      "section": "Учебный процесс",
+      "summary": "Подают не позднее чем за два рабочих дня",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "line": 13
+      },
+      "sourceQuote": "Запрос на перенос занятия подают не позднее чем за два рабочих дня."
+    },
+    {
+      "outline": {
+        "profile": "regulation",
+        "kind": "deadline",
+        "path": [
+          "Расписание"
+        ]
+      },
+      "sources": [
+        {
+          "file": 0,
+          "line": 13,
+          "quote": "Запрос на перенос занятия подают не позднее чем за два рабочих дня."
+        }
+      ],
+      "slug": "n14",
+      "type": "concept",
+      "title": "Два рабочих дня",
+      "section": "Учебный процесс",
+      "summary": "Срок подачи запроса на перенос занятия",
+      "origin": "explicit",
+      "sourceLocation": {
+        "file": 0,
+        "line": 13
+      },
+      "sourceQuote": "Запрос на перенос занятия подают не позднее чем за два рабочих дня."
+    }
+  ],
+  "edges": [
+    {
+      "sources": [
+        {
+          "file": 0,
+          "line": 3,
+          "quote": "Декан утверждает учебный план."
+        }
+      ],
+      "from": "n1",
+      "to": "n2",
+      "type": "approves",
+      "description": "Декан утверждает учебный план",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "line": 4,
+          "quote": "Руководитель программы отвечает за содержание дисциплин."
+        }
+      ],
+      "from": "n3",
+      "to": "n4",
+      "type": "responsible_for",
+      "description": "Руководитель программы отвечает за содержание дисциплин",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "line": 5,
+          "quote": "Изменение плана рассматривают на заседании учебного совета."
+        }
+      ],
+      "from": "n5",
+      "to": "n6",
+      "type": "related",
+      "description": "Изменение плана рассматривают на заседании учебного совета",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "line": 8,
+          "quote": "Секретарь отвечает за протокол заседания."
+        }
+      ],
+      "from": "n7",
+      "to": "n8",
+      "type": "responsible_for",
+      "description": "Секретарь отвечает за протокол заседания",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "line": 9,
+          "quote": "Протокол направляют участникам в течение трёх рабочих дней."
+        }
+      ],
+      "from": "n9",
+      "to": "n10",
+      "type": "deadline",
+      "description": "Протокол направляют участникам в течение трёх рабочих дней",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "line": 12,
+          "quote": "Координатор отвечает за расписание занятий."
+        }
+      ],
+      "from": "n11",
+      "to": "n12",
+      "type": "responsible_for",
+      "description": "Координатор отвечает за расписание занятий",
+      "origin": "explicit"
+    },
+    {
+      "sources": [
+        {
+          "file": 0,
+          "line": 13,
+          "quote": "Запрос на перенос занятия подают не позднее чем за два рабочих дня."
+        }
+      ],
+      "from": "n13",
+      "to": "n14",
+      "type": "deadline",
+      "description": "Запрос на перенос занятия подают не позднее чем за два рабочих дня",
+      "origin": "explicit"
+    }
+  ]
+}

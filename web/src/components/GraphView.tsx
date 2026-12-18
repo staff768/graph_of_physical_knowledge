@@ -2,9 +2,10 @@ import cytoscape, { type Core, type ElementDefinition, type Position } from 'cyt
 import katex from 'katex'
 import { useEffect, useRef, useState } from 'react'
 import type { Graph, GraphNode, NodeType } from '../api'
+import { Evidence } from './ConceptPanel'
 import { Icon } from './Icon'
 import { icons } from '../icons'
-import { edgeTypes, nodeTypes } from '../meta'
+import { edgeTypes, nodeLabel, nodeTypes } from '../meta'
 import { onThemeChange } from '../theme'
 import { edgeId, type EdgeBundle } from '../graphGroups'
 
@@ -32,6 +33,7 @@ interface GroupedCanvas {
 
 interface Props {
   graph: Graph
+  sourceId?: string
   selected: string | null
   // Узлы цепочки выбранного узла; null — ничего не подсвечивать.
   chain: Set<string> | null
@@ -129,7 +131,7 @@ function linearize(tex: string): string {
 function subtitleHTML(n: GraphNode): string {
   const tex =
     n.type === 'quantity' && n.formula ? `${n.formula}${n.unit ? `,\\ ${n.unit}` : ''}` : n.type !== 'phenomenon' ? n.formula : ''
-  if (!tex) return `<span class="gcard-kind">${nodeTypes[n.type].label.toLowerCase()}</span>`
+  if (!tex) return `<span class="gcard-kind">${nodeLabel(n).toLowerCase()}</span>`
   return katex.renderToString(linearize(tex), { throwOnError: false })
 }
 
@@ -195,7 +197,7 @@ function showFullTitle(card: HTMLElement, title: string) {
   card.classList.add('has-full-title')
 }
 
-export function GraphView({ graph, selected, chain, chainOnly, hiddenTypes, focus, onSelect, grouped }: Props) {
+export function GraphView({ graph, sourceId, selected, chain, chainOnly, hiddenTypes, focus, onSelect, grouped }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const overlayRef = useRef<HTMLDivElement>(null)
   const cyRef = useRef<Core | null>(null)
@@ -207,6 +209,8 @@ export function GraphView({ graph, selected, chain, chainOnly, hiddenTypes, focu
   const groupedLayoutReady = useRef(false)
   const groupAnchor = useRef<{ id: string; position: Position } | null>(null)
   const onSelectRef = useRef(onSelect)
+  const [activeEdge, setActiveEdge] = useState<string | null>(null)
+  const edge = activeEdge ? graph.edges.find(item => edgeId(item) === activeEdge) : undefined
   const [zoom, setZoom] = useState(1)
   useEffect(() => {
     onSelectRef.current = onSelect
@@ -222,7 +226,11 @@ export function GraphView({ graph, selected, chain, chainOnly, hiddenTypes, focu
       else onSelectRef.current(id)
     })
     cy.on('tap', 'edge.bundle', (evt) => groupedRef.current?.onBundle(evt.target.id()))
+    cy.on('tap', 'edge', (evt) => {
+      if (!evt.target.hasClass('bundle')) setActiveEdge(evt.target.id())
+    })
     cy.on('tap', (evt) => {
+      if (evt.target === cy || !evt.target.isEdge() || evt.target.hasClass('bundle')) setActiveEdge(null)
       if (evt.target === cy) onSelectRef.current(null)
     })
     cy.on('mouseover', 'node', () => (container.style.cursor = 'pointer'))
@@ -513,6 +521,13 @@ export function GraphView({ graph, selected, chain, chainOnly, hiddenTypes, focu
     <div className="graph">
       <div className="graph-canvas" ref={containerRef} />
       <div className={isGrouped ? 'graph-overlay graph-overlay-interactive' : 'graph-overlay'} ref={overlayRef} aria-hidden={!isGrouped} />
+      {edge && <aside className="map-edge" aria-label="Подробности связи">
+        <button className="icon-button" aria-label="Закрыть связь" onClick={() => setActiveEdge(null)}>×</button>
+        <strong>{graph.nodes.find(n => n.slug === edge.from)?.title} → {edgeTypes[edge.type].label} → {graph.nodes.find(n => n.slug === edge.to)?.title}</strong>
+        {edge.origin === 'inferred' && <p>Предположение ИИ</p>}
+        {edge.description && <p>{edge.description}</p>}
+        {!!edge.sources?.length && <Evidence sources={edge.sources} graphId={sourceId} slug={edge.from} edge={edge} />}
+      </aside>}
       <div className="zoom-control">
         <button onClick={() => zoomBy(1 / 1.25)} aria-label="Уменьшить">
           <Icon src={icons.minus} size={15} />

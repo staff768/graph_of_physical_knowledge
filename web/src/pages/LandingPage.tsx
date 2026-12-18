@@ -1,11 +1,9 @@
-import { DEMO_GRAPH_ID, graphPath, useGraphs } from '../graphs'
+import { graphPath, useGraphs } from '../graphs'
 import { Icon } from '../components/Icon'
 import { icons } from '../icons'
-import { nodeTypeOrder, nodeTypes } from '../meta'
 import { linkClick } from '../router'
-import type { NodeType } from '../api'
 
-const demoLink = graphPath(DEMO_GRAPH_ID, 'lightning')
+const demoLink = graphPath('oum-physics')
 
 const steps = [
   { icon: icons.fileUp, title: 'Документы', text: 'PDF, DOCX, TXT или фото страниц' },
@@ -13,14 +11,6 @@ const steps = [
   { icon: icons.network, title: 'Граф', text: 'Соединяет сведения из разных документов' },
   { icon: icons.fileText, title: 'Разбор', text: 'Цепочка причин и рассказ простыми словами' },
 ]
-
-const typeExamples: Record<NodeType, string> = {
-  concept: 'Категория, метод, объект',
-  law: 'Закон Ома, закон Кулона',
-  quantity: 'Сила тока, напряжение',
-  formula: 'I = U/R, Q = I²Rt',
-  phenomenon: 'Молния, короткое замыкание',
-}
 
 const reasons = [
   { title: 'Видно, откуда что следует', text: 'Выберите понятие, чтобы увидеть его предпосылки и следствия.' },
@@ -40,7 +30,7 @@ export function LandingPage() {
         </a>
         <nav className="landing-links" aria-label="Разделы">
           <a href={demoLink} onClick={linkClick(demoLink)}>
-            Пример
+            ОУМ «Физика»
           </a>
           <a href="/graphs" onClick={linkClick('/graphs')}>
             Мои графы{ownGraphs > 0 && <span className="landing-count">{ownGraphs}</span>}
@@ -64,7 +54,7 @@ export function LandingPage() {
               <Icon src={icons.arrowRight} size={16} />
             </a>
             <a className="button landing-cta" href={demoLink} onClick={linkClick(demoLink)}>
-              Посмотреть пример
+              Открыть ОУМ «Физика»
             </a>
           </div>
         </div>
@@ -88,21 +78,6 @@ export function LandingPage() {
       </section>
 
       <section className="landing-section">
-        <h2 className="landing-h2">Из чего состоит граф</h2>
-        <ul className="landing-types">
-          {nodeTypeOrder.map((t) => (
-            <li key={t}>
-              <span className="type-dot" style={{ background: nodeTypes[t].color }} />
-              <div>
-                <strong>{nodeTypes[t].plural}</strong>
-                <span>{typeExamples[t]}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="landing-section">
         <ul className="landing-reasons">
           {reasons.map((r) => (
             <li key={r.title}>
@@ -120,9 +95,6 @@ export function LandingPage() {
           <a className="button primary landing-cta" href="/new" onClick={linkClick('/new')}>
             Загрузить документы
           </a>
-          <a className="button ghost landing-cta" href={demoLink} onClick={linkClick(demoLink)}>
-            или открыть пример про электричество
-          </a>
         </div>
       </section>
 
@@ -131,64 +103,37 @@ export function LandingPage() {
   )
 }
 
-// Иллюстрация: маленький кусок графа «почему бывает молния». Рисуется SVG, связи «прорастают».
-type HeroNode = { x: number; y: number; title: string; sub: string; type: NodeType; target?: boolean }
-
-const W = 150
-const H = 50
-const heroNodes: Record<string, HeroNode> = {
-  coulomb: { x: 4, y: 20, title: 'Закон Кулона', sub: 'закон', type: 'law' },
-  field: { x: 4, y: 120, title: 'Напряжённость', sub: 'E, В/м', type: 'quantity' },
-  formula: { x: 4, y: 220, title: 'E = U / d', sub: 'формула', type: 'formula' },
-  electrification: { x: 260, y: 50, title: 'Электризация тел', sub: 'явление', type: 'phenomenon' },
-  breakdown: { x: 260, y: 190, title: 'Пробой воздуха', sub: 'явление', type: 'phenomenon' },
-  lightning: { x: 516, y: 120, title: 'Молния', sub: 'явление', type: 'phenomenon', target: true },
-}
-const heroEdges: { from: string; to: string; label: string; inferred?: boolean }[] = [
-  { from: 'coulomb', to: 'electrification', label: 'объясняет' },
-  { from: 'field', to: 'breakdown', label: 'объясняет', inferred: true },
-  { from: 'formula', to: 'breakdown', label: 'объясняет' },
-  { from: 'electrification', to: 'lightning', label: 'вызывает' },
-  { from: 'breakdown', to: 'lightning', label: 'вызывает' },
+// Фрагмент карты модуля со ссылкой на интерактивный пример.
+const preview = [
+  { title: 'Андрей Кудлис', role: 'Руководитель модуля', x: 110, y: 58 },
+  { title: 'Яна Музыченко', role: 'Учебные вопросы', x: 480, y: 58 },
+  { title: 'Физический факультет', role: 'Деканат и курсы', x: 110, y: 280 },
+  { title: 'Анна Назарова', role: 'Расписание', x: 480, y: 280 },
 ]
 
 function HeroGraph() {
   return (
-    <svg className="hero-graph" viewBox="0 0 670 290" role="img" aria-label="Пример графа: законы и формулы объясняют электризацию и пробой воздуха, а они вызывают молнию">
-      <defs>
-        <marker id="hero-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0 0 L10 5 L0 10 z" className="hero-arrow" />
-        </marker>
-      </defs>
-      {heroEdges.map((e, i) => {
-        const a = heroNodes[e.from]
-        const b = heroNodes[e.to]
-        const x1 = a.x + W
-        const y1 = a.y + H / 2
-        const x2 = b.x - 2
-        const y2 = b.y + H / 2
-        const mx = (x1 + x2) / 2
-        return (
-          <g key={i} className={e.inferred ? 'hero-edge inferred' : 'hero-edge'} style={{ animationDelay: `${0.25 + i * 0.18}s` }}>
-            <path d={`M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`} pathLength={1} markerEnd="url(#hero-arrow)" />
-            <text x={mx} y={(y1 + y2) / 2 - 6} textAnchor="middle">
-              {e.label}
-            </text>
+    <a className="hero-graph" href={demoLink} onClick={linkClick(demoLink)} aria-label="Карта модуля физики ИТМО">
+      <svg viewBox="0 0 590 338" aria-hidden="true">
+        {preview.map(({ title, role, x, y }, i) => (
+          <g key={title}>
+            <g className="hero-edge" style={{ animationDelay: `${i * 0.12}s` }}>
+              <path d={`M295 169 L${x} ${y}`} pathLength={1} />
+            </g>
+            <g className="hero-node" textAnchor="middle" style={{ animationDelay: `${i * 0.12}s` }}>
+              <rect x={x - 99} y={y - 34} width="198" height="68" rx="12" />
+              <text className="hero-node-title" x={x} y={y - 3}>{title}</text>
+              <text className="hero-node-sub" x={x} y={y + 18}>{role}</text>
+            </g>
           </g>
-        )
-      })}
-      {Object.entries(heroNodes).map(([id, n], i) => (
-        <g key={id} className={n.target ? 'hero-node target' : 'hero-node'} style={{ animationDelay: `${i * 0.08}s` }}>
-          <rect x={n.x} y={n.y} width={W} height={H} rx={8} />
-          <circle cx={n.x + W - 12} cy={n.y + 12} r={3.5} style={{ fill: n.target ? 'var(--on-accent)' : nodeTypes[n.type].color }} />
-          <text x={n.x + 14} y={n.y + 22} className="hero-node-title">
-            {n.title}
-          </text>
-          <text x={n.x + 14} y={n.y + 40} className="hero-node-sub">
-            {n.sub}
-          </text>
+        ))}
+        <g className="hero-node target" textAnchor="middle">
+          <circle cx="295" cy="169" r="77" fill="var(--accent-soft)" />
+          <circle cx="295" cy="169" r="68" fill="var(--accent)" />
+          <text x="295" y="156" className="hero-node-title">ОУМ</text>
+          <text x="295" y="187" fill="var(--on-accent)" fontSize="26" fontFamily="var(--font-serif)">Физика</text>
         </g>
-      ))}
-    </svg>
+      </svg>
+    </a>
   )
 }

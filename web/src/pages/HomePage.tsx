@@ -13,7 +13,7 @@ const MAX_SIZE = 25 * 1024 * 1024
 const steps = [
   { n: '01', title: 'Загрузите материал', text: 'Печатный текст или фото записей' },
   { n: '02', title: 'Доверьте разбор ИИ', text: 'Выделим главное и найдём связи' },
-  { n: '03', title: 'Исследуйте свой граф', text: 'От понятия — к формуле и источнику' },
+  { n: '03', title: 'Исследуйте свой граф', text: 'Раскройте разделы, связи и цитаты' },
 ]
 
 export function HomePage() {
@@ -31,9 +31,9 @@ export function HomePage() {
       </div>
 
       <header className="hero">
-        <div className="eyebrow">ОТ КОНСПЕКТА К ПОНИМАНИЮ</div>
+        <div className="eyebrow">ОТ ДОКУМЕНТОВ К ГРАФУ</div>
         <h1 className="hero-title">Большая картина начинается со связи.</h1>
-        <p className="hero-lead">Загрузите документы по любой теме, чтобы объединить понятия и связи в одном графе.</p>
+        <p className="hero-lead">Загрузите регламент, конспект или несколько документов по одной теме. Откройте разделы и проверьте связи по цитатам.</p>
       </header>
 
       <section className="new-graph">
@@ -274,7 +274,7 @@ function forgetThumbs(files: File[]) {
 // Превью выбранных фото с номерами страниц.
 function PagesPreview({ pages, disabled, onRemove }: { pages: File[]; disabled: boolean; onRemove: (f: File) => void }) {
   return (
-    <ol className="pages-preview" aria-label="Страницы конспекта">
+    <ol className="pages-preview" aria-label="Страницы документа">
       {pages.map((f, i) => (
         <li key={`${f.name}:${f.size}`} className="page-thumb">
           <img src={thumbUrl(f)} alt={`Страница ${i + 1}`} />

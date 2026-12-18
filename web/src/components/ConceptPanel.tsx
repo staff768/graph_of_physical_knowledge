@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { api, ApiError, type Explanation, type GraphNode, type Link, type NodeDetails, type Step } from '../api'
+import { api, ApiError, type Explanation, type GraphNode, type Citation, type EdgeType, type Link, type NodeDetails, type Step } from '../api'
 import { Icon } from './Icon'
 import { icons } from '../icons'
-import { featured, nodeTypes } from '../meta'
+import { edgeTypes, featured, nodeLabel, nodeTypes } from '../meta'
 import { plural } from '../graphs'
 import { Md, Tex } from './Tex'
 
@@ -35,7 +35,7 @@ interface Props {
 }
 
 function Shell({ sheet, children }: { sheet?: Props['sheet']; children: React.ReactNode }) {
-  if (!sheet) return <aside className="concept-panel">{children}</aside>
+  if (!sheet) return <aside id="concept-panel" className="concept-panel">{children}</aside>
   return (
     <aside className={sheet.expanded ? 'concept-panel sheet expanded' : 'concept-panel sheet'}>
       <button className="sheet-handle" onClick={sheet.onToggle} aria-label={sheet.expanded ? 'Свернуть карточку' : 'Развернуть карточку'} aria-expanded={sheet.expanded}>
@@ -63,7 +63,7 @@ export function ConceptPanel(props: Props) {
   return (
     <Shell sheet={sheet}>
       <div className="panel-head">
-        <span className="tag accent">{nodeTypes[n.type].label}</span>
+        <span className="tag accent">{nodeLabel(n)}</span>
         <button className="icon-button" onClick={() => onSelect(null)} aria-label="Закрыть">
           <Icon src={icons.x} size={17} className="muted" />
         </button>
@@ -71,9 +71,10 @@ export function ConceptPanel(props: Props) {
 
       <div className="definition">
         <h2 className="concept-title">{n.title}</h2>
-        <p className="concept-summary">{n.summary}</p>
+        {n.summary && n.summary !== n.title && <p className="concept-summary">{n.summary}</p>}
       </div>
 
+      {n.outline?.scope && <p className="muted small">{n.outline.scope}</p>}
       {location && <SourceLinks graphId={props.graphId} slug={n.slug} location={location} />}
 
       {n.warning && (
@@ -102,7 +103,7 @@ export function ConceptPanel(props: Props) {
       </nav>
 
       {tab === 'concept' ? (
-        <ConceptTab details={details} source={props.source} onSelect={onSelect} />
+        <ConceptTab graphId={props.canOpenSource ? props.graphId : undefined} details={details} source={props.source} onSelect={onSelect} />
       ) : tab === 'consequences' ? (
         <ConsequencesTab title={n.title} items={props.consequences} onSelect={onSelect} />
       ) : props.chain ? (
@@ -120,7 +121,7 @@ function suggestions(nodes: Map<string, GraphNode>): string[] {
   if (demo.length > 0) return demo
   const all = [...nodes.values()]
   const byType = (t: GraphNode['type']) => all.filter((n) => n.type === t).map((n) => n.slug)
-  return [...byType('phenomenon'), ...byType('law'), ...byType('formula')].slice(0, 5)
+  return [...byType('phenomenon'), ...byType('law'), ...byType('formula'), ...byType('concept'), ...byType('quantity')].slice(0, 5)
 }
 
 function EmptyPanel({ nodes, onSelect }: { nodes: Map<string, GraphNode>; onSelect: (s: string) => void }) {
@@ -128,7 +129,7 @@ function EmptyPanel({ nodes, onSelect }: { nodes: Map<string, GraphNode>; onSele
     <div className="panel-empty">
       <h2 className="concept-title">Выберите понятие</h2>
       <p className="concept-summary">
-        Нажмите на любое понятие на графе — увидите цепочку от фундаментальных законов до него и пошаговый разбор.
+        Раскройте раздел или найдите понятие через поиск. Здесь появятся описание, связи и доступные цитаты.
       </p>
       <div className="caption">С ЧЕГО НАЧАТЬ</div>
       <div className="tag-list">
@@ -176,14 +177,20 @@ function FormulaBlock({ node, incoming, nodes }: { node: GraphNode; incoming: Li
   )
 }
 
-function SourceLinks({ graphId, slug, location }: { graphId: string; slug: string; location: NonNullable<GraphNode['sourceLocation']> }) {
+export function SourceLinks({ graphId, slug, location, index, edge }: { graphId: string; slug: string; index?: number; edge?: { to: string; type: EdgeType }; location: NonNullable<GraphNode['sourceLocation']> }) {
   const { file, page, line } = location
   const fileURL = `/api/graphs/${encodeURIComponent(graphId)}/sources/${file}`
   const textURL = `${fileURL}?page=${page ?? 0}${line ? `#line-${line}` : ''}`
+  const ref = new URLSearchParams({ page: String(page), node: slug })
+  if (index !== undefined) ref.set('cite', String(index))
+  if (edge) {
+    ref.set('to', edge.to)
+    ref.set('relation', edge.type)
+  }
   if (page && line) {
     return (
       <div className="source-links">
-        <a className="accent-link" target="_blank" rel="noopener" href={`/g/${encodeURIComponent(graphId)}/pdf/${file}?page=${page}&node=${encodeURIComponent(slug)}`}>
+        <a className="accent-link" target="_blank" rel="noopener" href={`/g/${encodeURIComponent(graphId)}/pdf/${file}?${ref}`}>
           Открыть источник · стр. {page}, строка {line}
         </a>
         <a className="accent-link" target="_blank" rel="noopener" href={`${fileURL}?original=1#page=${page}`}>
@@ -194,22 +201,39 @@ function SourceLinks({ graphId, slug, location }: { graphId: string; slug: strin
   }
   return (
     <a className="accent-link" target="_blank" rel="noopener" href={textURL}>
-      {line ? `Открыть источник · строка ${line}` : page ? `Открыть источник · стр. ${page}` : 'Открыть источник'}
+      {line ? `Открыть источник · строка ${line}` : page ? `Открыть источник · фото ${file + 1}` : 'Открыть источник'}
     </a>
   )
 }
 
-function ConceptTab({ details, source, onSelect }: { details: NodeDetails; source?: string; onSelect: (s: string) => void }) {
+export function Evidence({ sources, graphId, slug, edge, offset = 0 }: {
+  sources: Citation[]; graphId?: string; slug: string; edge?: { to: string; type: EdgeType }; offset?: number
+}) {
+  return <>{sources.map((item, i) => <div key={i} className="citation">
+    <span className="caption">Файл {item.file + 1}{item.unverified && ' · Распознано по фото, сверьте с оригиналом'}</span>
+    <blockquote className="source-quote">«{item.quote}»</blockquote>
+    {graphId && <SourceLinks graphId={graphId} slug={slug} location={item} index={i + offset} edge={edge} />}
+  </div>)}</>
+}
+
+function ConceptTab({ details, source, onSelect, graphId }: { graphId?: string; details: NodeDetails; source?: string; onSelect: (s: string) => void }) {
   const n = details.node
   return (
     <>
+      {n.sourceLocation?.page && !n.sourceLocation.line && !n.sourceQuote &&
+        <p className="small muted">Сохранено фото страницы. Дословной цитаты нет.</p>}
       {n.origin === 'explicit' && n.sourceQuote && (
         <section className="panel-section">
           <div className="source-head">
             <span className="caption">В ИСТОЧНИКЕ</span>
             {!n.sourceLocation && n.sourcePage ? <span className="source-page">стр. {n.sourcePage}</span> : null}
           </div>
+          {n.sources?.[0]?.unverified && <p className="small muted">Распознано по фото, сверьте с оригиналом</p>}
           <blockquote className="source-quote">«{n.sourceQuote}»</blockquote>
+          {n.sources && n.sources.length > 1 && <details className="citations">
+            <summary>Другие упоминания · {n.sources.length - 1}</summary>
+            <Evidence sources={n.sources.slice(1)} offset={1} graphId={graphId} slug={n.slug} />
+          </details>}
           {source && !n.sourceLocation && (
             <div className="source-file">
               <Icon src={icons.fileTextSmall} size={14} />
@@ -224,7 +248,7 @@ function ConceptTab({ details, source, onSelect }: { details: NodeDetails; sourc
             <span className="caption">ДОПОЛНЕНО ИИ</span>
             <Icon src={icons.sparkles} size={16} className="accent" />
           </div>
-          <p>{n.note || 'В конспекте этого нет: понятие добавлено, чтобы граф был связным.'}</p>
+          <p>{n.note || 'Для этого понятия нет прямой цитаты из документа.'}</p>
         </section>
       )}
       {n.body && (
@@ -240,19 +264,30 @@ function ConceptTab({ details, source, onSelect }: { details: NodeDetails; sourc
         </section>
       )}
       <div className="divider" />
-      <RelatedList title="ОПИРАЕТСЯ НА" links={details.incoming} onSelect={onSelect} />
-      <RelatedList title="ВЕДЁТ К" links={details.outgoing} onSelect={onSelect} />
+      <RelatedList graphId={graphId} node={n} incoming title={n.outline ? 'ВХОДЯЩИЕ СВЯЗИ' : 'ОПИРАЕТСЯ НА'} links={details.incoming} onSelect={onSelect} />
+      <RelatedList graphId={graphId} node={n} title={n.outline ? 'ИСХОДЯЩИЕ СВЯЗИ' : 'ВЕДЁТ К'} links={details.outgoing} onSelect={onSelect} />
     </>
   )
 }
 
-function RelatedList({ title, links, onSelect }: { title: string; links: Link[]; onSelect: (s: string) => void }) {
+function RelatedList({ title, links, onSelect, graphId, node, incoming }: { graphId?: string; node: GraphNode; incoming?: boolean; title: string; links: Link[]; onSelect: (s: string) => void }) {
   if (links.length === 0) return null
   return (
     <section className="panel-section">
       <div className="caption">{title}</div>
       <div className="tag-list">
-        {links.map((l) => (
+        {links.map((l) => node.outline || l.sources?.length ? (
+          <div className="related-row" key={l.slug + ':' + l.edgeType}>
+            <span className="small muted">{incoming ? '← ' : '→ '}{edgeTypes[l.edgeType].label}{l.origin === 'inferred' && ' · Предположение ИИ'}</span>
+            <button onClick={() => onSelect(l.slug)}>{l.title}</button>
+            {l.description && <p>{l.description}</p>}
+            {!!l.sources?.length && <details className="citations">
+              <summary>Источник связи · {l.sources.length}</summary>
+              <Evidence sources={l.sources} graphId={graphId} slug={incoming ? l.slug : node.slug}
+                edge={{ to: incoming ? node.slug : l.slug, type: l.edgeType }} />
+            </details>}
+          </div>
+        ) : (
           <button key={`${l.slug}:${l.edgeType}`} className="tag clickable" onClick={() => onSelect(l.slug)} title={l.description}>
             <span className="type-dot" style={{ background: nodeTypes[l.nodeType].color }} />
             {l.title}

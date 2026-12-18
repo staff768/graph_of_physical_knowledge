@@ -169,7 +169,7 @@ func parsePDF(data []byte) (doc Document, err error) {
 		if err != nil {
 			return Document{}, fmt.Errorf("PDF page %d: %w", i, err)
 		}
-		text = normalize(text)
+		text = pdfParagraphs(normalize(text))
 		total += utf8.RuneCountInString(text)
 		doc.Pages = append(doc.Pages, Page{Number: i, Text: text})
 	}
@@ -216,6 +216,13 @@ func parseDOCX(data []byte) (Document, error) {
 			switch t.Name.Local {
 			case "t":
 				inText = true
+			case "num", "den":
+				if t.Name.Space == "http://schemas.openxmlformats.org/officeDocument/2006/math" {
+					if t.Name.Local == "den" {
+						sb.WriteString("/")
+					}
+					sb.WriteString("(")
+				}
 			case "tab":
 				sb.WriteByte('\t')
 			case "br":
@@ -225,6 +232,10 @@ func parseDOCX(data []byte) (Document, error) {
 			switch t.Name.Local {
 			case "t":
 				inText = false
+			case "num", "den":
+				if t.Name.Space == "http://schemas.openxmlformats.org/officeDocument/2006/math" {
+					sb.WriteString(")")
+				}
 			case "p":
 				sb.WriteByte('\n')
 			}
@@ -263,4 +274,37 @@ func normalize(s string) string {
 		out = append(out, l)
 	}
 	return strings.TrimSpace(strings.Join(out, "\n"))
+}
+
+// Some PDF producers emit a separate text object for each word. GetPlainText
+// then returns an empty line between words. Keep page boundaries and word
+// order so the browser can still highlight the original text layer.
+func pdfParagraphs(text string) string {
+	lines, single := 0, 0
+	for _, line := range strings.Split(text, "\n") {
+		if fields := strings.Fields(line); len(fields) > 0 {
+			lines++
+			if len(fields) == 1 {
+				single++
+			}
+		}
+	}
+	if lines < 20 || single*3 < lines*2 {
+		return text
+	}
+	var out strings.Builder
+	length := 0
+	for _, word := range strings.Fields(text) {
+		if length > 0 {
+			out.WriteByte(' ')
+		}
+		out.WriteString(word)
+		length += utf8.RuneCountInString(word) + 1
+		last, _ := utf8.DecodeLastRuneInString(word)
+		if (length >= 35 && strings.ContainsRune(".!?;", last)) || length >= 320 {
+			out.WriteByte('\n')
+			length = 0
+		}
+	}
+	return strings.TrimSpace(out.String())
 }

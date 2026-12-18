@@ -29,8 +29,12 @@ export function PdfSourcePage({ graphId, file, slug, initialPage }: {
       .then(([pdf, details]) => {
         if (controller.signal.aborted) return
         const node = details?.node
-        const ref = node?.sourceLocation
-        const quote = ref?.file === file && ref.page === initialPage ? node?.sourceQuote ?? '' : ''
+        const params = new URLSearchParams(window.location.search)
+        const edge = details?.outgoing.find(link => link.slug === params.get('to') && link.edgeType === params.get('relation'))
+        const citations = params.has('to') ? edge?.sources : node?.sources
+        const citation = citations?.[Number(params.get('cite'))]
+        const ref = params.has('cite') ? citation : node?.sourceLocation
+        const quote = ref?.file === file && ref.page === initialPage ? (citation?.quote ?? node?.sourceQuote ?? '') : ''
         setPageNumber(Math.min(initialPage, pdf.numPages))
         setDocumentData({ pdf, quote })
       })
