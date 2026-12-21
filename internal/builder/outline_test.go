@@ -174,3 +174,19 @@ func TestRegulationRepeatedRolesAcrossPages(t *testing.T) {
 		t.Fatalf("%d distinct role assignments, %d edges", len(scopes), len(result.Graph.Edges))
 	}
 }
+
+func TestReferenceAcrossPhysicalLines(t *testing.T) {
+	span := sourceSpan{file: 1, localPage: 2, line: 9, text: "1.2. Общество руководствуется Гражданским\nкодексом Российской Федерации, Федеральным законом «Об обществах\nс ограниченной ответственностью» и иными актами."}
+	for q, line := range map[string]int{
+		"Федеральным законом «Об обществах с ограниченной ответственностью»": 10,
+		"с ограниченной ответственностью":                                    11,
+		"Общество руководствуется":                                           9,
+		"отсутствует": 9,
+		"":            9,
+	} {
+		got := span.reference(q)
+		if got.Line != line || got.File != 1 || got.Page != 2 {
+			t.Errorf("%q: got %+v, want line %d", q, got, line)
+		}
+	}
+}

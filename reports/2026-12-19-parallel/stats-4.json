@@ -1,0 +1,444 @@
+{
+  "calls": [
+    {
+      "task": "extract",
+      "startMs": 53,
+      "endMs": 21070,
+      "status": 200,
+      "inputTokens": 4663,
+      "outputTokens": 5000
+    },
+    {
+      "task": "extract",
+      "startMs": 53,
+      "endMs": 26527,
+      "status": 200,
+      "inputTokens": 4902,
+      "outputTokens": 6921
+    },
+    {
+      "task": "extract",
+      "startMs": 53,
+      "endMs": 33383,
+      "status": 200,
+      "truncated": true,
+      "inputTokens": 4724,
+      "outputTokens": 9000
+    },
+    {
+      "task": "extract",
+      "startMs": 53,
+      "endMs": 34731,
+      "status": 200,
+      "inputTokens": 4712,
+      "outputTokens": 8374
+    },
+    {
+      "task": "extract",
+      "startMs": 21073,
+      "endMs": 43375,
+      "status": 200,
+      "inputTokens": 4801,
+      "outputTokens": 5179
+    },
+    {
+      "task": "extract",
+      "startMs": 33384,
+      "endMs": 54242,
+      "status": 200,
+      "inputTokens": 3108,
+      "outputTokens": 5109
+    },
+    {
+      "task": "extract",
+      "startMs": 26537,
+      "endMs": 57713,
+      "status": 200,
+      "inputTokens": 4875,
+      "outputTokens": 7626
+    },
+    {
+      "task": "extract",
+      "startMs": 34740,
+      "endMs": 64867,
+      "status": 200,
+      "inputTokens": 4838,
+      "outputTokens": 7768
+    },
+    {
+      "task": "extract",
+      "startMs": 43379,
+      "endMs": 67118,
+      "status": 200,
+      "inputTokens": 3509,
+      "outputTokens": 6155
+    },
+    {
+      "task": "extract",
+      "startMs": 54247,
+      "endMs": 69447,
+      "status": 200,
+      "inputTokens": 3007,
+      "outputTokens": 3837
+    },
+    {
+      "task": "link",
+      "startMs": 69467,
+      "endMs": 73302,
+      "status": 200,
+      "inputTokens": 1533,
+      "outputTokens": 668
+    },
+    {
+      "task": "link",
+      "startMs": 69467,
+      "endMs": 73542,
+      "status": 200,
+      "inputTokens": 1101,
+      "outputTokens": 831
+    },
+    {
+      "task": "link",
+      "startMs": 69467,
+      "endMs": 73878,
+      "status": 200,
+      "inputTokens": 1499,
+      "outputTokens": 914
+    },
+    {
+      "task": "link",
+      "startMs": 69467,
+      "endMs": 74287,
+      "status": 200,
+      "inputTokens": 1589,
+      "outputTokens": 930
+    },
+    {
+      "task": "link",
+      "startMs": 73303,
+      "endMs": 77204,
+      "status": 200,
+      "inputTokens": 1553,
+      "outputTokens": 789
+    },
+    {
+      "task": "link",
+      "startMs": 74289,
+      "endMs": 77941,
+      "status": 200,
+      "inputTokens": 1609,
+      "outputTokens": 729
+    },
+    {
+      "task": "link",
+      "startMs": 73882,
+      "endMs": 78060,
+      "status": 200,
+      "inputTokens": 1548,
+      "outputTokens": 803
+    },
+    {
+      "task": "link",
+      "startMs": 73542,
+      "endMs": 78536,
+      "status": 200,
+      "inputTokens": 1385,
+      "outputTokens": 975
+    },
+    {
+      "task": "link",
+      "startMs": 77942,
+      "endMs": 81533,
+      "status": 200,
+      "inputTokens": 1446,
+      "outputTokens": 629
+    },
+    {
+      "task": "link",
+      "startMs": 77207,
+      "endMs": 81884,
+      "status": 200,
+      "inputTokens": 1661,
+      "outputTokens": 920
+    },
+    {
+      "task": "link",
+      "startMs": 78060,
+      "endMs": 81993,
+      "status": 200,
+      "inputTokens": 1355,
+      "outputTokens": 795
+    },
+    {
+      "task": "link",
+      "startMs": 78537,
+      "endMs": 82710,
+      "status": 200,
+      "inputTokens": 1449,
+      "outputTokens": 872
+    },
+    {
+      "task": "link",
+      "startMs": 81994,
+      "endMs": 85675,
+      "status": 200,
+      "inputTokens": 1307,
+      "outputTokens": 782
+    },
+    {
+      "task": "link",
+      "startMs": 82710,
+      "endMs": 85812,
+      "status": 200,
+      "inputTokens": 1329,
+      "outputTokens": 593
+    },
+    {
+      "task": "link",
+      "startMs": 81534,
+      "endMs": 86202,
+      "status": 200,
+      "inputTokens": 1471,
+      "outputTokens": 836
+    },
+    {
+      "task": "link",
+      "startMs": 81885,
+      "endMs": 86479,
+      "status": 200,
+      "inputTokens": 1577,
+      "outputTokens": 867
+    },
+    {
+      "task": "link",
+      "startMs": 85676,
+      "endMs": 89288,
+      "status": 200,
+      "inputTokens": 1499,
+      "outputTokens": 775
+    },
+    {
+      "task": "link",
+      "startMs": 86202,
+      "endMs": 89600,
+      "status": 200,
+      "inputTokens": 1390,
+      "outputTokens": 602
+    },
+    {
+      "task": "link",
+      "startMs": 85816,
+      "endMs": 90087,
+      "status": 200,
+      "inputTokens": 1218,
+      "outputTokens": 914
+    },
+    {
+      "task": "link",
+      "startMs": 86482,
+      "endMs": 90169,
+      "status": 200,
+      "inputTokens": 1164,
+      "outputTokens": 627
+    },
+    {
+      "task": "link",
+      "startMs": 90169,
+      "endMs": 93382,
+      "status": 200,
+      "inputTokens": 1269,
+      "outputTokens": 608
+    },
+    {
+      "task": "link",
+      "startMs": 90091,
+      "endMs": 93628,
+      "status": 200,
+      "inputTokens": 1486,
+      "outputTokens": 616
+    },
+    {
+      "task": "link",
+      "startMs": 89291,
+      "endMs": 94002,
+      "status": 200,
+      "inputTokens": 1526,
+      "outputTokens": 864
+    },
+    {
+      "task": "link",
+      "startMs": 89601,
+      "endMs": 94086,
+      "status": 200,
+      "inputTokens": 1227,
+      "outputTokens": 943
+    },
+    {
+      "task": "link",
+      "startMs": 93628,
+      "endMs": 97120,
+      "status": 200,
+      "inputTokens": 1360,
+      "outputTokens": 543
+    },
+    {
+      "task": "link",
+      "startMs": 93383,
+      "endMs": 97382,
+      "status": 200,
+      "inputTokens": 1556,
+      "outputTokens": 741
+    },
+    {
+      "task": "link",
+      "startMs": 94087,
+      "endMs": 98594,
+      "status": 200,
+      "inputTokens": 1611,
+      "outputTokens": 932
+    },
+    {
+      "task": "link",
+      "startMs": 94003,
+      "endMs": 99020,
+      "status": 200,
+      "inputTokens": 1311,
+      "outputTokens": 813
+    },
+    {
+      "task": "link",
+      "startMs": 97383,
+      "endMs": 100890,
+      "status": 200,
+      "inputTokens": 1274,
+      "outputTokens": 655
+    },
+    {
+      "task": "link",
+      "startMs": 97121,
+      "endMs": 102701,
+      "status": 200,
+      "inputTokens": 1433,
+      "outputTokens": 1152
+    },
+    {
+      "task": "link",
+      "startMs": 98596,
+      "endMs": 102748,
+      "status": 200,
+      "inputTokens": 1315,
+      "outputTokens": 648
+    },
+    {
+      "task": "link",
+      "startMs": 99021,
+      "endMs": 103220,
+      "status": 200,
+      "inputTokens": 1396,
+      "outputTokens": 782
+    },
+    {
+      "task": "link",
+      "startMs": 100891,
+      "endMs": 105267,
+      "status": 200,
+      "inputTokens": 1136,
+      "outputTokens": 835
+    },
+    {
+      "task": "link",
+      "startMs": 102701,
+      "endMs": 106902,
+      "status": 200,
+      "inputTokens": 1285,
+      "outputTokens": 749
+    },
+    {
+      "task": "link",
+      "startMs": 103221,
+      "endMs": 107721,
+      "status": 200,
+      "inputTokens": 1564,
+      "outputTokens": 758
+    },
+    {
+      "task": "link",
+      "startMs": 102749,
+      "endMs": 107732,
+      "status": 200,
+      "inputTokens": 1666,
+      "outputTokens": 907
+    },
+    {
+      "task": "link",
+      "startMs": 105268,
+      "endMs": 108695,
+      "status": 200,
+      "inputTokens": 1554,
+      "outputTokens": 699
+    },
+    {
+      "task": "link",
+      "startMs": 107722,
+      "endMs": 111201,
+      "status": 200,
+      "inputTokens": 1484,
+      "outputTokens": 635
+    },
+    {
+      "task": "link",
+      "startMs": 106903,
+      "endMs": 112021,
+      "status": 200,
+      "inputTokens": 1469,
+      "outputTokens": 1008
+    },
+    {
+      "task": "link",
+      "startMs": 107732,
+      "endMs": 112850,
+      "status": 200,
+      "inputTokens": 1499,
+      "outputTokens": 865
+    },
+    {
+      "task": "link",
+      "startMs": 108698,
+      "endMs": 113145,
+      "status": 200,
+      "inputTokens": 1560,
+      "outputTokens": 890
+    },
+    {
+      "task": "link",
+      "startMs": 112850,
+      "endMs": 113568,
+      "status": 200,
+      "inputTokens": 416,
+      "outputTokens": 5
+    },
+    {
+      "task": "link",
+      "startMs": 111202,
+      "endMs": 115286,
+      "status": 200,
+      "inputTokens": 1403,
+      "outputTokens": 690
+    },
+    {
+      "task": "link",
+      "startMs": 112024,
+      "endMs": 116241,
+      "status": 200,
+      "inputTokens": 1492,
+      "outputTokens": 880
+    }
+  ],
+  "elapsedMs": 116243,
+  "model": "openai-compatible/deepseek/deepseek-v4.1-flash",
+  "peak": 4,
+  "usage": {
+    "inputTokens": 105114,
+    "outputTokens": 99038
+  }
+}

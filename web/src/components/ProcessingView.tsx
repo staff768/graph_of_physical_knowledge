@@ -8,8 +8,8 @@ import { Icon } from './Icon'
 
 const stages: { id: NonNullable<GraphMeta['stage']>; title: string }[] = [
   { id: 'reading', title: 'Читаю документы' },
-  { id: 'extracting', title: 'Нахожу понятия и формулы' },
-  { id: 'linking', title: 'Строю связи между ними' },
+  { id: 'extracting', title: 'Выделяю понятия' },
+  { id: 'linking', title: 'Проверяю связи' },
   { id: 'checking', title: 'Проверяю формулы' },
 ]
 
@@ -19,33 +19,46 @@ export function ProcessingView({ meta, onDone }: { meta: GraphMeta; onDone: () =
 
   useEffect(() => {
     const ctrl = new AbortController()
-    const timer = setInterval(() => {
-      api
-        .graph(meta.id, ctrl.signal)
-        .then((g) => {
-          if (g.meta.status !== 'processing') onDone()
-          else setCurrent(g.meta)
-        })
-        .catch(() => {})
-    }, 2000)
+    let timer: ReturnType<typeof setTimeout>
+    const poll = async () => {
+      try {
+        const { meta: next } = await api.graph(meta.id, ctrl.signal)
+        if (ctrl.signal.aborted) return
+        if (next.status !== 'processing') return onDone()
+        setCurrent(next)
+      } catch {
+        // A temporary network error should not stop progress updates.
+      }
+      if (!ctrl.signal.aborted) timer = setTimeout(poll, 2000)
+    }
+    timer = setTimeout(poll, 2000)
     return () => {
-      clearInterval(timer)
+      clearTimeout(timer)
       ctrl.abort()
     }
   }, [meta.id, onDone])
 
   const active = Math.max(0, stages.findIndex((s) => s.id === current.stage))
-  const progress = Math.round(((active + 0.5) / stages.length) * 100)
+  const batch = current.batches
+  const label = current.stage === 'linking' ? 'Группы связей' : 'Фрагменты документа'
+  const percent = batch && batch.total > 0 ? Math.floor(100 * batch.done / batch.total) : undefined
 
   return (
     <div className="processing">
       <div className="processing-card">
-        <div className="processing-progress" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
-          <span style={{ width: `${progress}%` }} />
+        <div className="processing-overview" aria-live="polite">
+          <span>Этап {active + 1} из {stages.length}</span>
+          {percent !== undefined && <strong>{percent}% этапа</strong>}
         </div>
-        <p className="processing-hint">
-          {(meta.pages ?? 1) > 1 ? `Около минуты на каждую страницу · ${meta.pages} стр.` : 'Обычно это занимает 1–2 минуты'}
-        </p>
+        {batch && percent !== undefined && <>
+          <div key={current.stage} className="processing-progress" role="progressbar" aria-label={label} aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
+            <span style={{ width: `${percent}%` }} />
+          </div>
+          <div className="processing-overview processing-counts">
+            <span>{label} · {batch.done} из {batch.total}</span>
+            <span>В работе · {batch.running}</span>
+          </div>
+        </>}
         <ol className="processing-steps">
           {stages.map((s, i) => {
             const state = i < active ? 'done' : i === active ? 'active' : 'waiting'
@@ -56,7 +69,7 @@ export function ProcessingView({ meta, onDone }: { meta: GraphMeta; onDone: () =
                 </span>
                 <div>
                   <div className="processing-step-title">{s.title}</div>
-                  {state === 'active' && current.stageNote && <div className="processing-step-note">{current.stageNote}</div>}
+                  {state === 'active' && current.stageNote && (!batch || current.stage === 'extracting') && <div className="processing-step-note">{current.stageNote}</div>}
                 </div>
               </li>
             )

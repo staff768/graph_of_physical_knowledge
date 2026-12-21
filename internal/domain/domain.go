@@ -142,11 +142,12 @@ type GraphMeta struct {
 	// Preview — несколько самых связанных понятий графа для превью на карточке.
 	Preview []string `json:"preview" yaml:"-"`
 
-	Status    GraphStatus `json:"status" yaml:"-"`
-	Stage     string      `json:"stage,omitempty" yaml:"-"`     // текущий этап обработки
-	StageNote string      `json:"stageNote,omitempty" yaml:"-"` // подробность этапа, например «найдено 9 понятий»
-	Error     string      `json:"error,omitempty" yaml:"-"`     // причина ошибки для пользователя
-	Pages     int         `json:"pages,omitempty" yaml:"-"`
+	Status    GraphStatus    `json:"status" yaml:"-"`
+	Stage     string         `json:"stage,omitempty" yaml:"-"`     // текущий этап обработки
+	StageNote string         `json:"stageNote,omitempty" yaml:"-"` // подробность этапа, например «найдено 9 понятий»
+	Batches   *BatchProgress `json:"batches,omitempty" yaml:"-"`
+	Error     string         `json:"error,omitempty" yaml:"-"` // причина ошибки для пользователя
+	Pages     int            `json:"pages,omitempty" yaml:"-"`
 
 	// Owner — хэш личного ключа владельца; пусто у демо-графа и старых графов.
 	Owner string `json:"-" yaml:"-"`
@@ -170,4 +171,11 @@ type Link struct {
 type Graph struct {
 	Nodes []Node `json:"nodes"`
 	Edges []Edge `json:"edges"`
+}
+
+// BatchProgress counts original batches. Retries and split subparts do not increase Total.
+type BatchProgress struct {
+	Done    int `json:"done"`
+	Total   int `json:"total"`
+	Running int `json:"running"`
 }

@@ -111,13 +111,22 @@ func (b *Builder) link(ctx context.Context, d *Draft, res *Result, progress Prog
 	pairs := linkCandidates(d)
 	const batchSize = 12
 	total := (len(pairs) + batchSize - 1) / batchSize
-	for start := 0; start < len(pairs) && ctx.Err() == nil; start += batchSize {
-		batch := pairs[start:min(start+batchSize, len(pairs))]
-		report := func() {
-			progress(StageLinking, fmt.Sprintf("проверяю связи · группа %d из %d", start/batchSize+1, total))
-		}
-		report()
-		b.linkBatch(ctx, d, res, batch, report)
+	// Candidate pairs are unique and exclude existing edges. Each worker reads
+	// the same nodes and validates only its own proposed edges.
+	batches, _ := runBatches(ctx, total, b.LinkConcurrency, StageLinking, progress, res,
+		func(ctx context.Context, i int, stats *Result, notify func(string)) ([]DraftEdge, error) {
+			start := i * batchSize
+			report := func() {
+				notify(fmt.Sprintf("проверяю связи · группа %d из %d", i+1, total))
+			}
+			report()
+			local := Draft{Nodes: d.Nodes}
+			b.linkBatch(ctx, &local, stats, pairs[start:min(start+batchSize, len(pairs))], report)
+			return local.Edges, nil
+		})
+	// Optional linking can time out. Keep completed groups in input order.
+	for _, edges := range batches {
+		d.Edges = append(d.Edges, edges...)
 	}
 }
 

@@ -199,7 +199,7 @@ func TestBuildRetriesAndChecksPhysics(t *testing.T) {
 		"check":   {check},
 	}}
 	var stages []string
-	res, err := (&Builder{LLM: m, CheckPhysics: true}).Build(context.Background(), notes, func(stage, _ string) {
+	res, err := (&Builder{LLM: m, CheckPhysics: true}).Build(context.Background(), notes, func(stage, _ string, _ *domain.BatchProgress) {
 		stages = append(stages, stage)
 	})
 	if err != nil {
@@ -326,7 +326,7 @@ func TestBuildMultiPagePhotos(t *testing.T) {
 	m := &scripted{replies: map[string][]any{"extract": {page1, page2}}}
 	doc := document.Document{Images: []document.Image{{MIME: "image/jpeg", Data: []byte("a")}, {MIME: "image/jpeg", Data: []byte("b")}}}
 	var notes []string
-	res, err := (&Builder{LLM: m}).Build(context.Background(), doc, func(stage, note string) {
+	res, err := (&Builder{LLM: m}).Build(context.Background(), doc, func(stage, note string, _ *domain.BatchProgress) {
 		if stage == StageExtracting {
 			notes = append(notes, note)
 		}
