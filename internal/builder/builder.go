@@ -49,7 +49,7 @@ const (
 )
 
 // Progress сообщает о смене этапа; note — подробность для пользователя.
-type Progress func(stage, note string)
+type Progress func(stage, note string, batches *domain.BatchProgress)
 
 type Builder struct {
 	LLM llm.Client
@@ -57,7 +57,8 @@ type Builder struct {
 	// CheckPhysics включает отдельный проход проверки формул.
 	CheckPhysics bool
 	// ChunkRunes — размер части конспекта в символах для одного запроса.
-	ChunkRunes int
+	ChunkRunes                          int
+	ExtractConcurrency, LinkConcurrency int
 }
 
 type Result struct {
@@ -127,15 +128,24 @@ func (b *Builder) Build(ctx context.Context, doc document.Document, progress Pro
 		return Result{Title: module.Meta.Title, Section: module.Meta.Section, Graph: module.Graph}, err
 	}
 	if progress == nil {
-		progress = func(string, string) {}
+		progress = func(string, string, *domain.BatchProgress) {}
 	}
 	var res Result
 	var draft Draft
 
 	parts := b.split(doc)
-	for i, part := range parts {
-		if err := b.extract(ctx, &res, &draft, part, i+1, len(parts), 0, progress); err != nil {
-			return res, err
+	batches, err := runBatches(ctx, len(parts), b.ExtractConcurrency, StageExtracting, progress, &res,
+		func(ctx context.Context, i int, stats *Result, report func(string)) ([]Draft, error) {
+			var pieces []Draft
+			err := b.extract(ctx, stats, &pieces, parts[i], i+1, len(parts), 0, report)
+			return pieces, err
+		})
+	if err != nil {
+		return res, err
+	}
+	for i, pieces := range batches {
+		for _, piece := range pieces {
+			merge(&draft, piece, parts[i].image != nil)
 		}
 	}
 	if len(draft.Nodes) < 2 {
@@ -143,7 +153,7 @@ func (b *Builder) Build(ctx context.Context, doc document.Document, progress Pro
 	}
 
 	ground(&draft, doc, &res)
-	progress(StageLinking, fmt.Sprintf("найдено %d %s, проверяю связи", len(draft.Nodes), plural(len(draft.Nodes), "понятие", "понятия", "понятий")))
+	progress(StageLinking, fmt.Sprintf("найдено %d %s, проверяю связи", len(draft.Nodes), plural(len(draft.Nodes), "понятие", "понятия", "понятий")), nil)
 	// Optional model passes must leave time for graph validation and persistence.
 	extraCtx := ctx
 	if deadline, ok := ctx.Deadline(); ok {
@@ -680,7 +690,7 @@ func (b *Builder) checkPhysics(ctx context.Context, g *domain.Graph, res *Result
 			Issue string `json:"issue"`
 		} `json:"issues"`
 	}
-	report := func() { progress(StageChecking, "проверяю формулы") }
+	report := func() { progress(StageChecking, "проверяю формулы", nil) }
 	report()
 	if err := b.ask(ctx, res, "check", checkPrompt, "Формулы из конспекта:\n"+sb.String(), nil, &out, report); err != nil {
 		res.Fixes = append(res.Fixes, "проверка формул не удалась: "+err.Error())

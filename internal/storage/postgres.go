@@ -218,7 +218,7 @@ const (
 // (например, сервер перезапустился), берётся повторно, но не больше maxJobAttempts раз.
 func (s *Store) ClaimJob(ctx context.Context) (Upload, error) {
 	_, err := s.pool.Exec(ctx, `
-		UPDATE graphs SET status = 'failed', error = 'Не удалось обработать конспект. Попробуйте загрузить его ещё раз.', locked_at = NULL
+		UPDATE graphs SET status = 'failed', batches = NULL, error = 'Не удалось обработать конспект. Попробуйте загрузить его ещё раз.', locked_at = NULL
 		WHERE status = 'processing' AND attempts >= $1 AND locked_at < now() - make_interval(secs => $2)`,
 		maxJobAttempts, jobLease.Seconds())
 	if err != nil {
@@ -271,9 +271,9 @@ func (s *Store) ClaimJob(ctx context.Context) (Upload, error) {
 }
 
 // SetStage обновляет этап обработки, который видит пользователь.
-func (s *Store) SetStage(ctx context.Context, graphID, stage, note string) error {
-	_, err := s.pool.Exec(ctx, `UPDATE graphs SET stage = $2, stage_note = $3, locked_at = now() WHERE id = $1`,
-		graphID, stage, note)
+func (s *Store) SetStage(ctx context.Context, graphID, stage, note string, batches *domain.BatchProgress) error {
+	_, err := s.pool.Exec(ctx, `UPDATE graphs SET stage = $2, stage_note = $3, batches = $4, locked_at = now() WHERE id = $1`,
+		graphID, stage, note, batches)
 	return err
 }
 
@@ -285,7 +285,7 @@ func (s *Store) CompleteGraph(ctx context.Context, graphID, title, section strin
 		}
 		_, err := tx.Exec(ctx, `
 			UPDATE graphs SET status = 'ready', title = CASE WHEN $2 = '' THEN title ELSE $2 END,
-				section = $3, pages = $4, stage = '', stage_note = '', error = '', locked_at = NULL
+				section = $3, pages = $4, stage = '', stage_note = '', batches = NULL, error = '', locked_at = NULL
 			WHERE id = $1`, graphID, title, section, pages)
 		return err
 	})
@@ -295,7 +295,7 @@ func (s *Store) CompleteGraph(ctx context.Context, graphID, title, section strin
 func (s *Store) FailGraph(ctx context.Context, graphID, reason string) error {
 	return pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
 		_, err := tx.Exec(ctx, `
-			UPDATE graphs SET status = 'failed', error = $2, stage_note = '', locked_at = NULL WHERE id = $1`,
+			UPDATE graphs SET status = 'failed', error = $2, stage_note = '', batches = NULL, locked_at = NULL WHERE id = $1`,
 			graphID, reason)
 		if err != nil {
 			return err
@@ -342,11 +342,11 @@ func (s *Store) ListGraphs(ctx context.Context, owner, query string) ([]domain.G
 const metaColumns = `g.id, g.title, g.section, g.source, g.is_demo, g.created_at,
 	(SELECT count(*) FROM nodes n WHERE n.graph_id = g.id),
 	(SELECT count(*) FROM edges e WHERE e.graph_id = g.id),
-	g.status, g.stage, g.stage_note, g.error, g.pages, coalesce(g.owner, '')`
+	g.status, g.stage, g.stage_note, g.batches, g.error, g.pages, coalesce(g.owner, '')`
 
 func metaDest(m *domain.GraphMeta) []any {
 	return []any{&m.ID, &m.Title, &m.Section, &m.Source, &m.Demo, &m.CreatedAt, &m.NodeCount, &m.EdgeCount,
-		&m.Status, &m.Stage, &m.StageNote, &m.Error, &m.Pages, &m.Owner}
+		&m.Status, &m.Stage, &m.StageNote, &m.Batches, &m.Error, &m.Pages, &m.Owner}
 }
 
 // RenameGraph меняет название готового графа владельца.

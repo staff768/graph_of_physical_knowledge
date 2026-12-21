@@ -126,7 +126,7 @@ func (c *OpenAI) Complete(ctx context.Context, req Request) (Response, error) {
 		return Response{}, err
 	}
 	if resp.StatusCode != http.StatusOK {
-		return Response{}, &APIError{Status: resp.StatusCode, Body: truncate(string(raw), 500)}
+		return Response{}, &APIError{Status: resp.StatusCode, RetryAfter: retryAfter(resp.Header.Get("Retry-After")), Body: truncate(string(raw), 500)}
 	}
 	var out oaResponse
 	if err := json.Unmarshal(raw, &out); err != nil {

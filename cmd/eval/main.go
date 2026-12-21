@@ -44,6 +44,7 @@ func main() {
 func run() error {
 	notesPath := flag.String("notes", "testdata/notes/electricity.txt", "конспект (PDF, DOCX, TXT, JPG, PNG) или папка с фото страниц")
 	expectedPath := flag.String("expected", "testdata/notes/electricity.expected.yaml", "ожидаемые понятия")
+	statsPath := flag.String("stats", "", "сохранить статистику запросов без текста и ключей в JSON")
 	out := flag.String("out", "", "сохранить построенный граф в JSON-файл")
 	priceIn := flag.Float64("price-in", 0, "цена 1M входных токенов (для оценки стоимости)")
 	priceOut := flag.Float64("price-out", 0, "цена 1M выходных токенов")
@@ -67,14 +68,31 @@ func run() error {
 
 	fmt.Printf("Модель: %s\nКонспект: %s (%d стр.)\n\n", client.Name(), *notesPath, doc.PageCount())
 	start := time.Now()
-	b := &builder.Builder{LLM: client, CheckPhysics: true}
-	res, err := b.Build(context.Background(), doc, func(stage, note string) {
-		fmt.Printf("  [%5.1fs] %s %s\n", time.Since(start).Seconds(), stage, note)
-	})
+	stats := &callStats{Client: client, start: start}
+	if *statsPath != "" {
+		client = stats
+	}
+	b, err := builder.FromEnv(client)
 	if err != nil {
 		return err
 	}
+	b.CheckPhysics = true
+	fmt.Printf("Параллельность: извлечение %d, связи %d\n", b.ExtractConcurrency, b.LinkConcurrency)
+	res, err := b.Build(context.Background(), doc, func(stage, note string, batches *domain.BatchProgress) {
+		if batches != nil {
+			note += fmt.Sprintf(" · готово %d из %d · в работе %d", batches.Done, batches.Total, batches.Running)
+		}
+		fmt.Printf("  [%5.1fs] %s %s\n", time.Since(start).Seconds(), stage, note)
+	})
 	elapsed := time.Since(start)
+	if *statsPath != "" {
+		if saveErr := stats.save(*statsPath, elapsed, res.Usage); saveErr != nil {
+			return saveErr
+		}
+	}
+	if err != nil {
+		return err
+	}
 	g := res.Graph
 
 	fmt.Printf("\nГраф «%s» (%s): %d понятий, %d связей\n", res.Title, res.Section, len(g.Nodes), len(g.Edges))

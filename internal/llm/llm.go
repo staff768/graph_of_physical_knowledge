@@ -99,8 +99,9 @@ func envOr(key, def string) string {
 
 // APIError — ответ провайдера с ошибкой.
 type APIError struct {
-	Status int
-	Body   string
+	RetryAfter time.Duration
+	Status     int
+	Body       string
 }
 
 func (e *APIError) Error() string {

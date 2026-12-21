@@ -202,7 +202,7 @@ func (c *GigaChat) do(req *http.Request, out any) error {
 		return err
 	}
 	if resp.StatusCode != http.StatusOK {
-		return &APIError{Status: resp.StatusCode, Body: truncate(string(raw), 500)}
+		return &APIError{Status: resp.StatusCode, RetryAfter: retryAfter(resp.Header.Get("Retry-After")), Body: truncate(string(raw), 500)}
 	}
 	return json.Unmarshal(raw, out)
 }

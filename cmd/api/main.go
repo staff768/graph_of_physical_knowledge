@@ -95,7 +95,12 @@ func startWorker(ctx context.Context, store *storage.Store, log *slog.Logger) (*
 	if err != nil {
 		return nil, nil, err
 	}
-	b := &builder.Builder{LLM: client, Log: log, CheckPhysics: env("LLM_CHECK_PHYSICS", "true") == "true"}
+	b, err := builder.FromEnv(client)
+	if err != nil {
+		return nil, nil, err
+	}
+	b.Log = log
+	b.CheckPhysics = env("LLM_CHECK_PHYSICS", "true") == "true"
 	w := worker.New(store, b, log)
 	go w.Run(ctx)
 	log.Info("построение графов включено", "model", client.Name())
@@ -108,7 +113,7 @@ func startWorker(ctx context.Context, store *storage.Store, log *slog.Logger) (*
 		return nil, nil, fmt.Errorf("STORIES_PER_HOUR: %w", err)
 	}
 	uploads := &httpapi.Uploads{Store: store, Notify: w.Notify, PerHour: perHour}
-	stories := &httpapi.Stories{Store: store, Teller: &story.Teller{LLM: client}, Model: client.Name(), PerHour: storiesPerHour}
+	stories := &httpapi.Stories{Store: store, Teller: &story.Teller{LLM: b.LLM}, Model: client.Name(), PerHour: storiesPerHour}
 	return uploads, stories, nil
 }
 

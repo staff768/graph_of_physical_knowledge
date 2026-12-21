@@ -178,7 +178,7 @@ func (p part) bisect() (part, part, bool) {
 	return part{}, part{}, false
 }
 
-func (b *Builder) extract(ctx context.Context, res *Result, draft *Draft, p part, index, total, depth int, progress Progress) error {
+func (b *Builder) extract(ctx context.Context, res *Result, pieces *[]Draft, p part, index, total, depth int, progress func(string)) error {
 	label := p.label()
 	note := fmt.Sprintf("часть %d из %d · %s", index, total, label)
 	if p.image != nil {
@@ -187,7 +187,7 @@ func (b *Builder) extract(ctx context.Context, res *Result, draft *Draft, p part
 	if depth > 0 {
 		note += fmt.Sprintf(" · повтор после деления (%d/3)", depth)
 	}
-	report := func() { progress(StageExtracting, note) }
+	report := func() { progress(note) }
 	report()
 
 	var user strings.Builder
@@ -209,10 +209,10 @@ func (b *Builder) extract(ctx context.Context, res *Result, draft *Draft, p part
 	if errors.Is(err, errTruncated) {
 		if depth < 3 {
 			if left, right, ok := p.bisect(); ok {
-				if err := b.extract(ctx, res, draft, left, index, total, depth+1, progress); err != nil {
+				if err := b.extract(ctx, res, pieces, left, index, total, depth+1, progress); err != nil {
 					return err
 				}
-				return b.extract(ctx, res, draft, right, index, total, depth+1, progress)
+				return b.extract(ctx, res, pieces, right, index, total, depth+1, progress)
 			}
 		}
 		return &IncompleteExtraction{Range: label}
@@ -226,7 +226,7 @@ func (b *Builder) extract(ctx context.Context, res *Result, draft *Draft, p part
 	for i := range next.Nodes {
 		next.Nodes[i].fragment = index
 	}
-	merge(draft, next, p.image != nil)
+	*pieces = append(*pieces, next)
 	return nil
 }
 

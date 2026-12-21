@@ -20,7 +20,7 @@ import (
 // Store — то, что воркеру нужно от хранилища.
 type Store interface {
 	ClaimJob(ctx context.Context) (storage.Upload, error)
-	SetStage(ctx context.Context, graphID, stage, note string) error
+	SetStage(ctx context.Context, graphID, stage, note string, batches *domain.BatchProgress) error
 	CompleteGraph(ctx context.Context, graphID, title, section string, pages int, g domain.Graph) error
 	FailGraph(ctx context.Context, graphID, reason string) error
 }
@@ -109,7 +109,7 @@ func (w *Worker) process(ctx context.Context, up storage.Upload) {
 		}
 	}
 
-	_ = w.Store.SetStage(ctx, up.GraphID, builder.StageReading, "")
+	_ = w.Store.SetStage(ctx, up.GraphID, builder.StageReading, "", nil)
 	inputs := make([]document.Input, len(up.Files))
 	for i, f := range up.Files {
 		inputs[i] = document.Input{MIME: f.MIME, Data: f.Data}
@@ -127,12 +127,12 @@ func (w *Worker) process(ctx context.Context, up storage.Upload) {
 		return
 	}
 	pages := doc.PageCount()
-	_ = w.Store.SetStage(ctx, up.GraphID, builder.StageReading, fmt.Sprintf("%d %s", pages, plural(pages, "страница", "страницы", "страниц")))
+	_ = w.Store.SetStage(ctx, up.GraphID, builder.StageReading, fmt.Sprintf("%d %s", pages, plural(pages, "страница", "страницы", "страниц")), nil)
 
 	jobBuilder := *w.Builder
 	jobBuilder.Log = log
-	res, err := jobBuilder.Build(ctx, doc, func(stage, note string) {
-		if err := w.Store.SetStage(ctx, up.GraphID, stage, note); err != nil {
+	res, err := jobBuilder.Build(ctx, doc, func(stage, note string, batches *domain.BatchProgress) {
+		if err := w.Store.SetStage(ctx, up.GraphID, stage, note, batches); err != nil {
 			log.Warn("set stage", "err", err)
 		}
 	})

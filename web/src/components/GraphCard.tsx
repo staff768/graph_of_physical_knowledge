@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { GraphMeta } from '../api'
 import { api } from '../api'
 import { conceptCount, graphPath, linkCount, notifyGraphsChanged, reloadGraph } from '../graphs'
@@ -27,10 +27,26 @@ const satellites = [
 export function GraphCard({ meta, tint, favorite, onToggleFavorite, layout = 'grid' }: Props) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
   const [renaming, setRenaming] = useState(false)
   const [confirming, setConfirming] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState<string | null>(null)
+
+  useLayoutEffect(() => {
+    const menu = menuRef.current
+    const button = menuButton.current
+    if (!menuOpen || !menu || !button) return
+
+    const position = () => {
+      const { top, bottom } = button.getBoundingClientRect()
+      const below = window.innerHeight - bottom
+      menu.classList.toggle('above', below < menu.offsetHeight + 8 && top > below)
+    }
+    position()
+    window.addEventListener('resize', position)
+    return () => window.removeEventListener('resize', position)
+  }, [menuOpen])
 
   const remove = async () => {
     setDeleting(true)
@@ -97,7 +113,7 @@ export function GraphCard({ meta, tint, favorite, onToggleFavorite, layout = 'gr
                 <Icon src={icons.ellipsis} size={17} className="muted" />
               </button>
               {menuOpen && (
-                <div className="menu" role="menu">
+                <div ref={menuRef} className="menu" role="menu">
                   <a role="menuitem" href={href} onClick={linkClick(href)}>Открыть</a>
                   <button role="menuitem" onClick={() => {
                     onToggleFavorite()

@@ -102,6 +102,7 @@ export interface GraphMeta {
   status: 'processing' | 'ready' | 'failed'
   stage?: 'reading' | 'extracting' | 'linking' | 'checking'
   stageNote?: string
+  batches?: { done: number; total: number; running: number }
   error?: string
   pages?: number
   // Граф принадлежит этому браузеру — его можно удалить.

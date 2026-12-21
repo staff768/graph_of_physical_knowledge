@@ -39,7 +39,7 @@ func (m *memStore) ClaimJob(context.Context) (storage.Upload, error) {
 	return j, nil
 }
 
-func (m *memStore) SetStage(_ context.Context, _, stage, _ string) error {
+func (m *memStore) SetStage(_ context.Context, _, stage, _ string, _ *domain.BatchProgress) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	if len(m.stages) == 0 || m.stages[len(m.stages)-1] != stage {

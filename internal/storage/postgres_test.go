@@ -231,14 +231,15 @@ func TestUploadJobLifecycle(t *testing.T) {
 	if _, err := s.ClaimJob(ctx); !errors.Is(err, ErrNotFound) {
 		t.Errorf("second claim err = %v, want ErrNotFound", err)
 	}
-	if err := s.SetStage(ctx, "test-job-1", "extracting", "найдено 3 понятия"); err != nil {
+	batch := domain.BatchProgress{Done: 3, Total: 8, Running: 4}
+	if err := s.SetStage(ctx, "test-job-1", "extracting", "найдено 3 понятия", &batch); err != nil {
 		t.Fatal(err)
 	}
 	m, err := s.GraphMeta(ctx, "test-job-1")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if m.Status != domain.StatusProcessing || m.Stage != "extracting" || m.StageNote != "найдено 3 понятия" {
+	if m.Status != domain.StatusProcessing || m.Stage != "extracting" || m.StageNote != "найдено 3 понятия" || m.Batches == nil || *m.Batches != batch {
 		t.Errorf("meta = %+v", m)
 	}
 
@@ -253,7 +254,7 @@ func TestUploadJobLifecycle(t *testing.T) {
 		t.Fatal(err)
 	}
 	m, _ = s.GraphMeta(ctx, "test-job-1")
-	if m.Status != domain.StatusReady || m.Title != "Механика" || m.Pages != 8 || m.NodeCount != 2 {
+	if m.Status != domain.StatusReady || m.Title != "Механика" || m.Pages != 8 || m.NodeCount != 2 || m.Batches != nil {
 		t.Errorf("meta after complete = %+v", m)
 	}
 	var uploads int

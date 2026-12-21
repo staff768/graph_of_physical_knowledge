@@ -131,10 +131,18 @@ func cite(all []domain.Citation, loc *domain.SourceLocation, quote string, photo
 
 func (s *sourceSpan) reference(quote string) *domain.SourceLocation {
 	line := s.line
-	for offset, text := range strings.Split(s.text, "\n") {
-		if strings.Contains(squash(text), squash(quote)) {
-			line += offset
-			break
+	// A quote can start midway through one line and end on another.
+	// Use byte offsets in the same normalized text for both sides.
+	if q := squash(quote); q != "" {
+		start := strings.Index(squash(s.text), q)
+		if start >= 0 {
+			for text := range strings.SplitSeq(s.text, "\n") {
+				start -= len(squash(text))
+				if start < 0 {
+					break
+				}
+				line++
+			}
 		}
 	}
 	return &domain.SourceLocation{File: s.file, Page: s.localPage, Line: line}
